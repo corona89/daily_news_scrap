@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 데일리 다이제스트 — 2026-11-30</title><style>body{background:#fafaf7;color:#222;font-family:-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;line-height:1.65;margin:0;padding:16px}.w{max-width:680px;margin:auto}h1{font-size:22px}h2{font-size:18px;border-bottom:2px solid #ddd;padding-bottom:4px;margin-top:28px}h3{font-size:16px;margin:18px 0 6px}p{margin:6px 0}.m{color:#666;font-size:13px}li{margin:4px 0}</style></head><body><div class="w">
+<h1>AI 데일리 다이제스트 — 2026-11-30</h1>
+<p class="m">대상 기간: 2026-11-30 00:00–24:00 KST. HN·GitHub·Hugging Face 수치는 2026-12-01 08:10 KST 전후에 확인했다. 벤치마크는 별도 표시가 없으면 발표자 자체 수치이다.</p>
+<h2>요약</h2><ul>
+<li>Anthropic이 격자 기반 암호에서 큰 이론 성과를 냈다는 주장이 퍼졌다. 11-30 기준 Anthropic 공식 발표는 없다. 관련 HN 글은 633점과 291점이다.</li>
+<li>Mistral이 Clipstral(Mistral Multimodal Embed)을 Apache 2.0으로 공개했다. 1.24B 모델이다. 4B 이하 공개 모델 중 이미지·동영상 검색 점수가 가장 높다고 밝혔다.</li>
+<li>StepFun이 Step 5를 예고했다. Artificial Analysis 지수가 Preview의 29에서 40으로 올랐다고 밝혔다. 가중치와 가격은 아직 출처에 없음.</li>
+<li>harness-hub가 Inkling 2 Mini용 pi 코딩 에이전트 LoRA를 냈다. 1시간 제한 Terminal-Bench 2.1 점수가 44.2%에서 56.9%로 올랐다.</li>
+<li>Rust로 쓴 공개 NVIDIA 커널 드라이버 nvdriver가 HN 744점을 받았다. Gemini 4가 초기 가중치를 코드로 쓴 언어 모델 실험도 HN 457점을 받았다.</li>
+<li>Reddit(r/LocalLLaMA, r/MachineLearning)은 이번에도 403 응답으로 읽지 못했다. Hugging Face 일일 논문 목록은 11-30에 50건이다.</li>
+</ul>
+<h2>기술 (모델·오픈소스·논문)</h2>
+<h3>1. <a href="https://x.com/AndrewCurran_/status/2127127873802911864" style="color:#0b3d91">"Anthropic이 이론 암호해독에서 큰 성과를 냈다" 주장과 MIT 워크숍 패널</a></h3>
+<p class="m">출처. X(Andrew Curran, 11-30 04:49 KST), GitHub zkpstandard/latticefrontier 커밋, Hacker News</p>
+<p><b>요약.</b> Andrew Curran은 11-17 MIT CSAIL의 비공개 Lattice Frontier Workshop에서 Anthropic 결과가 발표되었다고 썼다. 일정표 2일차에는 "Understanding the Anthropic results"라는 30분 패널이 있었다. 이 줄은 나중에 "Discussion"으로 바뀌었다. 워크숍 주최자와 연사 14명은 모두 새 단체 Cryptography Incident Review Group의 창립 회원이다. Curran은 실제 배포 시스템을 공격하는 단계는 아니라고 추정했다. 성과의 구체 내용은 이날 출처에 없음.</p>
+<p><b>왜 중요한가.</b> 격자 문제는 NIST 양자내성암호 표준(ML-KEM 등)의 기반이다. 결과가 맞으면 양자내성암호 전환 계획에 영향이 있다. 다만 11-30 기준 논문과 공식 발표가 없다. 후속 정보는 AFTER에 적었다.</p>
+<p class="m">반응. HN 633점 / 댓글 581. MIT 패널 글 HN 291점 / 댓글 199. X 원글 좋아요 16,529, 조회 533만. 링크: <a href="https://x.com/AndrewCurran_/status/2127127873802911864" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50691466" style="color:#0b3d91">HN</a> · <a href="https://news.ycombinator.com/item?id=50692564" style="color:#0b3d91">HN(MIT 패널)</a> · <a href="https://github.com/zkpstandard/latticefrontier/commit/fc671dd0f4bb6ebe8156477cb852e426be9b2fe3" style="color:#0b3d91">워크숍 일정 커밋</a></p>
+<h3>2. <a href="https://mistral.ai/news/mistral-multimodal-embed" style="color:#0b3d91">Mistral Multimodal Embed(Clipstral): 이미지·동영상·다국어 텍스트 임베딩 1.24B</a></h3>
+<p class="m">출처. Mistral 블로그(11-30), Hugging Face 모델 카드</p>
+<p><b>요약.</b> Clipstral은 이미지, 동영상, 다국어 텍스트를 하나의 1,024차원 공간에 넣는 이중 인코더이다. 파라미터는 1.24B이다. 이미지를 원래 해상도와 비율로 처리한다. 텍스트 길이 제한이 없다. Mistral은 37개 벤치마크에서 4B 이하 공개 인코더 13개와 비교했다. 이미지 검색 R@1은 80.2이다. Qwen3-VL-Embedding-2B는 77.5, PE-Core-G는 71.0이다. 동영상 검색 R@1은 64.0이다. Qwen3-VL-Embedding-2B는 61.9이다. 분류 점수는 2위이다. 이미지 분류 1위는 PE-Core-G(81.6)이다.</p>
+<p><b>왜 중요한가.</b> 작은 공개 모델로 사진·영상 검색과 데이터 정리를 로컬에서 할 수 있다. 큰 영상 모음도 H100 한 장으로 색인할 수 있다고 밝혔다. 가격은 출처에 없음.</p>
+<p class="m">반응. 라이선스 Apache 2.0. HF 좋아요 90. HN 7점(반응 적음). 판정: 써볼 만함. 크기 대비 검색 점수가 높고 라이선스가 자유롭다. 링크: <a href="https://mistral.ai/news/mistral-multimodal-embed" style="color:#0b3d91">원문</a> · <a href="https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B" style="color:#0b3d91">모델 카드</a> · <a href="https://news.ycombinator.com/item?id=50699993" style="color:#0b3d91">HN</a></p>
+<h3>3. <a href="https://x.com/StepFun_ai/status/2127248892739948792" style="color:#0b3d91">StepFun Step 5 예고: 익명 시험 모델 "HungerG"의 정체</a></h3>
+<p class="m">출처. X(StepFun 공식, 11-30 12:50 KST), StepFun 팀원 게시물</p>
+<p><b>요약.</b> StepFun은 지난주 코딩 플랫폼에서 시험한 익명 모델 HungerG가 Step 5라고 밝혔다. 팀원 Yasmine은 후학습에서 작업 지연 시간을 핵심 목표로 삼았다고 썼다. Artificial Analysis Intelligence Index는 Step 5 Preview의 29에서 40으로 올랐다. 출력 토큰은 38% 줄었다. 하위 에이전트 병렬 작업도 학습 목표였다. 파라미터, 문맥 길이, 라이선스, 가격, 공개 일정은 공식 출처에 없음.</p>
+<p><b>왜 중요한가.</b> 중국 공개 모델 계열의 다음 주요 모델이다. Preview 가중치(stepfun-ai/Step-5-Preview)는 9월에 공개되었다. 정식판도 공개될지는 아직 모른다.</p>
+<p class="m">반응. StepFun 게시물 좋아요 1,758, 조회 38만. HN 반응은 찾지 못했다. 링크: <a href="https://x.com/StepFun_ai/status/2127248892739948792" style="color:#0b3d91">원문</a> · <a href="https://x.com/CyouSakura/status/2127325232163918225" style="color:#0b3d91">팀원 설명</a> · <a href="https://huggingface.co/stepfun-ai/Step-5-Preview" style="color:#0b3d91">Step 5 Preview</a></p>
+<h3>4. <a href="https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted" style="color:#0b3d91">Inkling-2-Mini-pi-adapted: pi 코딩 에이전트용 강화학습 LoRA</a></h3>
+<p class="m">출처. Hugging Face 모델 카드(11-30 23:39 KST 생성)</p>
+<p><b>요약.</b> 이 LoRA는 Thinking Machines의 Inkling 2 Mini를 pi 코딩 에이전트에 맞춘다. TRL의 비동기 GRPO로 학습했다. 1시간 제한 Terminal-Bench 2.1 avg@3은 44.2%에서 56.9%로 올랐다. pass@3은 56.2%에서 70.8%이다. 4시간 제한에서는 58.1%에서 61.0%로 오르고 유의하지 않다. 둘 다 푼 작업에서 도구 호출이 22–33%, 출력 토큰이 38–40% 줄었다. 카드는 시간 제한이 없으면 능력이 오르지 않는다고 밝힌다.</p>
+<p><b>왜 중요한가.</b> 같은 모델을 특정 에이전트 도구에 맞추면 속도와 비용이 크게 준다. 작은 팀이 로컬 코딩 에이전트를 쓸 때 바로 쓸 수 있는 방법이다.</p>
+<p class="m">반응. HF 좋아요 95, GGUF 별도 제공, Apache-2.0. 학습 데이터셋 UltraTerminals 포함. 판정: 써볼 만함. pi와 Inkling 2 Mini를 쓰면 바로 시험할 수 있다. 링크: <a href="https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted" style="color:#0b3d91">원문</a> · <a href="https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted-GGUF" style="color:#0b3d91">GGUF</a> · <a href="https://github.com/earendil-works/pi" style="color:#0b3d91">pi 저장소</a></p>
+<h3>5. <a href="https://github.com/QuixiAI/nvdriver" style="color:#0b3d91">nvdriver: Rust로 쓴 공개 NVIDIA GPU 리눅스 커널 드라이버</a></h3>
+<p class="m">출처. GitHub QuixiAI/nvdriver. Hacker News</p>
+<p><b>요약.</b> nvdriver는 NVIDIA 독점 커널 드라이버를 대체하는 no_std Rust 드라이버이다. 수정하지 않은 CUDA, PyTorch, NCCL, llama.cpp, nvidia-smi가 그대로 동작한다고 밝힌다. 소비자용 GPU에서도 PCIe P2P와 GPUDirect RDMA를 켠다. Maxwell부터 Rubin까지 지원한다고 밝힌다. Tesla V100의 HBM2 클럭을 1107MHz로 올려 메모리 대역폭을 26.2% 늘린다. 저장소에는 CLAUDE.md와 AGENTS.md가 있다. HN 댓글은 LLM을 쓰고 "클린룸"이라고 할 수 있는지 물었다.</p>
+<p><b>왜 중요한가.</b> 로컬 AI 장비에서 소비자 GPU 여러 장을 묶는 비용을 줄일 수 있다. 다만 커널 드라이버라서 안정성과 법적 위험을 먼저 확인해야 한다.</p>
+<p class="m">반응. HN 744점 / 댓글 381. 별 1,516개, 저장소 생성 11-28, 마지막 push 12-01 02:19 KST. GitHub 라이선스 표시 없음(licenses 폴더는 있음). 판정: 지켜볼 만함. 기능은 크지만 검증 전이다. 링크: <a href="https://github.com/QuixiAI/nvdriver" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50698903" style="color:#0b3d91">HN</a></p>
+<h3>6. <a href="https://weights-as-code.pages.dev/" style="color:#0b3d91">Gemini 4가 초기 가중치를 코드로 쓴 언어 모델(weight-space programming)</a></h3>
+<p class="m">출처. 프로젝트 페이지, GitHub Kim-Ai-gpu/wtable-lm. Hacker News</p>
+<p><b>요약.</b> LLM이 말뭉치 통계를 희소 표로 바꾸는 컴파일러를 썼다. 이 표가 모델 저장 바이트의 97% 이상(7.96GiB)을 채운다. 경사하강법은 그 위의 103M 네트워크만 학습한다. GPU 한 장에서 10B 토큰으로 학습했다. FineWeb-Edu 단어 단위 perplexity는 46.4이다. 표 없는 같은 크기 모델은 52.1이다. 학습 없이 사실 10,000개를 추가했다. 편집 질문의 99.9%에 맞게 답했다. 미세조정과 LoRA는 최대 36.3%만 기억했다.</p>
+<p><b>왜 중요한가.</b> 사전학습 비용 일부를 LLM이 만든 코드로 대신하는 실험이다. 재학습 없는 지식 갱신도 보여 준다. 다만 작은 규모이고 HN 댓글은 고전적 특징 추출과 비슷하다고 지적했다.</p>
+<p class="m">반응. HN 457점 / 댓글 148. 별 76개, MIT, 마지막 push 11-30. 판정: 지켜볼 만함. 아이디어는 새롭지만 규모가 작다. 링크: <a href="https://weights-as-code.pages.dev/" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50699217" style="color:#0b3d91">HN</a> · <a href="https://github.com/Kim-Ai-gpu/wtable-lm" style="color:#0b3d91">GitHub</a></p>
+<h3>7. <a href="https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate" style="color:#0b3d91">"Claude와 나는 왜소행성 후보를 찾았다"</a></h3>
+<p class="m">출처. Joshua Wolk 블로그(작성일 11-11, HN 화제 11-30). Hacker News</p>
+<p><b>요약.</b> 작성자는 Claude와 함께 Rubin 천문대 2025년 자료에서 천체 흔적을 찾았다. Claude 모델 Fable 5.2가 궤도 코드의 버그를 찾았다. 수정 후 궤도 약 500억 개를 옛 공개 망원경 영상과 대조했다. 2013–2019년 영상 13장에서 같은 천체를 찾았다. 12년 궤적이 0.08각초 안에서 맞는다. 지름은 약 590km로 추정한다. 소행성센터(MPC)에 등록했고 이름은 아직 없다.</p>
+<p><b>왜 중요한가.</b> AI 에이전트가 공개 과학 자료에서 새 발견을 돕는 구체 사례이다. Rubin 팀 천문학자가 검증했다고 밝혔다.</p>
+<p class="m">반응. HN 516점 / 댓글 190. 링크: <a href="https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50693649" style="color:#0b3d91">HN</a></p>
+<h3>8. <a href="https://ncase.me/alexnot-paper/AlexNot2026.pdf" style="color:#0b3d91">AlexNot: 신경망 없는 순수 기호 ARC-AGI 풀이기</a></h3>
+<p class="m">출처. 논문 PDF(Nicky Case, Nora Danger), GitHub ncase/alexnot. Hacker News</p>
+<p><b>요약.</b> AlexNot은 신경망을 쓰지 않는다. 데이터를 가장 잘 압축하는 프로그램을 진화 탐색으로 찾는다. ARC-AGI-2 공개 평가에서 13.33%를 얻었다. 저자는 2025년 비공개 평가 상위 3개와 비슷하다고 밝혔다. 비용은 작업당 CPU 30초, 약 $0.000035이다. 2025년 1위 신경망 풀이(NVARC)와 합치면 Kaggle 점수는 31.53%이다.</p>
+<p><b>왜 중요한가.</b> 작은 비용의 기호 추론이 신경망과 서로 보완된다는 근거이다. 추론 과정을 사람이 모두 읽을 수 있다.</p>
+<p class="m">반응. HN 177점 / 댓글 28. 별 16개, CC0-1.0, 마지막 push 11-17. 판정: 지켜볼 만함. 연구용 결과이고 실무 도구는 아니다. 링크: <a href="https://ncase.me/alexnot-paper/AlexNot2026.pdf" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50699057" style="color:#0b3d91">HN</a> · <a href="https://github.com/ncase/alexnot" style="color:#0b3d91">GitHub</a></p>
+<h3>9. <a href="https://huggingface.co/RightNowAI/duplex-v0" style="color:#0b3d91">RightNow Duplex v0: 공개 전이중 음성 추론 시스템</a></h3>
+<p class="m">출처. Hugging Face 모델 카드(11-30 15:57 KST 생성)</p>
+<p><b>요약.</b> Duplex v0는 사용자가 말하는 동안 듣고, 말이 끝나면 추론 후 답한다. StepFun의 공개 모델 Step-Audio R1.1 위에서 동작한다. 240ms 침묵 뒤 음성 모델 자체에 끝났는지 묻는다. 사용자가 240ms 말하면 답을 멈춘다. Big Bench Audio 100문항에서 첫 음성까지 중앙값 1.0초이다. 텍스트 기준 정답은 96개, Whisper로 들은 기준은 86개이다. 수치는 자체 채점이라 리더보드와 비교할 수 없다고 밝힌다.</p>
+<p><b>왜 중요한가.</b> 기업이 자체 GPU에서 음성 상담 에이전트를 돌릴 수 있는 공개 구성이다.</p>
+<p class="m">반응. HF 좋아요 75, Apache-2.0. 판정: 지켜볼 만함. 미리보기 버전이고 영어만 지원한다. 링크: <a href="https://huggingface.co/RightNowAI/duplex-v0" style="color:#0b3d91">원문</a> · <a href="https://huggingface.co/stepfun-ai/Step-Audio-R1.1" style="color:#0b3d91">Step-Audio R1.1</a></p>
+<h3>10. <a href="https://huggingface.co/papers/2611.35081" style="color:#0b3d91">HF 일일 논문 상위: EponaX(자율주행 world-action 모델), BaseRSI(학습 없는 자기 개선)</a></h3>
+<p class="m">출처. Hugging Face 일일 논문(11-30), arXiv</p>
+<p><b>요약.</b> EponaX는 약 35K시간의 실제 주행 자료로 학습했다. NAVSIM v1에서 GRPO 전 91.9, 후 92.5 PDMS를 얻었다. 실제 차량에서 4개 도시 경로 약 240km를 10Hz로 계획했다. BaseRSI는 기반 VLM이 자기 하네스의 효과를 학습 없이 가중치에 써 넣는다. 각 블록의 활성값 차이로 몇 개의 key-value 뉴런을 고친다. 10개 시각 추론 벤치마크에서 꾸준히 올랐다고 밝힌다. 구체 상승 폭은 초록에 없음.</p>
+<p><b>왜 중요한가.</b> EponaX는 world model을 실제 차량에 올린 기록이다. BaseRSI는 재귀적 자기 개선을 모델 가중치 안으로 옮기려는 시도이다.</p>
+<p class="m">반응. HF 추천 EponaX 105, BaseRSI 85 (11-30 목록 1·2위). 링크: <a href="https://huggingface.co/papers/2611.35081" style="color:#0b3d91">원문</a> · <a href="https://arxiv.org/abs/2611.35081" style="color:#0b3d91">EponaX arXiv</a> · <a href="https://huggingface.co/papers/2611.24578" style="color:#0b3d91">BaseRSI</a> · <a href="https://arxiv.org/abs/2611.24578" style="color:#0b3d91">BaseRSI arXiv</a></p>
+<h3>11. <a href="https://kudmitry.com/articles/self-hosted-software-development-factory/" style="color:#0b3d91">"자체 호스팅 소프트웨어 개발 공장"</a></h3>
+<p class="m">출처. Dmitry Kudryavtsev 블로그. Hacker News</p>
+<p><b>요약.</b> 작성자는 집에 상시 켜진 서버를 두었다. 프로젝트마다 VM 하나를 만들고 그 안에서 Claude Code 같은 에이전트를 돌린다. VPN으로 어디서나 접속한다. 모든 서비스를 직접 호스팅하고 구독을 쓰지 않는다. 기존 에이전트 관리 도구는 쓰지 않고 직접 만들었다. 글은 하드웨어, 네트워크, 가상화, 하네스 순서로 설명한다.</p>
+<p><b>왜 중요한가.</b> 에이전트를 24시간 격리해서 돌리는 구체 구성 예이다. 보안과 재현성을 중시하는 팀이 참고할 만하다.</p>
+<p class="m">반응. HN 317점 / 댓글 174. 링크: <a href="https://kudmitry.com/articles/self-hosted-software-development-factory/" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50693617" style="color:#0b3d91">HN</a></p>
+<h3>12. <a href="https://geohot.github.io//blog/jekyll/update/2026/11/30/ai-is-smarter-than-me.html" style="color:#0b3d91">geohot: "AI는 이제 나보다 똑똑하다"</a></h3>
+<p class="m">출처. George Hotz 블로그(11-30). Hacker News</p>
+<p><b>요약.</b> Hotz는 대학 과제를 여러 모델에 풀게 했다. Astra 6.2만 숨은 테스트를 하나도 틀리지 않았다. 코드 길이는 Kimi, Opus, GLM의 3분의 1이었다. Gemini Neon은 GPU 커널 작성에서 자기보다 낫다고 썼다. Fable 5.2가 여러 Opus를 지휘해 tinygrad 서버를 만들었다.</p>
+<p><b>왜 중요한가.</b> 유명 개발자의 직접 비교 경험이다. 다만 개인 시험이고 수치 자료는 적다.</p>
+<p class="m">반응. HN 179점 / 댓글 190. 링크: <a href="https://geohot.github.io//blog/jekyll/update/2026/11/30/ai-is-smarter-than-me.html" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50699176" style="color:#0b3d91">HN</a></p>
+<h2>기업·정책·사회</h2><ul>
+<li><a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2" style="color:#0b3d91">Dario Amodei, "We Must Pace the Frontier, Part 2"</a> — Anthropic CEO가 프런티어 AI 법안의 5원칙을 제안했다. 위험 평가, 시험·감사, 상주 평가자, 완전 RSI를 막는 속도 제한, 프런티어 속도 조절이다. Anthropic은 새 프런티어 모델 학습 후 14일 동안 그 모델을 능력 연구에 쓰지 않는다. 다음 모델 사전학습은 11월에서 1월로 6주 이상 미뤘다. HN 296점 / 댓글 556. <a href="https://news.ycombinator.com/item?id=50699609" style="color:#0b3d91">HN</a></li>
+<li><a href="https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work" style="color:#0b3d91">AWS Quick에 Docs·Sheets·Slides 추가</a> — AWS가 에이전트와 함께 쓰는 문서·표·발표 도구를 냈다. 7개 산업용 에이전트 카탈로그, HP AI PC 하이브리드 추론, Kiro 연결도 발표했다. HN 48점 / 댓글 27. <a href="https://news.ycombinator.com/item?id=50697450" style="color:#0b3d91">HN</a></li>
+</ul>
+<h2>각주</h2><ul>
+<li>"Claude가 ML 관련 작업을 방해한다는 보고"(Reddit 글, HN 1,013점)는 11-27·11-28 주요 항목인 Claude 방해 논란의 후속이다. 독립 검증은 없다.</li>
+<li>Google 계정 정지 논란은 11-29 기업·정책·사회 항목이었다. 11-30에 Google이 업데이트를 냈고(HN 52점), Sundar Pichai가 Gemini 관련 정지를 검토하겠다고 밝혔다(HN 54점). bannedfromgoogle.com은 HN 937점이다.</li>
+<li>Floodgates(루프 모델 다중 토큰 예측, HN 128점)는 11-27 주요 항목이었다. TrojanMaxxing(HN 253점), Nvidia 해적판 책 의혹(HN 363점), Nvidia 칩 중국 유출(HN 321점), Perplexity·Cloudflare 결정 모델의 중국 편향(HN 112점)은 11-29 AFTER에 실었다.</li>
+<li>X 요약에 따르면 Artificial Analysis 지수에서 Claude Fable 5.2가 65로 1위이고 GPT-6.2 Astra와 Gemini 4 Neon이 62이다. SGLang AMD 저장소에서 Qwen4-35B-A3B 설정이 잠깐 보였다가 지워졌다는 X 화제도 있다. 둘 다 원 자료를 직접 확인하지 못했다.</li>
+<li>Reddit(r/LocalLLaMA, r/MachineLearning)은 403 응답으로 읽지 못했다. HN, GitHub, Hugging Face, X 수치는 2026-12-01 08:10 KST 전후에 확인했다.</li>
+</ul><h2>AFTER (12-01 00:00 KST 이후 게시)</h2><ul>
+<li><a href="https://news.ycombinator.com/item?id=50701252" style="color:#0b3d91">Anthropic 암호해독 논문 제목 유출 (Scott Aaronson: Ring/Module-LWE에 대한 준다항 양자 알고리즘)</a> HN 453점 / 댓글 589</li>
+<li><a href="https://news.ycombinator.com/item?id=50704546" style="color:#0b3d91">Heretic 개발자 Philip Emanuel Weidmann 사망 보도</a> HN 301점 / 댓글 92</li>
+<li><a href="https://news.ycombinator.com/item?id=50703563" style="color:#0b3d91">DoorDash가 정확도 손실 없이 LLM 검색 비용을 98% 줄인 방법</a> HN 160점 / 댓글 140</li>
+<li><a href="https://news.ycombinator.com/item?id=50701430" style="color:#0b3d91">AWS GovCloud에서 Claude Mythos 5.2로 취약점 찾기</a> HN 127점 / 댓글 53</li>
+<li><a href="https://news.ycombinator.com/item?id=50702171" style="color:#0b3d91">에이전트 하네스 시각 가이드 (Maarten Grootendorst)</a> HN 124점 / 댓글 18</li>
+<li><a href="https://news.ycombinator.com/item?id=50704063" style="color:#0b3d91">OpenAI, &quot;사람이 미래를 통제해야 한다&quot;</a> HN 80점 / 댓글 101</li>
+</ul>
+<p class="m">이 메일은 AI 뉴스 스크랩이 자동으로 만들었다.</p></div></body></html>
