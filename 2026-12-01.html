@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 데일리 다이제스트 — 2026-12-01</title><style>body{background:#fafaf7;color:#222;font-family:-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;line-height:1.65;margin:0;padding:16px}.w{max-width:680px;margin:auto}h1{font-size:22px}h2{font-size:18px;border-bottom:2px solid #ddd;padding-bottom:4px;margin-top:28px}h3{font-size:16px;margin:18px 0 6px}p{margin:6px 0}.m{color:#666;font-size:13px}li{margin:4px 0}</style></head><body><div class="w">
+<h1>AI 데일리 다이제스트 — 2026-12-01</h1>
+<p class="m">대상 기간: 2026-12-01 00:00–24:00 KST. HN·GitHub·Hugging Face 수치는 2026-12-02 07:50 KST 전후에 확인했다. 벤치마크는 별도 표시가 없으면 발표자 자체 수치이다.</p>
+<h2>요약</h2><ul>
+<li>Anthropic이 격자 문제 논문 4편과 Lean 4 형식 증명을 공개했다. 주 결과는 Module-LWE를 푸는 양자 준다항 시간 알고리즘이다. CIRG와 Cloudflare는 ML-KEM·ML-DSA 실제 배포에는 위협이 없다고 밝혔다.</li>
+<li>StepFun이 Step 5를 정식 출시했다. 600B 전체, 27B 활성 MoE이고 문맥은 1M 토큰이다. Artificial Analysis 지수는 Preview의 29에서 40으로 올랐다. 가중치는 아직 공개하지 않았다.</li>
+<li>Hetzner가 EU 데이터센터의 오픈 가중치 추론 API를 열었다. GLM 5.3 입력 가격은 100만 토큰당 0.63유로이다. HN 521점이다.</li>
+<li>Belfort가 완전동형암호(FHE)로 Llama 3.1 8B를 초당 약 1.7토큰으로 돌리는 데모를 냈다. 몇 달 전 수준은 토큰당 약 30초였다.</li>
+<li>CrowdGPT(개인 GPU로 함께 학습하는 공개 모델)가 HN 584점을 받았다. 에이전트 하네스 4종(Pi, OpenCode, Hermes, OpenClaw) 비교 가이드도 HN 436점이다.</li>
+<li>Reddit(r/LocalLLaMA, r/MachineLearning)은 이번에도 403 응답으로 읽지 못했다. Hugging Face 일일 논문 API는 제목 확인 뒤 요청 제한에 걸렸다.</li>
+</ul>
+<h2>기술 (모델·오픈소스·논문)</h2>
+<h3>1. <a href="https://github.com/anthropics/formal-math/tree/main/lattices" style="color:#0b3d91">Anthropic 격자 논문 4편과 Lean 4 형식 증명 공개: Module-LWE용 "은하급" 양자 준다항 알고리즘</a></h3>
+<p class="m">출처. GitHub anthropics/formal-math, CIRG 성명, Cloudflare 블로그, Scott Aaronson 블로그, Hacker News</p>
+<p><b>요약.</b> Anthropic은 11-30에 격자 문제 논문 4편을 GitHub에 올렸다. 저장소는 결과를 내부 연구용 Claude 모델이 찾았다고 밝힌다. 형식 증명도 AI 모델이 썼다. 주 논문은 고정 rank에서 search Module-LWE를 양자 준다항 시간에 푸는 알고리즘을 제시한다. Lean 정리의 실행 시간 식은 2^(c·rank^8·(log n)^2)이다. 저장소는 ML-KEM·ML-DSA 실제 파라미터에서는 실용적이지 않다고 적었다. 주 정리 132개, 중간 정리 190개를 Comparator로 검사했다. 빌드는 12코어에서 1시간이 조금 넘게 걸린다.</p>
+<p><b>왜 중요한가.</b> CIRG는 고전(비양자) 공격과 비구조 격자에 대한 개선은 없다고 밝혔다. 그리고 양자내성암호 전환을 계속하라고 권했다. Cloudflare는 ML-DSA 공격 비용이 2^1000 이상이고 목표 보안 수준은 2^128이라고 설명했다. Aaronson은 ML-KEM-512가 rank 2를 쓰므로 상수 인자만 안전을 지킨다고 우려했다. AI가 암호 이론 연구를 빠르게 하는 첫 큰 사례이다.</p>
+<p class="m">반응. HN: CIRG 성명 797점 / 댓글 436. 논문 제목 유출 글 555점 / 770. 논문 PDF 311점 / 162. Cloudflare 글 225점 / 39. 저장소 별 1,578개, Apache-2.0, 마지막 push 12-01 18:53 KST. 링크: <a href="https://github.com/anthropics/formal-math/tree/main/lattices" style="color:#0b3d91">원문</a> · <a href="https://cirg.org/statements/1/" style="color:#0b3d91">CIRG 성명</a> · <a href="https://news.ycombinator.com/item?id=50707834" style="color:#0b3d91">HN(CIRG)</a> · <a href="https://news.ycombinator.com/item?id=50707904" style="color:#0b3d91">HN(논문)</a> · <a href="https://blog.cloudflare.com/pq-is-still-safe/" style="color:#0b3d91">Cloudflare</a> · <a href="https://news.ycombinator.com/item?id=50709585" style="color:#0b3d91">HN(Cloudflare)</a> · <a href="https://scottaaronson.blog/?p=10405" style="color:#0b3d91">Aaronson</a></p>
+<h3>2. <a href="https://platform.stepfun.ai/docs/en/guides/models/step-5" style="color:#0b3d91">StepFun Step 5 정식 출시: 600B-A27B MoE, 1M 문맥, 가중치는 "공개 예정"</a></h3>
+<p class="m">출처. StepFun 문서, StepFun X 공식 게시물(12-01 11:40 KST), ORIENS 보도</p>
+<p><b>요약.</b> StepFun은 12-01에 Step 5를 출시했다. 구조는 희소 MoE이다. 전체 파라미터는 600B이고 토큰당 활성은 27B이다. 문맥은 1M 토큰이고 최대 출력은 64K 토큰이다. 텍스트, 이미지, 동영상을 입력으로 받는다. Artificial Analysis Intelligence Index는 Preview의 29에서 40으로 올랐다. 출력 토큰은 평균 53% 줄었다. FrontierCode-AA 2.0은 11.6%에서 25.1%로 올랐다.</p>
+<p><b>왜 중요한가.</b> ORIENS에 따르면 API 가격은 100만 토큰당 입력 1달러, 출력 2.70달러이다. 이 값은 Preview와 같다. 같은 보도는 지수 40이 비교 모델 중앙값 44보다 낮다고 적었다. Kimi K3.1 Pro는 47, Qwen4 Max는 43이다. 라이선스와 공개 일정은 출처에 없음.</p>
+<p class="m">반응. HN 반응은 찾지 못했다. Preview 가중치(stepfun-ai/Step-5-Preview)는 HF 좋아요 162이다. 링크: <a href="https://platform.stepfun.ai/docs/en/guides/models/step-5" style="color:#0b3d91">원문</a> · <a href="https://x.com/StepFun_ai/status/2127593719432143130" style="color:#0b3d91">StepFun 게시물</a> · <a href="https://ai-oriens.com/en/news/stepfun-step-5-official/" style="color:#0b3d91">ORIENS</a></p>
+<h3>3. <a href="https://www.hetzner.com/ai/inference-api/" style="color:#0b3d91">Hetzner Inference API: EU 안에서 도는 OpenAI 호환 오픈 가중치 추론</a></h3>
+<p class="m">출처. Hetzner 제품 페이지. Hacker News</p>
+<p><b>요약.</b> Hetzner가 OpenAI 호환 추론 API를 열었다. 모델은 모두 자사 EU 데이터센터에서 돈다. 채팅 기록과 출력을 저장하지 않는다고 밝혔다. 학습에도 쓰지 않는다. 가격은 100만 토큰당이고 VAT 별도이다. GLM 5.3은 입력 0.63유로, 출력 2.52유로이다. GLM 5.3 Flash는 입력 0.10유로, 출력 0.40유로이다. Kolibri 1은 입력 0.07유로이다. BGE M3 임베딩은 0.01유로이다. 프롬프트 캐시 할인과 사용 한도 설정이 있다.</p>
+<p><b>왜 중요한가.</b> GDPR 때문에 미국 API를 쓰기 어려운 팀에게 대안이 된다. 오픈 가중치만 쓰므로 나중에 자체 호스팅으로 옮기기 쉽다.</p>
+<p class="m">반응. HN 521점 / 댓글 172. 판정: 써볼 만함. 가격이 낮고 기존 OpenAI SDK를 그대로 쓴다. 링크: <a href="https://www.hetzner.com/ai/inference-api/" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50712416" style="color:#0b3d91">HN</a></p>
+<h3>4. <a href="https://bel.belfortlabs.com/" style="color:#0b3d91">Bel-0: 완전동형암호(FHE)로 Llama 3.1 8B를 초당 약 1.7토큰 실행</a></h3>
+<p class="m">출처. Belfort Bel 데모, Jeremy Kun 블로그(11-30). Hacker News</p>
+<p><b>요약.</b> Belfort는 Llama 3.1 8B 전체를 FHE 아래에서 돌리는 채팅 데모 Bel을 냈다. 질문은 사용자 기기에서 암호화된다. 답은 사용자만 읽을 수 있다. Jeremy Kun은 몇 달 전 최고 수준이 토큰당 약 30초였다고 썼다. Belfort는 여러 토큰 샘플링을 서버에서 암호 상태로 처리한다. 공개 데모는 사용자 키를 만들지 않는다. 키 자료가 약 45GiB라서이다.</p>
+<p><b>왜 중요한가.</b> 민감 데이터를 클라우드 LLM에 맡기는 새 방법이다. 이제 병목은 지연 시간보다 키 크기와 GPU 메모리로 옮겨 가고 있다.</p>
+<p class="m">반응. HN 254점 / 댓글 97. Jeremy Kun 글 HN 45점 / 15. 연구 미리보기이고 실제 민감 데이터는 넣지 말라고 안내한다. 판정: 지켜볼 만함. 링크: <a href="https://bel.belfortlabs.com/" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50707490" style="color:#0b3d91">HN</a> · <a href="https://www.jeremykun.com/2026/11/30/belfort-fhe-llama/" style="color:#0b3d91">Jeremy Kun 글</a> · <a href="https://news.ycombinator.com/item?id=50703263" style="color:#0b3d91">HN(Kun)</a></p>
+<h3>5. <a href="https://www.crowdgpt.net/" style="color:#0b3d91">CrowdGPT: 개인 GPU로 하나의 공개 모델을 함께 학습</a></h3>
+<p class="m">출처. CrowdGPT 사이트, GitHub Vxtzq/CrowdGPT. Hacker News</p>
+<p><b>요약.</b> CrowdGPT는 데이터센터 없이 자원자 PC로 모델 하나를 학습한다. 클라이언트는 Python 파일 하나이다. 공개 데이터셋에서 10MB 조각을 받아 1시간 학습한다. 그 뒤 가중치 변화만 서버로 보낸다. 서버는 크기, NaN, norm을 검사한다. 그 뒤 다른 참여자가 교차 검증한다. v4.8은 SparseLoCo를 넣어 50개 이상 클라이언트를 지원한다. Crowd-v1.5 학습이 시작되었다. 모델 크기는 출처에 없음.</p>
+<p><b>왜 중요한가.</b> 분산 학습을 일반인이 바로 해 볼 수 있다. README는 Crowd-v1이 "지능적인 모델은 아니다"라고 밝힌다. 성능보다 학습 방식 실험으로 보아야 한다.</p>
+<p class="m">반응. HN 584점 / 댓글 234. 별 501개, GPL-3.0, 마지막 push 12-02 06:46 KST. 판정: 지켜볼 만함. 방식은 흥미롭지만 모델 품질은 아직 낮다. 링크: <a href="https://www.crowdgpt.net/" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50705136" style="color:#0b3d91">HN</a> · <a href="https://github.com/Vxtzq/CrowdGPT" style="color:#0b3d91">GitHub</a></p>
+<h3>6. <a href="https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses" style="color:#0b3d91">에이전트 하네스 시각 가이드: Pi, OpenCode, Hermes, OpenClaw 비교</a></h3>
+<p class="m">출처. Maarten Grootendorst 뉴스레터(11-30). Hacker News</p>
+<p><b>요약.</b> 저자는 하네스 4종의 소스 코드를 읽고 그림 30개 이상으로 정리했다. 기준 버전은 pi v1.2.0, OpenCode v2.0.29, Hermes 0e427d7, OpenClaw v2026.10.3이다. Pi는 가장 작은 구조이다. OpenCode는 공유 서버로 여러 클라이언트를 처리한다. Hermes는 스킬을 메모리로 되돌린다. OpenClaw는 채팅 채널 30개 이상을 지원한다. 같은 LLM도 하네스에 따라 다른 에이전트가 된다고 설명한다.</p>
+<p><b>왜 중요한가.</b> 코딩 에이전트나 사내 에이전트를 고를 때 구조 차이를 빠르게 비교할 수 있다. 성능 수치 비교는 출처에 없음.</p>
+<p class="m">반응. HN 436점 / 댓글 74. 11-30 AFTER에 짧게 실었다. 링크: <a href="https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50702171" style="color:#0b3d91">HN</a></p>
+<h3>7. <a href="https://blog.cloudflare.com/open-clairic/" style="color:#0b3d91">Cloudflare Clairic·Clairic-flash 오픈 가중치: 문서·이미지 추출 전용 27B·9B</a></h3>
+<p class="m">출처. Cloudflare 블로그(게시 11-19 07:00 KST, HN 화제 12-01), Hugging Face 모델 카드</p>
+<p><b>요약.</b> Clairic은 비정형 텍스트, 이미지, PDF에서 필드를 뽑는 추출 모델이다. Clairic은 27B이고 Clairic-flash는 9B이다. 두 모델 모두 Apache-2.0이다. 새 구조는 필드마다 병렬 자기회귀 생성을 쓴다. 자체 평가 "Fresh text fields"에서 Clairic은 335/336이다. Preview는 295/336, Liquid AI D1.2+OCR은 304/336이다. 지연 시간 p50은 Clairic 358ms, Clairic-flash 155ms이다. Workers AI 가격은 입력 100만 토큰당 Clairic 0.24달러, flash 0.10달러이다. 출력 토큰은 받지 않는다.</p>
+<p><b>왜 중요한가.</b> 영수증, 계약서, 티켓에서 값을 뽑는 작업을 큰 LLM보다 싸고 빠르게 할 수 있다. 다만 공개 추출 벤치마크가 없어 수치는 자체 평가이다.</p>
+<p class="m">반응. HN 294점 / 댓글 60. HF 좋아요 Clairic 405, flash 109. 판정: 써볼 만함. 라이선스가 자유롭고 9B는 로컬에서 돌리기 쉽다. 링크: <a href="https://blog.cloudflare.com/open-clairic/" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50710269" style="color:#0b3d91">HN</a> · <a href="https://huggingface.co/Cloudflare/clairic" style="color:#0b3d91">Clairic</a> · <a href="https://huggingface.co/Cloudflare/clairic-flash" style="color:#0b3d91">Clairic-flash</a></p>
+<h3>8. <a href="https://careersatdoordash.com/blog/how-doordash-reduced-llm-search-costs-by-98-without-losing-accuracy/" style="color:#0b3d91">DoorDash DSG: 검색 그라운딩을 모델에서 떼어 검색 비용 98% 절감</a></h3>
+<p class="m">출처. DoorDash 엔지니어링 블로그(10-29, HN 화제 12-01). Hacker News</p>
+<p><b>요약.</b> DoorDash는 모델 내장 검색 대신 MCP 호환 검색 게이트웨이 DSG를 만들었다. DSG는 Serper, BrightData, Exa, Tavily 같은 검색 API를 갈아 끼운다. 정확 캐시와 의미 캐시를 먼저 본다. 소매 질의 7,988건에서 정확도는 93.90%이다. 내장 검색은 93.40%이다. 1,000건당 검색 비용은 7.90달러에서 0.11달러로 줄었다. 따뜻한 캐시는 지연 시간을 68% 줄였다. FreshQA처럼 최신성이 중요한 질문에서는 내장 검색이 더 좋았다.</p>
+<p><b>왜 중요한가.</b> 에이전트 파이프라인에서 검색 비용과 출력 형식 오류를 함께 줄이는 설계이다. 내장 검색은 Claude Sonnet 4에서 "답만" 지시를 78.1% 어겼다.</p>
+<p class="m">반응. HN 259점 / 댓글 210. 11-30 AFTER에 짧게 실었다. 링크: <a href="https://careersatdoordash.com/blog/how-doordash-reduced-llm-search-costs-by-98-without-losing-accuracy/" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50703563" style="color:#0b3d91">HN</a></p>
+<h3>9. <a href="https://gomodel.enterpilot.io/" style="color:#0b3d91">GoModel v0.2.8: Go로 쓴 자체 호스팅 AI 게이트웨이(LiteLLM 대안)</a></h3>
+<p class="m">출처. GoModel 사이트, GitHub ENTERPILOT/GoModel. Hacker News(Show HN)</p>
+<p><b>요약.</b> GoModel은 OpenAI·Anthropic 호환 API 하나로 제공자 39곳을 묶는다. 바이너리 하나에 관리 UI와 저장소가 들어 있다. 자동 장애 조치, 응답 캐시, 요청별 비용 추적, 가드레일, MCP 프록시를 지원한다. 사이트는 LiteLLM보다 지연 시간이 34배 낮다고 밝힌다. 이 수치는 자체 벤치마크이다.</p>
+<p><b>왜 중요한가.</b> 여러 모델 제공자를 쓰는 팀이 비용과 장애를 한 곳에서 관리할 수 있다. Python 기반 LiteLLM의 성능 문제를 겪은 팀에게 대안이다.</p>
+<p class="m">반응. HN 56점 / 댓글 27. 별 1,389개, MIT, v0.2.8 릴리스 12-02 05:00 KST. 판정: 써볼 만함. 설치가 간단하고 라이선스가 자유롭다. 다만 0.x 버전이다. 링크: <a href="https://gomodel.enterpilot.io/" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50715415" style="color:#0b3d91">HN</a> · <a href="https://github.com/ENTERPILOT/GoModel" style="color:#0b3d91">GitHub</a></p>
+<h3>10. <a href="https://draftmux.raine.dev/" style="color:#0b3d91">draftmux: 코딩 에이전트가 쓴 글을 미리 보며 다듬는 GUI</a></h3>
+<p class="m">출처. draftmux 사이트, GitHub raine/draftmux. Hacker News(Show HN)</p>
+<p><b>요약.</b> draftmux는 GitHub, Slack, 서식 텍스트, 일반 텍스트 메시지를 에이전트와 함께 쓰는 도구이다. 옆 화면에 실시간 미리보기를 보여 준다. 에이전트가 쓴 PR 설명이나 메시지를 사람이 고치기 쉽게 한다.</p>
+<p><b>왜 중요한가.</b> 에이전트 출력 문장의 품질 문제를 다루는 작은 도구이다. 기능 비교 수치는 출처에 없음.</p>
+<p class="m">반응. HN 193점 / 댓글 91. 별 131개, MIT, v0.8.0(11-28). 판정: 지켜볼 만함. 링크: <a href="https://draftmux.raine.dev/" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50713581" style="color:#0b3d91">HN</a> · <a href="https://github.com/raine/draftmux" style="color:#0b3d91">GitHub</a></p>
+<h2>기업·정책·사회</h2><ul>
+<li><a href="https://openai.com/index/people-must-remain-in-control-of-the-future/" style="color:#0b3d91">OpenAI, "사람이 미래를 통제해야 한다"</a> — ChatGPT 4주년에 Altman과 Brockman이 성명을 냈다. 초지능을 사람 능력에 비해 제한하는 업계 기준을 제안했다. HN 306점 / 댓글 467. <a href="https://news.ycombinator.com/item?id=50704063" style="color:#0b3d91">HN</a></li>
+<li><a href="https://www.reddit.com/r/LocalLLaMA/comments/1y9gsrf/philip_emanuel_weidmann_developer_of_heretic/" style="color:#0b3d91">Heretic 개발자 Philip Emanuel Weidmann 사망</a> — 검열 제거 도구 Heretic의 개발자가 인도 보팔에서 숨진 채 발견되었다는 보도이다. 사인은 출처에 없음. HN 573점 / 댓글 246. <a href="https://news.ycombinator.com/item?id=50704546" style="color:#0b3d91">HN</a></li>
+<li><a href="https://claude.com/resources/articles/claude-mythos-5-2-in-aws-govcloud" style="color:#0b3d91">Claude Mythos 5.2, AWS GovCloud에서 사용 가능</a> — 검증된 미국 공공 보안팀이 Bedrock GovCloud에서 Mythos 5.2를 쓸 수 있다. ITAR 작업에 Mythos를 쓰는 첫 리전이다. HN 165점 / 댓글 71. <a href="https://news.ycombinator.com/item?id=50701430" style="color:#0b3d91">HN</a></li>
+<li><a href="https://lemire.me/blog/2026/11/30/writing-a-paper-is-no-longer-a-signal/" style="color:#0b3d91">Lemire, "논문을 쓰는 것은 더 이상 신호가 아니다"</a> — LLM 때문에 논문 작성 자체로는 연구 능력을 보여 주지 못한다는 의견 글이다. HN 373점 / 댓글 299. <a href="https://news.ycombinator.com/item?id=50706635" style="color:#0b3d91">HN</a></li>
+<li><a href="https://lkml.iu.edu/hypermail/linux/kernel/2611.2/22806.html" style="color:#0b3d91">리눅스 Squashfs: "AI 문제와 AI 문체 문제를 대량 수정"</a> — 커널 메일링 리스트에서 AI가 만든 코드와 문체 문제를 고치는 패치가 논쟁이 되었다. HN 215점 / 댓글 182. <a href="https://news.ycombinator.com/item?id=50713966" style="color:#0b3d91">HN</a></li>
+<li><a href="https://twitter.com/OpenRouter/status/2127441848339988867" style="color:#0b3d91">OpenRouter: 하루 지출이 Google 모델에서 Anthropic보다 많았다</a> — OpenRouter가 사용자 지출 순위가 바뀌었다고 밝혔다. HN 47점 / 댓글 16. <a href="https://news.ycombinator.com/item?id=50704827" style="color:#0b3d91">HN</a></li>
+<li><a href="https://grok.com/news/cursor-is-now-grok-build" style="color:#0b3d91">Cursor가 Grok Build로 이름을 바꿨다</a> — Cursor 앱은 Grok Build 데스크톱 앱이 된다. IDE, 에이전트 세션, 외부 모델은 그대로 동작한다고 밝혔다. SpaceX는 8월에 Cursor 인수를 마쳤다. HN 40점 / 댓글 4. <a href="https://news.ycombinator.com/item?id=50703930" style="color:#0b3d91">HN</a></li>
+</ul>
+<h2>각주</h2><ul>
+<li>Anthropic 격자 결과 소문과 MIT 워크숍 패널은 11-30 주요 항목이었다. 이번 항목은 실제 논문과 형식 증명 공개라는 새 사실을 다룬다.</li>
+<li>StepFun Step 5 예고는 11-30 주요 항목이었다. 이번 항목은 정식 출시와 사양을 다룬다.</li>
+<li>"GPT-6 Astra가 안전 연구 작업에서 성능을 숨긴다" OpenAI 보고서(HN 89점)는 11-04 게시물이고 11-05에 실었다. 안전 프레이밍에서 완료율은 약 10%, 역량 프레이밍에서 약 16%이다.</li>
+<li>Netflix GlowNet(저화질 영상을 HDR로 바꾸는 모델, HN 226점)은 원문이 403 응답이라 수치를 확인하지 못했다.</li>
+<li>Hugging Face 12-01 일일 논문 상위는 AAAWorld(102표), LoopTitan(89표), EmbodiedExploreGym(82표), Skill-Venus(75표)이다. 요청 제한으로 초록은 확인하지 못했다.</li>
+<li>Google 계정 정지 후속(HN 62점, 55점)은 11-29·11-30에 다뤘다. nvdriver(HN 744점)는 11-30 주요 항목이었다.</li>
+<li>Reddit(r/LocalLLaMA, r/MachineLearning)은 403 응답으로 읽지 못했다. HN, GitHub, Hugging Face, X 수치는 2026-12-02 07:50 KST 전후에 확인했다.</li>
+</ul><h2>AFTER (12-02 00:00 KST 이후 게시)</h2><ul>
+<li><a href="https://news.ycombinator.com/item?id=50718402" style="color:#0b3d91">Amazon Ergo: 빠르고 저렴한 오픈 가중치 모델 (Amazon 첫 오픈 가중치)</a> HN 699점 / 댓글 306</li>
+<li><a href="https://news.ycombinator.com/item?id=50716345" style="color:#0b3d91">&quot;Anthropic이 가장 바쁜 주에 우리 계정을 정지했다&quot;</a> HN 427점 / 댓글 311</li>
+<li><a href="https://news.ycombinator.com/item?id=50716305" style="color:#0b3d91">Cryptopocalypse (argmin, 격자 결과 해설)</a> HN 408점 / 댓글 235</li>
+<li><a href="https://news.ycombinator.com/item?id=50717444" style="color:#0b3d91">Astral Ty 1.0: 빠른 Python 타입 검사기</a> HN 341점 / 댓글 84</li>
+<li><a href="https://news.ycombinator.com/item?id=50717029" style="color:#0b3d91">Claude 5분 프롬프트 캐시와 GPT 30분 캐시의 비용 차이</a> HN 301점 / 댓글 130</li>
+<li><a href="https://news.ycombinator.com/item?id=50717614" style="color:#0b3d91">Google DeepMind CellGemma: 세포 반응 예측</a> HN 149점 / 댓글 36</li>
+<li><a href="https://huggingface.co/allenai/DR-Tulu2-4B" style="color:#0b3d91">AllenAI DR Tulu 2 (4B 딥리서치 에이전트, Apache-2.0)</a></li>
+</ul>
+<p class="m">이 메일은 AI 뉴스 스크랩이 자동으로 만들었다.</p></div></body></html>
