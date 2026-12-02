@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 데일리 다이제스트 — 2026-12-02</title><style>body{background:#fafaf7;color:#222;font-family:-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;line-height:1.65;margin:0;padding:16px}.w{max-width:680px;margin:auto}h1{font-size:22px}h2{font-size:18px;border-bottom:2px solid #ddd;padding-bottom:4px;margin-top:28px}h3{font-size:16px;margin:18px 0 6px}p{margin:6px 0}.m{color:#666;font-size:13px}li{margin:4px 0}</style></head><body><div class="w">
+<h1>AI 데일리 다이제스트 — 2026-12-02</h1>
+<p class="m">대상 기간: 2026-12-02 00:00–24:00 KST. HN·GitHub·Hugging Face 수치는 2026-12-03 08:10 KST 전후에 확인했다. 벤치마크는 별도 표시가 없으면 발표자 자체 수치이다.</p>
+<h2>요약</h2><ul>
+<li>Amazon이 첫 오픈 가중치 모델 Ergo를 공개했다. 1.1T 전체, 55B 활성 MoE이고 문맥은 1M 토큰이다. DeepSWE 74.2%이다. HN 1,771점으로 이날 AI 글 중 가장 높다.</li>
+<li>Astral이 Python 타입 검사기 ty 1.0을 냈다. OpenAI 내부 이전에서 중앙값 24배 빨라졌다. Google DeepMind는 세포 반응 예측 모델 CellGemma(E4B, Apache 2.0)를 공개했다.</li>
+<li>작은 오픈 모델이 많이 나왔다. Caveling-2-Mini는 추론 토큰을 43.1% 줄였다. Recursive Flint 1.1은 40B-A2.5B 코딩 모델이다. Ai2 DR Tulu 2는 4B 딥리서치 에이전트이다.</li>
+<li>Requesty 분석: Claude 비용의 23.1%가 만료된 프롬프트 캐시를 다시 쓰는 데 들었다. GPT는 9.3%이다.</li>
+<li>Reddit(r/LocalLLaMA 등)은 이번에도 403 응답으로 읽지 못했다.</li>
+</ul>
+<h2>기술 (모델·오픈소스·논문)</h2>
+<h3>1. <a href="https://www.aboutamazon.com/amazon-ergo" style="color:#0b3d91">Amazon Ergo: Amazon 첫 오픈 가중치 모델 (1.1T-A55B, 1M 문맥)</a></h3>
+<p class="m">출처. Amazon 발표 글, Hugging Face 모델 카드, Hacker News</p>
+<p><b>요약.</b> Amazon FMR이 12-01(미국 시간)에 Ergo를 공개했다. 1.1T 전체, 55B 활성 MoE이다. 문맥은 1M 토큰이고 출력은 최대 128K 토큰이다. 입력은 텍스트만 받는다. 자체 수치: DeepSWE 74.2%(Kimi K3.1 Pro 77.9, Opus 5.5 71.3, GLM 5.3 69.5). Terminal-Bench 4.0 46.2%(Kimi K3.1 Pro 63.3). 내부 FMR-Bench AI SWE 65.4(Kimi K3.1 Pro 58.6, Opus 5.5 85.3, GPT-6 Astra 80.8).</p>
+<p><b>왜 중요한가.</b> 미국 오픈 가중치 모델 중 보고한 코딩 벤치마크 7개에서 1위라고 Amazon이 밝혔다. Bedrock 가격은 100만 토큰당 입력 $1, 출력 $3이다. 초당 400토큰 이상이다. 로컬 실행: MXFP4 가중치가 626GB이다. SGLang과 vLLM이 첫날부터 지원한다. 라이선스는 "Amazon Ergo Open-Weights License"이고 Apache·MIT가 아니다.</p>
+<p class="m">반응. HN 1,771점 / 댓글 686. HF Amazon-FMR/Ergo 좋아요 1,571. 링크: <a href="https://www.aboutamazon.com/amazon-ergo" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50718402" style="color:#0b3d91">HN</a> · <a href="https://huggingface.co/Amazon-FMR/Ergo" style="color:#0b3d91">Hugging Face</a></p>
+<h3>2. <a href="https://astral.sh/blog/ty-1.0" style="color:#0b3d91">Astral ty 1.0: Rust로 쓴 빠른 Python 타입 검사기·언어 서버</a></h3>
+<p class="m">출처. Astral 블로그, GitHub, Hacker News</p>
+<p><b>요약.</b> uv와 Ruff를 만든 Astral이 ty 1.0을 냈다. mypy, Pyright, Pyrefly의 대안이다. 프로젝트 18개 중 16개에서 가장 빨랐다. 기하평균으로 Pyrefly보다 1.46배, Zuban보다 3.56배 빠르다. 타입 적합성 테스트에서 오탐 14개, 미탐 13개이다(베타 때 224개, 405개). mypy는 오탐 190개, 미탐 109개이다.</p>
+<p><b>왜 중요한가.</b> ty는 OpenAI에서 기본 타입 검사기이다. 이전 후 중앙값 24배 빨라졌다. 최대 메모리는 73% 줄었다. 코딩 에이전트가 빠른 타입 검사로 결과를 바로 확인할 수 있다. 판정: 써볼 만함. 1.0이고 큰 사용처가 있다.</p>
+<p class="m">반응. HN 706점 / 댓글 159. GitHub 별 20,417, MIT, 마지막 push 12-03 06:29 KST. 링크: <a href="https://astral.sh/blog/ty-1.0" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50717444" style="color:#0b3d91">HN</a> · <a href="https://github.com/astral-sh/ty" style="color:#0b3d91">GitHub</a></p>
+<h3>3. <a href="https://deepmind.google/models/gemma/cellgemma/" style="color:#0b3d91">Google DeepMind CellGemma: 약물에 대한 세포 반응을 예측하는 오픈 모델</a></h3>
+<p class="m">출처. Google DeepMind 모델 페이지, Google 블로그, Hugging Face 모델 카드, Hacker News</p>
+<p><b>요약.</b> CellGemma는 Gemma 4 E4B 구조 위에 만든 생물학 모델이다. 사람 유전자용 토큰 약 20,000개를 따로 넣었다. 세포 상태 5억 6,400만 개 이상으로 학습했다. 약물, 사이토카인, CRISPR, 환자 종양 치료 반응을 예측한다. 10개 벤치마크의 32개 분할 모두에서 집단 평균을 이겼다고 밝혔다.</p>
+<p><b>왜 중요한가.</b> 워크스테이션 GPU 한 장으로 가상 약물 검사를 돌릴 수 있다. 실험실 검증도 있다. 저항성 종양 세포를 CAR T 치료에 민감하게 만드는 약물 후보를 찾았다. 라이선스는 Apache 2.0이다.</p>
+<p class="m">반응. HN 558점 / 댓글 108(모델 페이지), 303점 / 댓글 80(블로그). HF google/cellgemma-e4b 좋아요 313. 링크: <a href="https://deepmind.google/models/gemma/cellgemma/" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50726701" style="color:#0b3d91">HN</a> · <a href="https://news.ycombinator.com/item?id=50717614" style="color:#0b3d91">HN(블로그)</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/" style="color:#0b3d91">Google 블로그</a> · <a href="https://huggingface.co/google/cellgemma-e4b" style="color:#0b3d91">Hugging Face</a></p>
+<h3>4. <a href="https://caveman.so/news/introducing-caveling-2-mini" style="color:#0b3d91">Caveling-2-Mini: 생각을 줄인 Inkling-2-Mini 후속 학습판</a></h3>
+<p class="m">출처. Caveman 블로그, Hugging Face, Hacker News</p>
+<p><b>요약.</b> Inkling-2-Mini(26B 전체, 3.4B 활성 루프 MoE)를 후속 학습했다. 반복 자기 점검과 막다른 추론을 줄였다. xhigh 설정의 9개 벤치마크에서 정확도 100.5%를 유지했다. 추론 토큰은 43.1% 줄었다. 완료까지 평균 약 1.71배 빠르다(추정). 학습하지 않은 비전 벤치마크에서는 정확도 99.3%, 출력 토큰 54.0% 감소이다.</p>
+<p><b>왜 중요한가.</b> Inkling-2-Mini는 정확하지만 생각이 너무 길다는 평가를 받았다. 같은 구조와 채팅 템플릿을 쓰므로 바로 바꿔 쓸 수 있다. 측정은 RTX PRO 6000 Blackwell에서 했다. 라이선스는 Apache-2.0이다. 판정: 써볼 만함. Inkling-2-Mini 사용자에게 바로 이득이다.</p>
+<p class="m">반응. HN 155점 / 댓글 20. HF caveman-so/caveling-2-mini 좋아요 155. 링크: <a href="https://caveman.so/news/introducing-caveling-2-mini" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50721160" style="color:#0b3d91">HN</a> · <a href="https://huggingface.co/caveman-so/caveling-2-mini" style="color:#0b3d91">Hugging Face</a></p>
+<h3>5. <a href="https://huggingface.co/RecursiveSI/flint-v1.1" style="color:#0b3d91">Recursive Flint 1.1: 40B-A2.5B 코딩 에이전트 모델 업데이트</a></h3>
+<p class="m">출처. Hugging Face 모델 카드, X 뉴스 요약</p>
+<p><b>요약.</b> Flint 1.1은 39.8B 전체, 약 2.5B 활성 MoE이다. 문맥은 262,144 토큰이다. Terminal-Bench 2.1 64.5%, SWE-bench Verified 76.6%, MCP-Atlas(필터) 66.8%이다. X 뉴스 요약은 이전 Flint가 Terminal-Bench 2.1 54.9%, MCP-Atlas 44.2%였다고 전한다. 코딩 하네스 6종에서 실행 불가 도구 호출 오류는 0.4% 이하이다.</p>
+<p><b>왜 중요한가.</b> 4비트(NVFP4) 양자화 손실이 작다. 해결률은 92.0%에서 90.8%로 1.2점만 내려갔다(이전 Flint는 3.4점). 로컬 실행: BF16 약 80GB, B300 또는 H200 한 장이다. GGUF 판도 나왔다. 라이선스는 Apache-2.0이다. 판정: 써볼 만함. 작은 활성 파라미터로 로컬 코딩 에이전트에 맞다.</p>
+<p class="m">반응. HF RecursiveSI/flint-v1.1 좋아요 44(12-02 13:30 KST 업로드). HN 30점 이상 글은 없음. 링크: <a href="https://huggingface.co/RecursiveSI/flint-v1.1" style="color:#0b3d91">원문</a> · <a href="https://x.com/i/trending/2128194973153820922" style="color:#0b3d91">X 뉴스</a> · <a href="https://huggingface.co/unsloth/flint-v1.1-GGUF" style="color:#0b3d91">GGUF</a></p>
+<h3>6. <a href="https://allenai.org/blog/dr-tulu2" style="color:#0b3d91">Ai2 DR Tulu 2: 시뮬레이션 검색 환경으로 학습한 4B 딥리서치 에이전트</a></h3>
+<p class="m">출처. Ai2 블로그, GitHub, Hugging Face</p>
+<p><b>요약.</b> Qwen3.5-4B에서 시작해 강화학습만으로 학습했다. 증류는 쓰지 않았다. 새 프레임워크 DR-Anything이 문서 모음에서 검색 환경과 문제, 채점 기준을 만든다. 10개 벤치마크 평균은 30.8에서 49.3으로 올랐다. 최강 공개 기준(Tongyi DeepResearch)보다 평균 9.7점 높다.</p>
+<p><b>왜 중요한가.</b> 학습 중 검색 API 비용이 $4,548에서 $17.52로 줄었다. 검색 대기는 186초에서 0.8초로 줄었다. 시뮬레이션 학습이 실제 웹에서도 같은 성능을 냈다. 가중치, 코드, 환경을 모두 공개했다. 판정: 지켜볼 만함. 자체 문서용 검색 에이전트 학습에 쓸 수 있다.</p>
+<p class="m">반응. GitHub allenai/dr-tulu2 별 49, Apache-2.0. HF DR-Tulu2-4B 좋아요 28. HN 30점 이상 글은 없음. 링크: <a href="https://allenai.org/blog/dr-tulu2" style="color:#0b3d91">원문</a> · <a href="https://github.com/allenai/dr-tulu2" style="color:#0b3d91">GitHub</a> · <a href="https://huggingface.co/allenai/DR-Tulu2-4B" style="color:#0b3d91">Hugging Face</a></p>
+<h3>7. <a href="https://www.requesty.ai/blog/claude-5-minute-prompt-cache" style="color:#0b3d91">Claude 5분 프롬프트 캐시와 GPT 30분 캐시: 휴식 시간의 비용</a></h3>
+<p class="m">출처. Requesty 블로그, Hacker News</p>
+<p><b>요약.</b> Requesty가 30일 동안의 코딩 에이전트 트래픽을 분석했다. Claude 비용의 23.1%가 만료된 캐시를 다시 쓰는 데 들었다. GPT는 9.3%이다. 차이는 기본 TTL에서 온다. Claude는 5분, GPT-6.1 Sol은 최소 30분이다. Opus 5.5 210,000토큰 세션에서 8분 쉬면 $0.04 읽기가 $1.05 쓰기로 바뀐다.</p>
+<p><b>왜 중요한가.</b> 캐시 배수(읽기 0.05배, 쓰기 1.25배)는 같다. 그래서 TTL이 실제 비용을 정한다. 대부분 도구가 Claude 1시간 캐시 옵션을 거의 쓰지 않는다. 에이전트 비용을 줄이려면 캐시 TTL 설정을 확인해야 한다.</p>
+<p class="m">반응. HN 454점 / 댓글 202. 링크: <a href="https://www.requesty.ai/blog/claude-5-minute-prompt-cache" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50717029" style="color:#0b3d91">HN</a></p>
+<h3>8. <a href="https://huggingface.co/LumineResearch/Lumine2" style="color:#0b3d91">Lumine 2: AAA 게임 본편을 끝까지 깬 공개 게임 에이전트 (9B)</a></h3>
+<p class="m">출처. Hugging Face 모델 카드, GitHub</p>
+<p><b>요약.</b> Qwen3.5-9B 기반의 범용 게임 에이전트이다. 화면을 보고 키보드와 마우스로 플레이한다. Cyberpunk 2077 본편을 23.7시간에 끝냈다. Marvel's Spider-Man 2는 약 23시간이다. 평가한 35개 게임 중 14개는 학습에 없던 게임이다.</p>
+<p><b>왜 중요한가.</b> RTX 5090 한 장에서 게임과 함께 실시간으로 돈다. 단계당 평균 136ms, 최대 VRAM 14.1GB이다. 라이선스는 Apache-2.0이다. 판정: 지켜볼 만함. 컴퓨터 사용 에이전트 연구에 좋은 공개 기준이다.</p>
+<p class="m">반응. HF 좋아요 178. GitHub LumineResearch/Lumine2 별 323, Apache-2.0. HN 30점 이상 글은 없음. 링크: <a href="https://huggingface.co/LumineResearch/Lumine2" style="color:#0b3d91">원문</a> · <a href="https://github.com/LumineResearch/Lumine2" style="color:#0b3d91">GitHub</a> · <a href="https://arxiv.org/abs/2612.02332" style="color:#0b3d91">기술 보고서</a></p>
+<h3>9. <a href="https://huggingface.co/baidu/Unlimited-SVG" style="color:#0b3d91">Baidu Unlimited-SVG: 이미지를 편집 가능한 SVG로 다시 그리는 0.5B 활성 모델</a></h3>
+<p class="m">출처. Hugging Face 모델 카드, GitHub, Hacker News</p>
+<p><b>요약.</b> DeepSeek-OCR 위에 만든 멀티모달 모델이다. 2048×2048 이미지를 시각 토큰 1,024개로 줄인다. MoE 디코더는 토큰당 약 0.5B만 쓴다. 10,000토큰이 넘는 SVG도 실시간으로 만든다고 밝혔다. 품질 비교 수치는 출처에 없음.</p>
+<p><b>왜 중요한가.</b> 큰 API 모델 없이 로컬 GPU에서 이미지를 벡터로 바꿀 수 있다. 라이선스는 MIT이다. 판정: 써볼 만함. 다이어그램·도면 벡터화에 바로 쓸 수 있다.</p>
+<p class="m">반응. HN 32점 / 댓글 4. HF 좋아요 1,319. GitHub baidu/Unlimited-SVG 별 2,011, MIT. 링크: <a href="https://huggingface.co/baidu/Unlimited-SVG" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50725676" style="color:#0b3d91">HN</a> · <a href="https://github.com/baidu/Unlimited-SVG" style="color:#0b3d91">GitHub</a></p>
+<h3>10. <a href="https://github.com/aurekaresearch/OpenDDE" style="color:#0b3d91">Aureka OpenDDE-v2: 1B 전 원자 생체분자 구조 예측·결합체 설계 모델</a></h3>
+<p class="m">출처. GitHub 릴리스, X 뉴스 요약</p>
+<p><b>요약.</b> OpenDDE 2.0.0이 12-02 00:42 KST에 나왔다. 1,021M 파라미터이다. 구조 예측, 제약 조건 공동 폴딩, 새 결합체 설계를 한다. X 뉴스 요약은 OpenBench에서 최대 +20.8점, A-Alpha Bio Atlas 적중률 20.6%를 전한다. 2주마다 실제 실험 데이터로 다시 학습한다고 밝혔다.</p>
+<p><b>왜 중요한가.</b> 코드는 Apache-2.0이다. v2 가중치는 별도 "OpenDDE-v2 Community License"이다. alphaXiv의 기술 보고서 원고는 철회 상태이다. 그래서 수치는 아직 검증되지 않았다. 판정: 지켜볼 만함.</p>
+<p class="m">반응. GitHub 별 573. HN 30점 이상 글은 없음. 링크: <a href="https://github.com/aurekaresearch/OpenDDE" style="color:#0b3d91">원문</a> · <a href="https://github.com/aurekaresearch/OpenDDE/releases" style="color:#0b3d91">릴리스</a> · <a href="https://x.com/i/trending/2127866334155268174" style="color:#0b3d91">X 뉴스</a></p>
+<h3>11. <a href="https://arxiv.org/abs/2612.02442" style="color:#0b3d91">Freehand 논문: 에이전트 하네스에도 "쓴 교훈"이 왔다</a></h3>
+<p class="m">출처. arXiv, Hugging Face 일일 논문</p>
+<p><b>요약.</b> Freehand는 모델에 셸, 자체 메모리, 비용 미터만 준다. 나머지 결정은 모델이 한다. 5개 분야, 3개 모델 계열에서 시험했다. 11개 설정 모두에서 Codex, Claude Code, Gemini CLI를 이겼다. 평균 5.1점 높고 비용은 49% 낮다.</p>
+<p><b>왜 중요한가.</b> 고정 프롬프트와 도구 세트가 최신 모델에는 오히려 제약이라는 주장이다. 다른 하네스는 같은 작업에 17~62% 더 걸렸다. 하네스를 만드는 팀은 설계를 다시 볼 만하다.</p>
+<p class="m">반응. HF 일일 논문 12-02 1위, 140표. 링크: <a href="https://arxiv.org/abs/2612.02442" style="color:#0b3d91">원문</a> · <a href="https://huggingface.co/papers/2612.02442" style="color:#0b3d91">HF 논문</a></p>
+<h3>12. <a href="https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/" style="color:#0b3d91">Simon Willison: 코드로 만든 AI 그림이 이미지 모델 그림보다 쓸모 있다</a></h3>
+<p class="m">출처. Simon Willison 블로그, Hacker News</p>
+<p><b>요약.</b> 2026년 하반기 LLM은 SVG나 코드로 그림을 잘 그린다. Gemini 4 Neon으로 SVG 포스터를 만든 과정을 보여 준다. 결과는 텍스트와 도형을 직접 고칠 수 있다. 게시는 11-28이다.</p>
+<p><b>왜 중요한가.</b> 이미지 모델 결과는 고치기 어렵다. 코드로 만든 그림은 에이전트와 사람이 계속 고칠 수 있다.</p>
+<p class="m">반응. HN 442점 / 댓글 197. 링크: <a href="https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50724017" style="color:#0b3d91">HN</a></p>
+<h2>기업·정책·사회</h2><ul>
+<li><a href="https://weli.dev/blog/anthropic-suspended-us-in-the-most-critical-time-of-the-year/" style="color:#0b3d91">"Anthropic이 가장 바쁜 주에 우리 계정을 정지했다"</a> — 쇼핑몰 지원 에이전트 회사의 글이다. 회귀 테스트 트래픽이 증류로 오인되었다고 주장한다. claude-opus-5-5 사용이 설명 없이 정지되었다. HN 496점 / 댓글 363. <a href="https://news.ycombinator.com/item?id=50716345" style="color:#0b3d91">HN</a></li>
+<li><a href="https://www.argmin.net/p/cryptopocalypse" style="color:#0b3d91">Cryptopocalypse (Ben Recht)</a> — AI 회사가 암호를 깼다는 소문은 무책임하다는 의견 글이다. 11-30~12-01 격자 논문 논란에 대한 반응이다. HN 751점 / 댓글 423. <a href="https://news.ycombinator.com/item?id=50716305" style="color:#0b3d91">HN</a></li>
+<li><a href="https://eugenrochko.com/robots" style="color:#0b3d91">Eugen Rochko(Mastodon 창립자), "AI에 대한 반대"</a> — 생성형 AI에 대한 반대 이유를 정리한 글이다. HN 459점 / 댓글 672. <a href="https://news.ycombinator.com/item?id=50729515" style="color:#0b3d91">HN</a></li>
+<li><a href="https://gamemaker.io/en/blog/gamemaker-ai-contributions" style="color:#0b3d91">GameMaker, Godot의 AI 기여 정책을 채택</a> — 오픈소스 기여에서 AI 생성 코드 규칙을 Godot와 맞춘다. HN 183점 / 댓글 179. <a href="https://news.ycombinator.com/item?id=50729675" style="color:#0b3d91">HN</a></li>
+<li><a href="https://github.com/Vinay-Umrethe/heretic" style="color:#0b3d91">Heretic 저장소, 새 공식 커뮤니티가 관리</a> — 개발자 사망 보도 뒤 커뮤니티가 저장소를 이어받았다. 별 549, AGPL-3.0. HN 204점 / 댓글 30. <a href="https://news.ycombinator.com/item?id=50724245" style="color:#0b3d91">HN</a></li>
+<li><a href="https://fortune.com/2026/11/30/character-ai-auction-chats-2-1-million-minors-42-attorneys-general/" style="color:#0b3d91">Character.AI, 미성년자 210만 계정 대화 경매 추진. 주 법무장관 42명이 소송</a> — 파산 절차에서 대화 데이터 매각을 막으려는 소송이다. HN 48점 / 댓글 6. <a href="https://news.ycombinator.com/item?id=50721170" style="color:#0b3d91">HN</a></li>
+</ul>
+<h2>각주</h2><ul>
+<li>GLM-5.4는 11-23 주요 항목이었다. 12-02에는 Mistral Cloud에 첫날 추가되었다(Vercel AI Gateway는 12-01). 오픈 가중치는 아직 없다.</li>
+<li>Heretic 저장소 보관은 11-28 주요 항목, 개발자 사망 보도는 12-01 기업 항목이었다.</li>
+<li>"The Bitter Lesson Ate Your AI Factory"(HN 331점)는 10-26 게시물이다. NVIDIA Nemotron 4 계획 발표는 12-01 20:50 KST 전후 기사라 대상 기간 밖이다.</li>
+<li>Hugging Face 12-02 일일 논문 상위: Freehand(140표), Video Models as Generative Renderers(118표), EnvOpt(86표), EvalOpt(62표).</li>
+<li>Hugging Face Fall 2026 State of Open Source 보고서: Hub 모델 300만 개 돌파. 개인 개발자가 다운로드의 39%이다(X 뉴스 요약).</li>
+<li>Reddit(r/LocalLLaMA, r/MachineLearning)은 403 응답으로 읽지 못했다. HN, GitHub, Hugging Face, X 수치는 2026-12-03 08:10 KST 전후에 확인했다.</li>
+</ul><h2>AFTER (12-03 00:00 KST 이후 게시)</h2><ul>
+<li><a href="https://news.ycombinator.com/item?id=50730738" style="color:#0b3d91">NSA, 양자내성암호로 즉시 전환 권고</a> HN 1,399점 / 댓글 795</li>
+<li><a href="https://news.ycombinator.com/item?id=50734452" style="color:#0b3d91">Filippo Valsorda, NSA 권고 해설</a> HN 368점 / 댓글 119</li>
+<li><a href="https://news.ycombinator.com/item?id=50735572" style="color:#0b3d91">Dwarkesh: Anthropic과 OpenAI는 비공개 내부 모델을 공개해야 한다</a> HN 333점 / 댓글 171</li>
+<li><a href="https://news.ycombinator.com/item?id=50730556" style="color:#0b3d91">NVIDIA·SpaceX, 우주 데이터센터 협력</a> HN 224점 / 댓글 645</li>
+<li><a href="https://news.ycombinator.com/item?id=50736464" style="color:#0b3d91">WireGuard 양자내성판, WireGuard v2, AI 발견</a> HN 200점 / 댓글 25</li>
+<li><a href="https://news.ycombinator.com/item?id=50732125" style="color:#0b3d91">Gemini 4 Live, Gemini 4 Live Translate</a> HN 113점 / 댓글 19</li>
+<li><a href="https://news.ycombinator.com/item?id=50731215" style="color:#0b3d91">DeepMind: 에이전트와 형식 검증으로 더 빠른 양자 알고리즘 찾기</a> HN 88점 / 댓글 19</li>
+<li><a href="https://x.com/i/trending/2128183920151708108" style="color:#0b3d91">Ai2 MolmoWeb 2 (4B·9B·27B 오픈 웹 에이전트, 12-03 02:46 KST 전후)</a></li>
+<li><a href="https://x.com/i/trending/2128178519360618538" style="color:#0b3d91">Subquadratic SubQ Savant (4M 토큰 문맥)</a></li>
+<li><a href="https://x.com/i/trending/2128237569276104804" style="color:#0b3d91">Scale AI RSI Bench (자기 개선 연구 벤치마크 40과제)</a></li>
+</ul>
+<p class="m">이 메일은 AI 뉴스 스크랩이 자동으로 만들었다.</p></div></body></html>
