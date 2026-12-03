@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 데일리 다이제스트 — 2026-12-03</title><style>body{background:#fafaf7;color:#222;font-family:-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;line-height:1.65;margin:0;padding:16px}.w{max-width:680px;margin:auto}h1{font-size:22px}h2{font-size:18px;border-bottom:2px solid #ddd;padding-bottom:4px;margin-top:28px}h3{font-size:16px;margin:18px 0 6px}p{margin:6px 0}.m{color:#666;font-size:13px}li{margin:4px 0}</style></head><body><div class="w">
+<h1>AI 데일리 다이제스트 — 2026-12-03</h1>
+<p class="m">대상 기간: 2026-12-03 00:00–24:00 KST. HN·GitHub·Hugging Face 수치는 2026-12-04 08:00 KST 전후에 확인했다. 벤치마크는 별도 표시가 없으면 발표자 자체 수치이다.</p>
+<h2>요약</h2><ul>
+<li>Ai2가 오픈 웹 에이전트 MolmoWeb 2(4B·9B·27B)를 공개했다. 27B 모델은 Online-Mind2Web에서 75.3%이다. 약 12배 큰 GLM-5.3 Flash(70.7%)보다 높다. 가중치, 데이터, 학습 코드를 모두 공개했다.</li>
+<li>Anthropic이 Claude가 쓴 논문과 Lean 4 증명을 공개했다. 내용은 힐베르트 공간 불변 부분공간 문제의 반례이다. llm.asm은 OS 없이 RTX 3090에서 Qwen3.6-35B-A3B를 돌린다. llama.cpp CUDA보다 생성 속도가 최대 46% 빠르다고 밝혔다.</li>
+<li>Subquadratic SubQ Savant는 4M 토큰 문맥 API 모델이다. 입력 100만 토큰당 $0.10이다. Scale RSI Bench에서는 가장 좋은 모델도 격차의 29.7%만 줄였다.</li>
+<li>NSA가 양자내성암호(PQC)로 즉시 전환하라고 권고했다. HN 2,700점으로 이날 가장 큰 글이다. Cloudflare는 완전 전환 목표를 2027년으로 당겼다.</li>
+<li>Reddit(r/LocalLLaMA 등)은 이번에도 403 응답으로 읽지 못했다. MiniMax-M4와 Prelude 9B는 대상 기간 뒤에 나와 AFTER에 넣었다.</li>
+</ul>
+<h2>기술 (모델·오픈소스·논문)</h2>
+<h3>1. <a href="https://allenai.org/blog/molmoweb2" style="color:#0b3d91">Ai2 MolmoWeb 2: 완전 공개 시각 웹 에이전트 (4B·9B·27B)</a></h3>
+<p class="m">출처. Ai2 블로그, 기술 보고서, Hugging Face 모델 카드, GitHub</p>
+<p><b>요약.</b> MolmoWeb 2는 화면 캡처를 보고 다음 브라우저 동작(클릭, 입력, 스크롤)을 내는 에이전트이다. 모델 카드 기준 Qwen3.5 위에 SFT와 GRPO 강화학습을 했다. 27B는 Online-Mind2Web 75.3%이다(사람 평가 72.7%). 같은 표에서 GLM-5.3 Flash는 70.7%, Fara1.5-27B는 57.0%이다. 장기 과제 Odysseys 완전 해결률은 46.0%이다(GPT-5.4 33.5%, GLM-5.3 Flash 39.2%). WebVoyager는 94.2%이고 GLM-5.3 Flash(95.4%)보다 조금 낮다.</p>
+<p><b>왜 중요한가.</b> 실제 웹사이트에서 한 강화학습이 가장 큰 향상을 냈다. 27B는 SFT 뒤 64.8%에서 RL 뒤 75.3%로 올랐다. 거절 데이터를 조금 넣어 WebTailBench 거절률이 61.9%에서 95.5%로 올랐다. 라이선스는 Apache 2.0이다. 학습 시퀀스는 최대 16,384 토큰이다. 수치는 모두 Ai2 자체 측정이다. 판정: 써볼 만함. 가중치, 데이터, 학습 코드가 모두 있다.</p>
+<p class="m">반응. GitHub allenai/molmoweb 별 647, Apache-2.0, 마지막 push 12-03 00:40 KST. HF molmoweb2_27B 좋아요 16. HN 반응 없음. 링크: <a href="https://allenai.org/blog/molmoweb2" style="color:#0b3d91">원문</a> · <a href="https://allenai.org/papers/molmoweb2" style="color:#0b3d91">기술 보고서</a> · <a href="https://huggingface.co/allenai/molmoweb2_27B" style="color:#0b3d91">Hugging Face</a> · <a href="https://github.com/allenai/molmoweb" style="color:#0b3d91">GitHub</a></p>
+<h3>2. <a href="https://github.com/anthropics/formal-math/tree/main/isp-hilbert-spaces" style="color:#0b3d91">Claude가 찾은 불변 부분공간 문제의 반례 (Lean 4 증명 공개)</a></h3>
+<p class="m">출처. GitHub anthropics/formal-math, Hacker News</p>
+<p><b>요약.</b> Anthropic이 formal-math 저장소에 새 프로젝트를 올렸다. 내용은 ℓ² 위의 유계 연산자 하나이다. 이 연산자의 닫힌 불변 부분공간은 {0}과 ℓ²뿐이다. 따라서 가분 복소 힐베르트 공간의 불변 부분공간 문제는 부정적으로 풀린다. 논문 저자는 Claude로 적혀 있다. 증명은 Lean 4 v4.34.1과 Mathlib으로 기계 검증했다.</p>
+<p><b>왜 중요한가.</b> 함수해석학의 오래된 공개 문제이다. HN 댓글은 이 반례 논문이 4쪽이라고 적었다. HN에 인용된 요약에 따르면 2023년 Enflo와 Neville의 예비 논문은 반대 결론을 주장했다. 이 논문은 그 충돌을 따로 다루지 않는다. 같은 저장소의 VP≠VNP(11-24)와 격자 논문(12-01)에 이은 세 번째 큰 결과이다. 전문가 검토는 아직 출처에 없음.</p>
+<p class="m">반응. HN 48점 / 댓글 5(alphaXiv), 31점 / 댓글 6(PDF). 저장소 별 1,800, Apache-2.0, 마지막 push 12-03 03:17 KST. 링크: <a href="https://github.com/anthropics/formal-math/tree/main/isp-hilbert-spaces" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50733470" style="color:#0b3d91">HN</a> · <a href="https://news.ycombinator.com/item?id=50734752" style="color:#0b3d91">HN(PDF)</a> · <a href="https://github.com/anthropics/formal-math" style="color:#0b3d91">저장소</a></p>
+<h3>3. <a href="https://github.com/alesha-pro/llm.asm" style="color:#0b3d91">llm.asm: OS 없이 UEFI에서 바로 Qwen3.6-35B-A3B를 돌리는 528KB 어셈블리 엔진</a></h3>
+<p class="m">출처. GitHub alesha-pro/llm.asm, 작성자 X 글, localusecases.com</p>
+<p><b>요약.</b> Alexey Fateev가 528KB BOOTX64.EFI 파일 하나를 공개했다. Linux, CUDA, C, libc 없이 RTX 3090을 직접 켠다. GPU 코드는 SM86 SASS로 직접 어셈블했다. 20.5GB GGUF(Q4_K_M)를 읽고 64K 문맥으로 돌린다. LAN에서 OpenAI 호환 API와 웹 채팅을 제공한다. 채팅 속도는 초당 204~234 토큰이다.</p>
+<p><b>왜 중요한가.</b> 같은 RTX 3090에서 llama.cpp CUDA와 비교했다(3회 평균). Qwen3.5-35B 생성 224.55 대 153.51 tok/s(+46%), 프리필 5,610 대 5,111 tok/s(+9.8%)이다. Qwen3.6-35B는 생성 +44%, 프리필 +9.1%이다. 지원 GPU는 Ampere SM86뿐이다. 네트워크는 Intel e1000만 지원한다. 독립 검증은 아직 없다. 11-26에는 같은 저장소의 24KB CPU OS(Qwen3-0.6B)를 다뤘다. 판정: 지켜볼 만함. 결과는 놀랍지만 하드웨어 범위가 좁다.</p>
+<p class="m">반응. GitHub 별 5,526, MIT, 마지막 push 12-04 00:43 KST. HN 별도 글 없음. 링크: <a href="https://github.com/alesha-pro/llm.asm" style="color:#0b3d91">원문</a> · <a href="https://github.com/alesha-pro/llm.asm/tree/main/00-engine" style="color:#0b3d91">00-engine</a> · <a href="https://localusecases.com/use-cases/booting-a-local-qwen3-6-35b-chat-server-straight-from-uefi/" style="color:#0b3d91">정리 글</a></p>
+<h3>4. <a href="https://subq.ai/" style="color:#0b3d91">Subquadratic SubQ Savant: 4M 토큰 문맥의 저가 API 모델</a></h3>
+<p class="m">출처. SubQ 공식 페이지, Hacker News</p>
+<p><b>요약.</b> SubQ Savant(API 이름 subq-savant-1.4)는 4M 토큰 문맥을 지원한다. 가격은 100만 토큰당 입력 $0.10, 출력 $0.50, 캐시 입력 $0.01이다. RULER 4M(13과제)에서 92.6이다. AA-LCR은 84.5이다(Sonnet 5.5 82.2, GPT-6 Luna 84.2, Gemini Hydrogen 72.3). DeepSWE는 66.4이다(Sonnet 5.5 71.0). GPQA Diamond는 92.4이다(Gemini Hydrogen 96.8).</p>
+<p><b>왜 중요한가.</b> 회사는 Sonnet보다 20배 낮은 비용이라고 밝혔다. 저장소 전체나 긴 에이전트 기록을 요약 없이 넣는 용도이다. 파라미터 수, 구조 세부, 라이선스는 출처에 없음. 가중치는 공개하지 않았다. 수치는 회사 자체 수치이다.</p>
+<p class="m">반응. HN 61점 / 댓글 15. 링크: <a href="https://subq.ai/" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50731233" style="color:#0b3d91">HN</a></p>
+<h3>5. <a href="https://labs.scale.com/blog/rsi-bench" style="color:#0b3d91">Scale RSI Bench: AI 에이전트가 AI 연구를 스스로 개선할 수 있는가</a></h3>
+<p class="m">출처. Scale Labs 블로그, 리더보드, GitHub</p>
+<p><b>요약.</b> AI 연구자 약 60명이 45개 과제를 만들었다. 과제는 데이터, 구조, 사전학습, 후속학습, 추론 효율 등 10개 분야이다. 에이전트는 과제당 최대 12 H100-시간을 쓴다. 점수는 기준선과 이론 최고점 사이 격차를 얼마나 줄였는지이다. 13개 모델 중 GPT-6.2 Astra가 29.7로 1위이다. Claude Fable 5.2는 27.4, Claude Opus 5.5는 26.4, Claude Sonnet 5.5는 26.3이다.</p>
+<p><b>왜 중요한가.</b> 사전학습 과제에서는 어떤 모델도 평균 6.2%를 넘지 못했다. 오픈 가중치 모델 4개는 5~9점이다(GLM-5.3 9.1, Kimi K3 8.4, Qwen3.8-Max 7.3, DeepSeek V4.1 Flash 5.3). Scale은 재귀적 자기 개선이 아직 오지 않았다고 결론 내렸다. 모델마다 하네스가 하나라서 점수에 하네스 차이도 섞인다.</p>
+<p class="m">반응. GitHub scaleapi/rsi-benchmark 별 152, MIT. HN 1점(반응 적음). 링크: <a href="https://labs.scale.com/blog/rsi-bench" style="color:#0b3d91">원문</a> · <a href="https://rsi-benchmark.com/results" style="color:#0b3d91">결과</a> · <a href="https://github.com/scaleapi/rsi-benchmark" style="color:#0b3d91">GitHub</a></p>
+<h3>6. <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/" style="color:#0b3d91">Gemini 4 Live와 Gemini 4 Live Translate</a></h3>
+<p class="m">출처. Google 블로그, Hacker News</p>
+<p><b>요약.</b> Google이 실시간 음성 모델 두 개를 냈다. Gemini 4 Live는 오디오 지연을 3배 넘게 줄였다고 밝혔다. 복잡한 작업용으로 생각 수준을 조절할 수 있다. Gemini 4 Live Translate는 70개 넘는 언어의 실시간 음성 번역을 한다. 개발자는 2,000개 넘는 음성과 음성 복제를 쓸 수 있다.</p>
+<p><b>왜 중요한가.</b> Gemini 앱, Google 번역, Google AI Studio에서 바로 쓸 수 있다. 12-10 출시 예정인 스마트 안경에도 들어간다. 가격과 벤치마크 비교 수치는 출처에 없음.</p>
+<p class="m">반응. HN 131점 / 댓글 23. 링크: <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50732125" style="color:#0b3d91">HN</a></p>
+<h3>7. <a href="https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/" style="color:#0b3d91">ext: 에이전트 하네스에 eBPF식 검증 정책을 넣자 (UT Austin)</a></h3>
+<p class="m">출처. UT Austin InfraAI 블로그, Hacker News</p>
+<p><b>요약.</b> ext는 안전하고 확장 가능한 자기 개선 에이전트 하네스이다. 에이전트는 제한된 언어로 정책을 쓴다. 정책은 타입이 있는 hook에 붙는다. 정책을 올리기 전에 SMT 검증기(Z3)가 운영자 규칙을 지키는지 증명한다. Claude Code 소스를 고치지 않고 함께 쓸 수 있다.</p>
+<p><b>왜 중요한가.</b> 550회 넘는 실행에서 규칙 위반이 0건이었다. 120만 토큰 로그 QA 과제에서 $0.30 예산을 6회 모두 지켰다. 6회 중 5회는 모든 질문에 답했다. 압축 시점 같은 실행 결정을 에이전트에 맡기되 안전하게 묶는 방법이다. 코드 공개 여부와 라이선스는 출처에서 확인하지 못했다. 판정: 지켜볼 만함.</p>
+<p class="m">반응. HN 280점 / 댓글 81. 게시일 12-01(블로그). 링크: <a href="https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50740535" style="color:#0b3d91">HN</a></p>
+<h3>8. <a href="https://github.com/finiteloop/truss" style="color:#0b3d91">Truss: 에이전트가 쓰는 코드를 위한 프로그래밍 언어 (Bret Taylor)</a></h3>
+<p class="m">출처. GitHub finiteloop/truss, Hacker News</p>
+<p><b>요약.</b> Truss는 사람이 아니라 AI 에이전트가 코드를 쓴다고 가정한다. 작성 편의 대신 검증과 정확성을 우선한다. 기본 단위는 contract이다. contract는 함수의 반환값, 접근 메모리, 바꾸는 상태를 형식적으로 정한다. provider가 contract를 구현하고, 그 구현이 모든 주장을 만족함을 증명해야 한다.</p>
+<p><b>왜 중요한가.</b> 작성 시점에 토큰을 더 써서 오래 가는 정확성과 성능을 얻는다는 생각이다. 작성자는 이것이 프로토타입이라고 밝혔다. 판정: 지켜볼 만함. 아이디어는 강하지만 아직 실험 단계이다.</p>
+<p class="m">반응. HN 129점 / 댓글 97. GitHub 별 731, Apache-2.0, 생성 11-30, 마지막 push 12-03 18:57 KST. 링크: <a href="https://github.com/finiteloop/truss" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50733838" style="color:#0b3d91">HN</a></p>
+<h3>9. <a href="https://mistral.ai/news/mistral-crash-dynamics/" style="color:#0b3d91">Mistral Crash Dynamics(Crashtral): 차량 충돌을 예측하는 물리 기반 모델</a></h3>
+<p class="m">출처. Mistral 블로그, Hacker News</p>
+<p><b>요약.</b> Crashtral은 Mistral의 첫 물리 기반 모델(physics foundation model)이다. 정면 충돌에서 차체가 어떻게 변형되는지 몇 초 안에 예측한다. 한 차량에서 배운 것을 다른 차량에 일반화한다. 변형 예측 정확도는 밀리미터 수준이라고 밝혔다. 연구에서 충돌 시뮬레이션에도 스케일링 법칙이 보였다고 밝혔다.</p>
+<p><b>왜 중요한가.</b> 지금은 초기 미리보기이다. 오픈 가중치는 2027년 1월 Hugging Face에 나온다. 파라미터 수와 라이선스는 출처에 없음. 고객은 Mistral Forge로 자기 데이터에 미세조정할 수 있다.</p>
+<p class="m">반응. HN 125점 / 댓글 10. 링크: <a href="https://mistral.ai/news/mistral-crash-dynamics/" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50745806" style="color:#0b3d91">HN</a></p>
+<h3>10. <a href="https://ruxytrace.com/research/thought-transfer/" style="color:#0b3d91">뇌 신호를 Qwen2.5-7B에 넣어 속으로 말한 문장 복원 (RuxyTrace)</a></h3>
+<p class="m">출처. RuxyTrace 연구 글, Hacker News</p>
+<p><b>요약.</b> 공개된 2025년 Cell 연구의 뇌 이식 전극(128개) 기록을 썼다. 작은 어댑터가 기록을 벡터 40개로 바꾼다. 벡터는 바꾸지 않은 Qwen2.5-7B의 28개 층 중 18번째 층에 들어간다. 테스트 100개 중 21개를 단어 그대로 복원했다. 23개는 한 단어만 틀렸다. 다른 사람의 기록을 넣으면 정확히 맞춘 것이 0개였다.</p>
+<p><b>왜 중요한가.</b> 어댑터는 Qwen 크기의 1% 미만이다. 의미 고르기(4지선다)에서는 100개 중 62개를 맞혔다(잘못된 기록 15개). 어휘는 일상 단어 50개로 제한된다. 전극 이식과 본인 협조가 필요하다. 학습 코드는 GitHub에 있다고 밝혔다.</p>
+<p class="m">반응. HN 189점 / 댓글 105. 링크: <a href="https://ruxytrace.com/research/thought-transfer/" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50745210" style="color:#0b3d91">HN</a></p>
+<h3>11. <a href="https://huggingface.co/inclusionAI/Ming-Image-0.2-Design-Layer" style="color:#0b3d91">Ming-Image-0.2-Design-Layer: 그림을 편집 가능한 투명 레이어로 나누는 6B 모델</a></h3>
+<p class="m">출처. Hugging Face 모델 카드, GitHub inclusionAI/Ming-Image</p>
+<p><b>요약.</b> Ant 그룹 inclusionAI의 레이어 분해 모델이다. 0.1 버전에 두 기능을 더했다. 첫째, 캐릭터 그림을 머리카락, 얼굴, 팔, 옷 같은 부위로 가림 순서대로 나눈다. 둘째, 좌표 상자를 주면 그 물체만 바로 뽑는다. DiT 6B이고 MIT 라이선스이다.</p>
+<p><b>왜 중요한가.</b> 2D 애니메이션 리깅과 디자인 편집에 바로 쓸 수 있다. 검증된 환경은 80GiB GPU 1장, BF16이다. 정량 벤치마크는 출처에 없음. 11-27에는 생성 모델 Ming-Image-0.2-Design을 다뤘다. 판정: 지켜볼 만함. 기능은 좋지만 80GB GPU가 필요하다.</p>
+<p class="m">반응. HF 좋아요 115, 다운로드 217. GitHub 별 308, MIT, 마지막 push 12-02 18:27 KST. 링크: <a href="https://huggingface.co/inclusionAI/Ming-Image-0.2-Design-Layer" style="color:#0b3d91">원문</a> · <a href="https://github.com/inclusionAI/Ming-Image" style="color:#0b3d91">GitHub</a></p>
+<h3>12. <a href="https://8e9f.github.io/amber_eye/" style="color:#0b3d91">Amber Eye: AlphaZero 방식으로 Slay the Spire를 배우는 엔진</a></h3>
+<p class="m">출처. 개인 블로그, Hacker News</p>
+<p><b>요약.</b> Amber Eye는 Slay the Spire 아이언클래드 A20H 런을 플레이한다. 100판 중 90판을 이겼다. 최장 연승은 19판이다. 게임 지식이 거의 없는 상태에서 AlphaZero 방식으로 학습했다. 데스크톱 한 대로 약 한 달간 약 1,380만 판을 두었다.</p>
+<p><b>왜 중요한가.</b> 무작위성이 큰 카드 게임에서도 개인이 자체 강화학습으로 최상위 수준에 가까이 갔다. 블로그에 Transformer 구조, 보상 설계, 탐색 방법을 자세히 적었다.</p>
+<p class="m">반응. HN 253점 / 댓글 114. 링크: <a href="https://8e9f.github.io/amber_eye/" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50733552" style="color:#0b3d91">HN</a></p>
+<h3>13. <a href="https://huggingface.co/papers/2612.04362" style="color:#0b3d91">EmbodiVerse: 143개 로봇 형태, 1,000개 과제의 물리 AI 벤치마크</a></h3>
+<p class="m">출처. Hugging Face 일일 논문</p>
+<p><b>요약.</b> EmbodiVerse는 열린 환경의 로봇 형태와 과제를 평가하는 벤치마크이다. 과제 1,000개, 로봇 형태 143개를 담았다. 실제 상황을 시뮬레이션으로 옮겨 만들었다. 설정 정보 누락, 센서 고장, 구동기 고장 같은 방해 조건도 넣었다.</p>
+<p><b>왜 중요한가.</b> 최신 기반 모델은 자기 몸 구조를 어느 정도 알아챈다. 그러나 정밀 접촉 제어와 연속 균형 유지는 아직 어렵다. 벤치마크는 오픈소스로 공개한다고 밝혔다.</p>
+<p class="m">반응. HF 12-03 일일 논문 1위, 174표. 링크: <a href="https://huggingface.co/papers/2612.04362" style="color:#0b3d91">원문</a></p>
+<h2>기업·정책·사회</h2><ul>
+<li><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" style="color:#0b3d91">NSA, 양자내성암호로 즉시 전환 권고</a> — NSA가 PQC(ML-KEM, ML-DSA)로 빨리 옮기라고 권고했다. Filippo Valsorda는 256비트 타원곡선(P-256, X25519)이 깨졌거나 크게 약해졌을 수 있다고 해석했다(HN 1,113점). HN 2,700점 / 댓글 1,277. <a href="https://news.ycombinator.com/item?id=50730738" style="color:#0b3d91">HN</a> · <a href="https://words.filippo.io/nsa-advisory/" style="color:#0b3d91">Filippo 해설</a> · <a href="https://news.ycombinator.com/item?id=50734452" style="color:#0b3d91">HN</a></li>
+<li><a href="https://blog.cloudflare.com/project-quantum-leap/" style="color:#0b3d91">Cloudflare, 완전 PQ 전환을 2027년으로 당김. 8개사 공동 성명</a> — Cloudflare는 목표를 2029년에서 2027년으로 당겼다. 이유로 "AI 가속 연구"를 들었다. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle이 공동 지지 성명을 냈다(HN 458점). WireGuard도 대응 계획을 알렸다(HN 980점). HN 704점 / 댓글 391. <a href="https://news.ycombinator.com/item?id=50744609" style="color:#0b3d91">HN</a> · <a href="https://openai.com/index/joint-statement-post-quantum-cryptography/" style="color:#0b3d91">공동 성명</a> · <a href="https://news.ycombinator.com/item?id=50740554" style="color:#0b3d91">HN</a> · <a href="https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html" style="color:#0b3d91">WireGuard</a> · <a href="https://news.ycombinator.com/item?id=50736464" style="color:#0b3d91">HN</a></li>
+<li><a href="https://www.dwarkesh.com/p/no-internal-external-gap" style="color:#0b3d91">Dwarkesh: Anthropic과 OpenAI는 비공개 내부 모델을 공개해야 한다</a> — 새 모델을 후속 모델 개발에 쓰기 전에 90일 이상 공개 배포하자는 제안이다. Amodei의 대기 기간 제안을 고친 안이다. HN 847점 / 댓글 550. <a href="https://news.ycombinator.com/item?id=50735572" style="color:#0b3d91">HN</a></li>
+<li><a href="https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex" style="color:#0b3d91">NVIDIA, SpaceX와 우주 데이터센터 협력</a> — 데이터센터를 우주로 쏘아 올리는 협력이다. 댓글 1,618개로 논쟁이 컸다. HN 555점 / 댓글 1,618. <a href="https://news.ycombinator.com/item?id=50730556" style="color:#0b3d91">HN</a></li>
+<li><a href="https://ai-killchain.airwars.org" style="color:#0b3d91">Airwars: AI 표적 공격 과정(킬 체인) 해설</a> — 가상의 공격 이야기로 군사 AI 6단계를 설명한다. 단계가 자동화되며 사람의 감독이 줄어든다고 지적한다. HN 527점 / 댓글 401. <a href="https://news.ycombinator.com/item?id=50742477" style="color:#0b3d91">HN</a></li>
+<li><a href="https://www.discoveryloop.com/blog/our-seed-round/" style="color:#0b3d91">Jeff Dean 등의 Discovery Loop, 시드 $1.2B 유치</a> — Radical Ventures와 Khosla Ventures가 이끌었다. 팀은 43명이다. 자동 개선 루프를 5,000회 넘게 돌렸다고 밝혔다. HN 107점 / 댓글 72. <a href="https://news.ycombinator.com/item?id=50740755" style="color:#0b3d91">HN</a></li>
+<li><a href="https://x.com/i/trending/2128528426705498559" style="color:#0b3d91">AWS AI Factories: Claude와 OpenAI 모델을 고객 데이터센터에 설치</a> — re:Invent 발표이다. 고객이 공간과 전력을 대고 AWS가 Trainium 또는 NVIDIA 랙을 설치한다. 규제 산업이 대상이다. 구축에 3~6개월이 걸린다(X 뉴스 요약). X 뉴스. </li>
+</ul>
+<h2>각주</h2><ul>
+<li>Google DeepMind "에이전트와 형식 검증으로 더 빠른 양자 알고리즘"(HN 139점)은 블로그 날짜가 11-23이라 주요 항목에서 뺐다. 핵융합 계산 비용을 11.8배 줄였다.</li>
+<li>Dario Amodei의 pacing 글은 11-30 항목이었다. CellGemma는 12-02 주요 항목이었고 12-03에도 X에서 화제였다. "The end of freelance web development"(HN 611점)는 11-04 글이다.</li>
+<li>Codex Cloud 브라우저·데스크톱 제어는 X 요약만 있고 출시일이 불명확해 뺐다. Laravel Go(HN 296점)는 AI와 직접 관련이 적어 뺐다.</li>
+<li>Hugging Face 12-03 일일 논문 상위: EmbodiVerse(174표), Beers(91표), DiffusionPOND(61표), 3AGameFactory-GameBench(55표). HF 인기 모델 목록에는 대상 기간에 새로 나온 큰 모델이 없었다.</li>
+<li>Reddit(r/LocalLLaMA, r/MachineLearning)은 403 응답으로 읽지 못했다. Sanders 의원 AI 비상 선언 원문도 403이었다. HN, GitHub, Hugging Face, X 수치는 2026-12-04 08:00 KST 전후에 확인했다.</li>
+</ul><h2>AFTER (12-04 00:00 KST 이후 게시)</h2><ul>
+<li><a href="https://news.ycombinator.com/item?id=50749376" style="color:#0b3d91">Prelude 9B: 유럽 오픈 모델 (OpenEuroLLM)</a> HN 664점 / 댓글 163</li>
+<li><a href="https://news.ycombinator.com/item?id=50749139" style="color:#0b3d91">Rex 정식 공개 (Superlogical)</a> HN 524점 / 댓글 200</li>
+<li><a href="https://news.ycombinator.com/item?id=50748168" style="color:#0b3d91">Sebastian Raschka: 오픈 가중치 모델은 얼마나 뒤처졌나</a> HN 435점 / 댓글 354</li>
+<li><a href="https://news.ycombinator.com/item?id=50747624" style="color:#0b3d91">MiniMax-M4: 2.74T 오픈 가중치 멀티모달 MoE (12-03 23:40 KST MiniMax Code 예고 글은 5점)</a> HN 366점 / 댓글 128</li>
+<li><a href="https://news.ycombinator.com/item?id=50750276" style="color:#0b3d91">Tailscale v1.106 양자내성 키 교환</a> HN 226점 / 댓글 36</li>
+<li><a href="https://news.ycombinator.com/item?id=50751970" style="color:#0b3d91">DeepSeek-v4.1-Flash 748B를 RTX 4090 한 장에서 실행</a> HN 75점 / 댓글 18</li>
+<li><a href="https://news.ycombinator.com/item?id=50750293" style="color:#0b3d91">FLUX 3.1 Image</a> HN 70점 / 댓글 17</li>
+<li><a href="https://x.com/i/trending/2128496028881928677" style="color:#0b3d91">OpenBMB MiniCPM5-15B-A2.5B (X 뉴스)</a></li>
+<li><a href="https://x.com/i/trending/2128545158887059879" style="color:#0b3d91">Google MedGemma 2 (26B MoE, E4B) (X 뉴스)</a></li>
+<li><a href="https://x.com/i/trending/2128595764381131255" style="color:#0b3d91">Hugging Face transformers, Qwen4-27B·Qwen4-35B-A3B 지원 병합 (X 뉴스)</a></li>
+<li><a href="https://x.com/i/trending/2128205986431418446" style="color:#0b3d91">Claude Opus Next·Sonnet Next 새 실험 체크포인트 (X 뉴스)</a></li>
+<li><a href="https://x.com/i/trending/2128534041435439169" style="color:#0b3d91">SpreadsheetBench 2 Verified (X 뉴스)</a></li>
+<li><a href="https://x.com/i/trending/2128506004581306406" style="color:#0b3d91">Gnani AI Evon v3.5 (X 뉴스)</a></li>
+</ul>
+<p class="m">이 메일은 AI 뉴스 스크랩이 자동으로 만들었다.</p></div></body></html>
