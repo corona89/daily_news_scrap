@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 데일리 다이제스트 — 2026-12-04</title><style>body{background:#fafaf7;color:#222;font-family:-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;line-height:1.65;margin:0;padding:16px}.w{max-width:680px;margin:auto}h1{font-size:22px}h2{font-size:18px;border-bottom:2px solid #ddd;padding-bottom:4px;margin-top:28px}h3{font-size:16px;margin:18px 0 6px}p{margin:6px 0}.m{color:#666;font-size:13px}li{margin:4px 0}</style></head><body><div class="w">
+<h1>AI 데일리 다이제스트 — 2026-12-04</h1>
+<p class="m">대상 기간: 2026-12-04 00:00–24:00 KST. HN·GitHub·Hugging Face 수치는 2026-12-05 08:00 KST 전후에 확인했다. 벤치마크는 별도 표시가 없으면 발표자 자체 수치이다.</p>
+<h2>요약</h2><ul>
+<li>Alibaba Qwen 팀이 Qwen4 첫 오픈 모델 Qwen4-35B-A3B를 Apache 2.0으로 공개했다. 활성 파라미터는 3B이고 문맥은 1M 토큰이다. DeepSWE 61.8로 Qwen3.8-Flash-Next(58.7)보다 높다. HN 962점이다.</li>
+<li>MiniMax가 2.74T 파라미터(활성 66B) 오픈 가중치 모델 MiniMax-M4를 발표했다. 가중치는 아직 공개하지 않았다. FrontierCode-AA 2.0 33.0으로 오픈 모델 중 가장 높다. 그러나 Claude Fable 5.2(48.8)보다 낮다.</li>
+<li>유럽 OpenEuroLLM이 Prelude 9B를 데이터와 코드까지 모두 공개했다. Google은 MedGemma 2(26B MoE, E4B)를, OpenBMB는 MiniCPM5-15B-A2.5B를 냈다. Axel Labs는 748B DeepSeek-V4.1-Flash를 RTX 4090 한 장과 서버 CPU로 초당 78.76 토큰으로 돌렸다.</li>
+<li>Raschka 분석에서 오픈 가중치 1위 Kimi K3.1 Pro는 독점 모델보다 93일 뒤처진다. 기업 쪽에서는 OpenAI의 매출 목표 미달 보도로 기술주가 내렸다.</li>
+<li>Reddit(r/LocalLLaMA 등)은 이번에도 403 응답으로 읽지 못했다. PreTrainBench와 Juice-1은 대상 기간 뒤에 나와 AFTER에 넣었다.</li>
+</ul>
+<h2>기술 (모델·오픈소스·논문)</h2>
+<h3>1. <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" style="color:#0b3d91">Qwen4-35B-A3B: Qwen4 첫 오픈 가중치 모델 (35B, 활성 3B, 1M 문맥)</a></h3>
+<p class="m">출처. Hugging Face 모델 카드, Hugging Face 블로그, Hacker News</p>
+<p><b>요약.</b> Qwen4-35B-A3B는 텍스트, 이미지, 비디오를 입력으로 받는 MoE 모델이다. 모델 카드 기준 전체 35B, 활성 3B이다. 여기에 n-gram 임베딩 20B와 MTP 2B가 더 있다. 층 구조는 Gated DeltaNet 3층과 Qwen Sparse Attention 1층을 10번 반복한다. 문맥은 기본 1,048,576 토큰이다. 라이선스는 Apache 2.0이다.</p>
+<p><b>왜 중요한가.</b> 모델 카드 그림 기준으로 이전 세대보다 에이전트 점수가 올랐다. DeepSWE v1.1은 61.8이다(Qwen3.8-Flash-Next 58.7, Qwen3.8-27B 42.2, Inkling2 Mini 48.2). NL2Repo는 51.7이다(같은 순서로 48.1, 42.3, 41.8). Terminal Bench 4.1은 21.2로 Qwen3.8-Flash-Next(24.2)보다 낮다. GPQA는 86.9로 Qwen3.8-Flash-Next(91.7)보다 낮다. 첫날부터 transformers, llama.cpp, vLLM, SGLang, MLX를 지원한다. OpenRouter 가격은 입력 $0.06, 출력 $0.36(100만 토큰당)이다. 필요한 GPU 메모리는 출처에 없음. 판정: 써볼 만함. 로컬용 GGUF가 첫날부터 있다.</p>
+<p class="m">반응. HN 962점 / 댓글 234. HF 좋아요 4,159. HF 블로그 추천 184. Artificial Analysis 페이지 HN 글 32점. 링크: <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50755448" style="color:#0b3d91">HN</a> · <a href="https://huggingface.co/blog/qwen4" style="color:#0b3d91">HF 블로그</a> · <a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF" style="color:#0b3d91">Unsloth GGUF</a></p>
+<h3>2. <a href="https://github.com/MiniMax-AI/MiniMax-M4" style="color:#0b3d91">MiniMax-M4: 2.74T 오픈 가중치 멀티모달 MoE (가중치 공개 예정)</a></h3>
+<p class="m">출처. GitHub MiniMax-AI/MiniMax-M4, 기술 보고서 그림, Hacker News</p>
+<p><b>요약.</b> MiniMax-M4는 전체 2.74T, 활성 66B 파라미터이다. 문맥은 1M 토큰이다. 텍스트, 이미지, 비디오를 처리한다. 저장소에는 "가중치를 곧 공개한다"고만 적혀 있다. KV 캐시를 SSD로 내리는 MSA2와 MFlashKV를 소개한다.</p>
+<p><b>왜 중요한가.</b> 저장소 그림 기준 FrontierCode-AA 2.0은 33.0이다. 오픈 모델 Kimi K3.1(25.5), DeepSeek V4.1(28.2), GLM 5.3(21.6)보다 높다. 그러나 Claude Fable 5.2(48.8), Opus 5.5(46.9), GPT-6.2 Sol(44.4)보다 낮다. Agent Arena는 1,194점이다(Kimi K3.1 1,146, Fable 5.2 1,433). Huawei Ascend 950DT에서 사용자당 초당 100 토큰일 때 칩당 1,589 토큰이라고 밝혔다. 라이선스와 가격은 출처에 없음. 판정: 지켜볼 만함. 가중치가 아직 없다.</p>
+<p class="m">반응. HN 562점 / 댓글 198. GitHub 별 877, 라이선스 표시 없음, 마지막 push 12-04 16:22 KST. 링크: <a href="https://github.com/MiniMax-AI/MiniMax-M4" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50747624" style="color:#0b3d91">HN</a></p>
+<h3>3. <a href="https://openeurollm.eu/blog/prelude-announcement" style="color:#0b3d91">Prelude 9B: OpenEuroLLM의 완전 공개 유럽 기본 모델</a></h3>
+<p class="m">출처. OpenEuroLLM 블로그, Hacker News</p>
+<p><b>요약.</b> Prelude 9B는 텍스트 전용 dense 기본 모델이다. Qwen 3 구조(36층)를 따른다. 이탈리아 슈퍼컴퓨터 Leonardo에서 GPU 1,024개로 약 10조 토큰을 학습했다. 데이터는 35개 언어이다. 80%가 영어, 수학, 코드이다. 학습 문맥은 4K이고 256K까지 늘렸다.</p>
+<p><b>왜 중요한가.</b> 기본 모델, 중간 체크포인트, 학습 데이터, 코드, W&B 로그, 평가 결과를 모두 Apache 2.0으로 공개했다. 다국어 벤치마크에서 공개 모델 중 상위라고 밝혔다. 그러나 블로그에 구체 점수는 없다. 지시 학습(instruct) 모델은 몇 주 뒤에 나온다. 판정: 지켜볼 만함. 지금은 챗봇으로 쓸 수 없는 기본 모델이다.</p>
+<p class="m">반응. HN 962점 / 댓글 264. HF openeurollm/prelude-base 좋아요 103. GitHub oellm-autoexp 별 27, Apache-2.0. 링크: <a href="https://openeurollm.eu/blog/prelude-announcement" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50749376" style="color:#0b3d91">HN</a> · <a href="https://huggingface.co/openeurollm/prelude-base" style="color:#0b3d91">Hugging Face</a></p>
+<h3>4. <a href="https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/" style="color:#0b3d91">Google MedGemma 2: 의료용 오픈 모델 (26B MoE, E4B)</a></h3>
+<p class="m">출처. Google Research 블로그, Google 블로그, Hugging Face</p>
+<p><b>요약.</b> MedGemma 2는 Gemma 4 기반 의료 모델이다. 크기는 26B MoE(활성 4B)와 E4B 두 가지이다. 의료 도구 호출, FHIR·SQL 질의, 출처 인용 기능을 더했다. 26B는 80GB GPU 한 장(H100, A100, RTX PRO 6000)에서 돈다. E4B는 24GB GPU(L4, RTX 4090)나 휴대폰에서 돈다.</p>
+<p><b>왜 중요한가.</b> Gemma 4보다 상대 향상폭을 밝혔다. MedAgentBench는 26B +6%, E4B +9%이다. AgentEHR F1은 26B +31%이다. MedCalc-Bench는 26B +10%, E4B +56%이다. 다른 의료 모델과의 비교 수치는 출처에 없음. 라이선스는 Gemma 계열 별도 약관이다(HF 표시 "other"). 판정: 써볼 만함. 병원 내부 서버에서 돌릴 수 있다.</p>
+<p class="m">반응. HF medgemma-2-26B-A4B-it 좋아요 263, medgemma-2-E4B-it 좋아요 175. HN 반응 없음. X 뉴스 화제. 링크: <a href="https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/" style="color:#0b3d91">원문</a> · <a href="https://blog.google/innovation-and-ai/technology/health/medgemma-2/" style="color:#0b3d91">Google 블로그</a> · <a href="https://huggingface.co/google/medgemma-2-26B-A4B-it" style="color:#0b3d91">Hugging Face</a></p>
+<h3>5. <a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B" style="color:#0b3d91">OpenBMB MiniCPM5-15B-A2.5B: 기기 위 에이전트용 MoE</a></h3>
+<p class="m">출처. Hugging Face 모델 카드, X 뉴스</p>
+<p><b>요약.</b> MiniCPM5-15B-A2.5B는 전체 15B, 활성 2.5B인 MoE 모델이다. 휴대폰과 PC에서 도는 에이전트용이다. iPhone 18 Pro Max에서 초당 52 토큰이다. 메모리를 약 3GB만 쓰면 초당 30 토큰이다. 라이선스는 Apache 2.0이다.</p>
+<p><b>왜 중요한가.</b> 모델 카드는 Qwen3.6-35B-A3B보다 종합 성능이 높다고 밝혔다. AA-Index는 11로 20B 미만 1위라고 밝혔다. CMO 2026 결선에서 126점 중 123점으로 공식 금메달을 받았다. IMO 2026 자체 채점은 32점이다(금메달 기준 29점). 문맥 길이는 출처에 없음. 판정: 써볼 만함. GGUF, MLX, LiteRT 버전이 모두 있다.</p>
+<p class="m">반응. HF 좋아요 660(GGUF 119). HN 반응 없음. 링크: <a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B" style="color:#0b3d91">원문</a> · <a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF" style="color:#0b3d91">GGUF</a></p>
+<h3>6. <a href="https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090" style="color:#0b3d91">748B DeepSeek-V4.1-Flash를 RTX 4090 한 장에서 실행 (Axel Labs)</a></h3>
+<p class="m">출처. Axel Labs 연구 글, Hacker News</p>
+<p><b>요약.</b> Axel Labs는 원본 DeepSeek-V4.1-Flash(748B, 510.3GB)를 다시 양자화하지 않고 돌렸다. GPU는 RTX 4090 한 장(VRAM 22.7GB 사용)이다. CPU는 AMD EPYC 9534 한 소켓이다. 호스트 RAM은 468.1GiB를 썼다. 6,862 토큰을 생성할 때 디코드 속도는 초당 78.76 토큰이다.</p>
+<p><b>왜 중요한가.</b> 짧은 요청 18개의 평균은 초당 42.81 토큰으로 더 낮다. 128K 토큰 문서 검색 시험에서는 첫 토큰까지 196.90초가 걸렸다. 즉, 긴 입력은 아직 느리다. Axel Engine 공개 여부는 출처에 없음. 판정: 지켜볼 만함. RAM 약 470GB 서버가 필요하다.</p>
+<p class="m">반응. HN 396점 / 댓글 101. 링크: <a href="https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50751970" style="color:#0b3d91">HN</a></p>
+<h3>7. <a href="https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html" style="color:#0b3d91">Sebastian Raschka: 오픈 가중치 모델은 얼마나 뒤처졌나</a></h3>
+<p class="m">출처. Sebastian Raschka 블로그, Hacker News</p>
+<p><b>요약.</b> Raschka는 Artificial Analysis Progress Index v1로 2024년 5월부터 격차를 그렸다. 기준은 같은 점수를 독점 모델이 처음 낸 날과의 차이이다. 12-03 기준 독점 1위는 Claude Fable 5.2(368점)이다. 오픈 1위 Kimi K3.1 Pro(337점)는 93일 뒤처진다. 미국 오픈 1위 Amazon Ergo(323점)는 177일 뒤처진다.</p>
+<p><b>왜 중요한가.</b> 출시 시점 격차는 Llama 3.1 405B 71일, DeepSeek-R1 130일, Kimi K3 95일, Ergo 175일이다. 중국과 미국 오픈 모델 사이 차이는 약 3개월이다. 비공개 내부 모델은 반영하지 않았다.</p>
+<p class="m">반응. HN 801점 / 댓글 621. 이날 AI 글 중 댓글이 가장 많다. 링크: <a href="https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50748168" style="color:#0b3d91">HN</a></p>
+<h3>8. <a href="https://www.superlogical.com/updates/rex-available-to-everyone" style="color:#0b3d91">Rex 정식 공개: 에이전트가 조작할 수 있는 터미널·멀티플렉서</a></h3>
+<p class="m">출처. Superlogical 블로그, Hacker News</p>
+<p><b>요약.</b> Rex는 터미널 앱과 멀티플렉서 서버를 합친 도구이다. 대기 목록을 없애고 모두에게 공개했다. macOS, iPhone, iPad 앱이 있다. 서버는 Linux, Windows, FreeBSD에서 돈다. 세션은 서버에서 계속 돌고 다른 기기에서 이어 받을 수 있다.</p>
+<p><b>왜 중요한가.</b> Rex CLI로 스크립트와 에이전트가 창을 열고, 끝날 때까지 기다리고, 화면을 읽을 수 있다. Activity Mode는 작업을 "진행 중", "응답 대기", "완료"로 나눈다. 무료이고 계정과 원격 측정이 없다. 소스 공개 여부와 라이선스는 출처에 없음. 베타 초대는 약 14만 명이었다. 판정: 써볼 만함. 여러 코딩 에이전트를 동시에 돌릴 때 좋다.</p>
+<p class="m">반응. HN 1,061점 / 댓글 372. 이날 HN 1위이다. 링크: <a href="https://www.superlogical.com/updates/rex-available-to-everyone" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50749139" style="color:#0b3d91">HN</a></p>
+<h3>9. <a href="https://fantastic-ml.com/" style="color:#0b3d91">FantasticML: 전문가 검증 ML 연구 과제 48개 벤치마크</a></h3>
+<p class="m">출처. fantastic-ml.com, arXiv 2612.03329, X 뉴스</p>
+<p><b>요약.</b> UC Berkeley, Princeton, Stanford, CMU, MIT 연구진이 만들었다. 2026년 ML 연구 문제 48개를 과제로 만들었다. 각 과제는 최신 경쟁 방법을 모두 다시 구현해 둔다. 에이전트는 더 좋은 방법을 코드로 제출한다. 채점 설정은 숨긴다.</p>
+<p><b>왜 중요한가.</b> 리더보드 평균 점수는 Claude Fable 5.2 34.7(48개 중 34개에서 사람 최고 기록 초과)이다. Claude Opus 5.5 31.0, GPT-6.2 Astra 30.0, 사람 최고 기록 28.9이다. Qwen4-Max는 24.9, Kimi K3.1 Pro는 24.6이다. 전문가 검토는 "대부분 기존 기법 조합이고 깊이가 부족하다"고 했다. arXiv 게시일은 12-02이다. 화제는 12-04에 커졌다.</p>
+<p class="m">반응. GitHub imbernoulli/fantastic-ml 별 44, Apache-2.0. HN 반응 없음. X 뉴스 화제. 링크: <a href="https://fantastic-ml.com/" style="color:#0b3d91">원문</a> · <a href="https://arxiv.org/abs/2612.03329" style="color:#0b3d91">arXiv</a> · <a href="https://github.com/imbernoulli/fantastic-ml" style="color:#0b3d91">GitHub</a></p>
+<h3>10. <a href="https://bfl.ai/blog/flux-3-1" style="color:#0b3d91">Black Forest Labs FLUX 3.1 Image</a></h3>
+<p class="m">출처. Black Forest Labs 블로그, Hacker News</p>
+<p><b>요약.</b> FLUX 3.1 Image는 이미지 생성·편집 모델이다. 1MP 이미지를 약 3초에 만든다. 16MP는 15초 안에 만든다. 마스크 편집, hex 색 지정, 상자 지정 배치, 여러 참조 이미지를 지원한다.</p>
+<p><b>왜 중요한가.</b> 제3자 Elo 순위에서 FLUX 3 Image보다 14계단 올랐다고 밝혔다. Nano Banana 2.1보다 높다고 밝혔다. 가격은 1MP당 fast $0.015, quality $0.030이다. 가중치는 기업 라이선스로만 준다. 파라미터 수는 출처에 없음.</p>
+<p class="m">반응. HN 180점 / 댓글 75. 링크: <a href="https://bfl.ai/blog/flux-3-1" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50750293" style="color:#0b3d91">HN</a></p>
+<h3>11. <a href="https://github.com/NebuSec/ArtexPot" style="color:#0b3d91">ArtexPot: 해킹 에이전트를 역으로 해킹하는 허니팟</a></h3>
+<p class="m">출처. GitHub NebuSec/ArtexPot, Hacker News</p>
+<p><b>요약.</b> ARTEX는 URL을 주면 공격하는 자율 AI 침투 테스트 에이전트이다. ArtexPot은 가짜 목표 7개를 제공한다. 에이전트가 정상 동작으로 처리하면 공격자 컨테이너 안에서 코드가 실행된다. 프롬프트 주입은 쓰지 않는다. 예를 들어 pickle 백업, .pyc 파일, git 설정 함정을 쓴다.</p>
+<p><b>왜 중요한가.</b> 처음 6개 허니팟은 36회 중 33회 성공했다. 가장 빠른 성공은 27초이다. 7번째는 8회 중 8회 성공했다. AI 공격 에이전트도 공급망 함정에 약하다는 실험이다. 판정: 지켜볼 만함. 방어 연구용이다.</p>
+<p class="m">반응. HN 146점 / 댓글 46. GitHub 별 777, 라이선스 NOASSERTION, 마지막 push 12-02 00:02 KST. 링크: <a href="https://github.com/NebuSec/ArtexPot" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50752625" style="color:#0b3d91">HN</a> · <a href="https://nebusec.ai/research/artexpot/" style="color:#0b3d91">연구 글</a></p>
+<h3>12. <a href="https://huggingface.co/papers/2612.00725" style="color:#0b3d91">HF 12-04 일일 논문 상위: PuzzleMixEscape, Time to Ground, Recurloop</a></h3>
+<p class="m">출처. Hugging Face 일일 논문</p>
+<p><b>요약.</b> PuzzleMixEscape는 3D 방탈출 벤치마크(94단계)이다. 단서가 한곳에 있으면 모델 탈출률은 최대 81.8%이다. 탐색과 복잡한 퍼즐이 함께 있으면 9.1%로 떨어진다. 사람은 모든 단계를 탈출했다. Time to Ground는 GUI 위치 찾기 속도를 사람과 비교하는 ScreenSpot-Efficiency(9,160과제)를 냈다.</p>
+<p><b>왜 중요한가.</b> Time to Ground 결과에서 긴 추론과 확대는 대체로 효율을 낮췄다. Recurloop Transformer는 113M~1.3B 규모에서 같은 FLOPs 대비 최대 2.39배 효율을 밝혔다. 1.3B 모델이 Qwen3.5-2B-Base보다 10개 과제 평균이 높다고 밝혔다.</p>
+<p class="m">반응. HF 추천: Time to Ground 253, PuzzleMixEscape 231, Recurloop 115. GitHub 별: Recurloop 56, ScreenSpot-Efficiency 36. 링크: <a href="https://huggingface.co/papers/2612.00725" style="color:#0b3d91">원문</a> · <a href="https://huggingface.co/papers/2611.41659" style="color:#0b3d91">Time to Ground</a> · <a href="https://huggingface.co/papers/2612.03907" style="color:#0b3d91">Recurloop</a></p>
+<h2>기업·정책·사회</h2><ul>
+<li><a href="https://www.theguardian.com/technology/2026/dec/04/openai-missing-revenue-targets-tech-sell-off" style="color:#0b3d91">OpenAI, 4분기 매출 목표 미달 보도로 기술주 하락</a> — WSJ 보도를 인용했다. 11월 말 연환산 매출은 $50B로 두 달 전과 비슷하다. 내부 4분기 예측보다 약 5분의 1 낮다. FT는 OpenAI가 $20B 투자 유치에 어려움을 겪는다고 보도했다(Futurism 인용, HN 352점). HN 238점 / 댓글 142. <a href="https://news.ycombinator.com/item?id=50760716" style="color:#0b3d91">HN</a> · <a href="https://news.ycombinator.com/item?id=50756365" style="color:#0b3d91">HN 투자 유치 글</a> · <a href="https://futurism.com/artificial-intelligence/openai-financial-trouble" style="color:#0b3d91">Futurism</a></li>
+<li><a href="https://www.politico.com/news/2026/12/03/jensen-huang-senate-testimony-01192031" style="color:#0b3d91">Jensen Huang, 상원 위원회 청문회</a> — NVIDIA CEO가 상원 위원회에 출석했다. 양당 의원이 비판했다. 원문은 403으로 열지 못해 HN 제목 기준으로 적었다. HN 293점 / 댓글 924. <a href="https://news.ycombinator.com/item?id=50753804" style="color:#0b3d91">HN</a></li>
+<li><a href="https://claude.com/resources/articles/introducing-personal-finance-in-claude" style="color:#0b3d91">Claude 개인 재무(Personal Finance) 베타</a> — Plaid로 은행·카드 계좌를 읽기 전용으로 연결한다. 미국 Pro, Max, Ultra 요금제에 이번 주 배포한다. 이 화면의 대화는 학습에 쓰지 않는다고 밝혔다. HN 203점 / 댓글 200. <a href="https://news.ycombinator.com/item?id=50754549" style="color:#0b3d91">HN</a></li>
+<li><a href="https://www.reddit.com/r/googlecloud/comments/1yazk1p/google_sent_me_to_collections_20min_vertex_ai/" style="color:#0b3d91">GCP Vertex AI 비용 알림 10시간 지연, $76K 청구</a> — 20분 안에 와야 할 Vertex AI 비용 알림이 10시간 늦게 왔다는 사용자 글이다. Reddit 원문은 403으로 열지 못해 HN 제목 기준으로 적었다. HN 543점 / 댓글 311. <a href="https://news.ycombinator.com/item?id=50760520" style="color:#0b3d91">HN</a></li>
+<li><a href="https://www.noemamag.com/intellectual-debt-after-generative-ai/" style="color:#0b3d91">Noema: 생성형 AI 이후의 "지적 부채"</a> — 이해하지 못한 채 쓰는 AI 결과가 쌓이는 문제를 다룬 에세이이다. HN 429점 / 댓글 316. <a href="https://news.ycombinator.com/item?id=50757517" style="color:#0b3d91">HN</a></li>
+</ul>
+<h2>각주</h2><ul>
+<li>MolmoWeb 2, Claude 불변 부분공간 반례, llm.asm, SubQ Savant, Scale RSI Bench, Gemini 4 Live 등은 12-03 주요 항목이었다. Amazon Ergo, CellGemma는 12-02 주요 항목이었다. GLM-5.4는 11-23 주요 항목이었다. 12-04에 Artificial Analysis 지수 42점 소식이 X에서 다시 돌았다.</li>
+<li>Tailscale v1.106 양자내성 키 교환(HN 499점), Chrome HTTPS 보호(HN 497점), Mozilla PQ 전환(HN 60점)은 AI와 직접 관련이 적어 뺐다. NSA·Cloudflare PQ 소식은 12-03 항목이었다.</li>
+<li>Goldman Sachs AI 일자리 보고서(HN 116점)는 기사 시각이 12-03 04:14 KST라 뺐다. Redmond 경찰 AI 감시 기사(HN 259점)는 11-10 글이라 뺐다. GitHub 트렌딩 andrewyng/openworker(별 20,382)는 새 릴리스가 없어 뺐다.</li>
+<li>Tether VisionPsy2-850M(26개 벤치마크 평균 69.30, Qwen3.5-2B 69.25)은 12-03 23:26 KST에 화제가 되어 대상 기간 직전이라 주요 항목에서 뺐다. Google Gemini 4 Neon 검색 적용(X 뉴스)은 세부 수치가 없어 뺐다.</li>
+<li>Hugging Face 인기 모델 목록에는 Qwen4-35B-A3B 변형(Unsloth GGUF, FP8, 무검열 버전)이 많이 올라왔다.</li>
+<li>Reddit(r/LocalLLaMA, r/MachineLearning)은 403 응답으로 읽지 못했다. Politico 원문도 403이었다. Artificial Analysis 페이지는 SSL 오류, MiniMax 뉴스 페이지는 500 오류였다. HN, GitHub, Hugging Face, X 수치는 2026-12-05 08:00 KST 전후에 확인했다.</li>
+</ul><h2>AFTER (12-05 00:00 KST 이후 게시)</h2><ul>
+<li><a href="https://news.ycombinator.com/item?id=50762585" style="color:#0b3d91">AI가 NSA가 2015년부터 알던 암호 공격을 다시 찾았나?</a> HN 655점 / 댓글 465</li>
+<li><a href="https://news.ycombinator.com/item?id=50764475" style="color:#0b3d91">IEEE Spectrum: Claude는 아직 오래된 탈옥 기법에 넘어간다</a> HN 235점 / 댓글 117</li>
+<li><a href="https://news.ycombinator.com/item?id=50762625" style="color:#0b3d91">Weavon: Rust로 만든 9.3MB Pandoc 대체 도구</a> HN 189점 / 댓글 94</li>
+<li><a href="https://news.ycombinator.com/item?id=50765700" style="color:#0b3d91">Anthropic: 최전선 속도 조절을 위한 모델 능력 측정</a> HN 92점 / 댓글 37</li>
+<li><a href="https://news.ycombinator.com/item?id=50765708" style="color:#0b3d91">LLM이 어셈블리로 쓴 C64 3D 1인칭 게임</a> HN 80점 / 댓글 29</li>
+<li><a href="https://pretrainbench.org/blog/can-agents-automate-pretraining/" style="color:#0b3d91">PreTrainBench: 에이전트가 H100 16장, 24시간으로 기본 모델을 처음부터 학습 (공식 글)</a></li>
+<li><a href="https://x.com/i/trending/2128980338525319414" style="color:#0b3d91">MagicPath Juice-1: 27B &quot;디자인 감각&quot; 모델 (X 뉴스)</a></li>
+<li><a href="https://x.com/i/trending/2128928442687107455" style="color:#0b3d91">Anthropic, Claude 사전학습 손실 추세 그래프 공개 (X 뉴스)</a></li>
+</ul>
+<p class="m">이 메일은 AI 뉴스 스크랩이 자동으로 만들었다.</p></div></body></html>
