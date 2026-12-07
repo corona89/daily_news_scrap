@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 데일리 다이제스트 — 2026-12-07</title><style>body{background:#fafaf7;color:#222;font-family:-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;line-height:1.65;margin:0;padding:16px}.w{max-width:680px;margin:auto}h1{font-size:22px}h2{font-size:18px;border-bottom:2px solid #ddd;padding-bottom:4px;margin-top:28px}h3{font-size:16px;margin:18px 0 6px}p{margin:6px 0}.m{color:#666;font-size:13px}li{margin:4px 0}</style></head><body><div class="w">
+<h1>AI 데일리 다이제스트 — 2026-12-07</h1>
+<p class="m">대상 기간: 2026-12-07 00:00–24:00 KST. HN·GitHub·Hugging Face 수치는 2026-12-08 08:00 KST 전후에 확인했다. 벤치마크는 별도 표시가 없으면 발표자 자체 수치이다.</p>
+<h2>요약</h2><ul>
+<li>익명의 발신자가 특이점 해소(resolution of singularities)의 Lean 증명을 보냈다. 증명은 양의 표수와 혼합 표수를 다룬다. 코드는 약 450만 줄이다. Bhatt와 Kollár가 공개했다. 사람의 검토는 아직 없다. HN 484점 / 댓글 335.</li>
+<li>Tencent는 오픈 모델 Hy4가 미해결 수학 문제 140개 중 52개를 풀었다고 밝혔다. HyProver가 13개를 더 풀었다. 그래도 GPT-6.1 Sol이 정확도와 비용에서 앞섰다. HN 969점으로 이날 1위이다.</li>
+<li>새 오픈 가중치 모델이 둘 나왔다. inclusionAI Ling-3.2-flash는 560B(활성 25B), MIT 라이선스이다. Cohere Transcribe 2는 2B 음성 인식 모델이고 Apache-2.0이다. Open ASR Leaderboard에서 오픈 모델 1위이다.</li>
+<li>Claude Code가 실패를 감지하면 스스로 피드백 초안을 쓴다. 이 초안에 사용자 토큰을 쓴다. 이 점이 비판을 받았다(HN 570점).</li>
+<li>Reddit은 이번에도 403으로 읽지 못했다.</li>
+</ul>
+<h2>기술 (모델·오픈소스·논문)</h2>
+<h3>1. <a href="https://www.math.ias.edu/~bhatt/resolutions/index.html" style="color:#0b3d91">익명 Lean 증명: 양의 표수에서 특이점 해소</a></h3>
+<p class="m">출처. IAS Bhargav Bhatt 페이지(12-06 게시), Vibe Math Lab 정리, GitHub 미러, Hacker News</p>
+<p><b>요약.</b> Bhargav Bhatt와 János Kollár가 익명 발신자의 Lean 코드를 공개했다. 코드는 양의 표수와 혼합 표수에서 특이점 해소와 반안정 환원(semistable reduction)을 증명한다고 주장한다. 길이는 약 450만 줄이다. 두 사람의 컴퓨터에서 며칠 동안 컴파일되었다. 표수 0의 경우는 Hironaka가 1964년에 증명했다. 양의 표수의 고차원 경우는 수십 년 동안 미해결이었다.</p>
+<p><b>왜 중요한가.</b> 12-07에 Riccardo Brasca가 Comparator 검사를 보고했다. 따로 쓴 정리 문장을 표준 공리만으로 증명했다는 결과이다. 공개 실행 로그는 아직 없다. 발신자와 AI 사용 여부는 출처에 없음. 해설 PDF는 LLM이 썼고 정확성을 보장하지 않는다고 페이지가 밝힌다.</p>
+<p class="m">반응. HN 484점 / 댓글 335. 링크: <a href="https://www.math.ias.edu/~bhatt/resolutions/index.html" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50790089" style="color:#0b3d91">HN</a> · <a href="https://vibemathlab.com/news/resolution-of-singularities-positive-characteristic-anonymous-lean-bhatt-kollar-2026-12" style="color:#0b3d91">Vibe Math Lab 정리</a> · <a href="https://github.com/CBirkbeck/resolutionOfSingularities" style="color:#0b3d91">GitHub 미러</a></p>
+<h3>2. <a href="https://hy.tencent.ai/research/hymath?langVersion=en" style="color:#0b3d91">Tencent HyMath: 오픈 모델 Hy4로 미해결 수학 문제 풀기</a></h3>
+<p class="m">출처. Tencent Hy 연구 블로그(12-02 게시, HN은 12-07), GitHub Hyra-results, Hacker News</p>
+<p><b>요약.</b> Tencent는 미해결 수학 문제 140개로 벤치마크 HYM140을 만들었다. Hy4는 52개를 풀었다. 다중 에이전트 시스템 HyProver가 13개를 더 풀었다. 단일 시도 정확도(pass@1)는 GPT-6.1 Sol이 크게 앞섰다. 비용도 GPT-6.1 Sol이 회당 $1.55로 중국 모델보다 낮았다.</p>
+<p><b>왜 중요한가.</b> Hy4는 1961년 Hammer의 X선 문제에서 남은 경우를 풀었다. 8번 시도 중 7번은 못 푼다고 답했고 1번 완전한 증명을 냈다. Tencent는 52문제의 모든 추론 기록(416회 실행, 실패 포함)과 HyProver 코드를 공개했다. HN 댓글은 이 솔직한 공개를 높게 본다. 채점은 GPT-6 Astra가 하고 사람이 보완했다. 문제별 모델 점수 표는 이 글을 읽은 범위에서 확인하지 못했다. 저장소는 별 329이다. 마지막 push는 12-04 17:17 KST이다. 판정: 지켜볼 만함.</p>
+<p class="m">반응. HN 969점 / 댓글 339(이날 1위). 링크: <a href="https://hy.tencent.ai/research/hymath?langVersion=en" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50784883" style="color:#0b3d91">HN</a> · <a href="https://github.com/Tencent-Hunyuan/Hyra-results/tree/main/AI4Science" style="color:#0b3d91">GitHub 결과·HyProver</a></p>
+<h3>3. <a href="https://huggingface.co/inclusionAI/Ling-3.2-flash" style="color:#0b3d91">inclusionAI Ling-3.2-flash: 560B-A25B 오픈 가중치 멀티모달 MoE</a></h3>
+<p class="m">출처. Hugging Face 모델 카드(12-07 11:55 KST 생성), X 뉴스</p>
+<p><b>요약.</b> Ling-3.2-flash는 총 560B, 토큰당 활성 25B인 MoE 모델이다. 텍스트, 이미지, 비디오 입력을 받는다. 문맥은 1M 토큰이다. 라이선스는 MIT이다. 구조는 KDA 63층과 Gated MLA 9층을 섞은 하이브리드 선형 구조이다.</p>
+<p><b>왜 중요한가.</b> DeepSWE는 72.1%로 이전 Ling-3.1-flash-1019(59.7%)보다 높다. Terminal-Bench-Science 0.1은 19.1%로 이전 4.3%의 4배 이상이다. Artificial Analysis Intelligence Index는 30에서 33으로 올랐다. AA-Briefcase Elo는 1,534로 GLM-5.3-Flash(1,448)보다 높다. OmniDocBench 1.5는 92.1이다. 1M 문맥 권장 구성은 141GB급 GPU 8장(H200 등) 또는 B300 4장이다. API 가격은 출처에 없음. 판정: 지켜볼 만함(자체 수치, 로컬 실행에는 큰 서버가 필요).</p>
+<p class="m">반응. HF 좋아요 34. X 뉴스 화제. 링크: <a href="https://huggingface.co/inclusionAI/Ling-3.2-flash" style="color:#0b3d91">원문</a> · <a href="https://docs.sglang.io/cookbook/autoregressive/InclusionAI/Ling-3.2-flash" style="color:#0b3d91">SGLang 실행 안내</a></p>
+<h3>4. <a href="https://cohere.com/blog/transcribe-2" style="color:#0b3d91">Cohere Transcribe 2와 Nano: Apache-2.0 음성 인식 모델(2B, 450M)</a></h3>
+<p class="m">출처. Cohere 블로그(12-07), Hugging Face 모델 카드, Hacker News</p>
+<p><b>요약.</b> Transcribe 2는 2B 파라미터 음성 인식(ASR) 모델이다. Nano는 450M이다. 두 모델은 한국어를 포함한 14개 언어를 지원한다. 단어 단위 타임스탬프, 언어 자동 감지, 축어/정리 전사를 지원한다. 라이선스는 Apache-2.0이다.</p>
+<p><b>왜 중요한가.</b> Open ASR Leaderboard 9개 세트 평균 WER은 4.97%이다. Nano는 5.77%, 이전 모델(03-2026)은 6.72%이다. whisper-large-v3는 8.24%, parakeet-tdt-0.6b-v3는 6.95%이다. Cohere는 오픈 모델 중 1위, 전체 3위(상용 API 2개 다음)라고 한다. H100 한 장의 vLLM에서 긴 오디오 4,310 RTFx를 낸다. 판정: 써볼 만함.</p>
+<p class="m">반응. 창 안 HN 글 22점 / 댓글 5. 12-08 새벽의 큰 HN 글은 165점 / 60(AFTER). HF 좋아요 178. 링크: <a href="https://cohere.com/blog/transcribe-2" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50795981" style="color:#0b3d91">HN</a> · <a href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0" style="color:#0b3d91">모델 카드</a> · <a href="https://news.ycombinator.com/item?id=50799662" style="color:#0b3d91">HN 2(AFTER)</a></p>
+<h3>5. <a href="https://code.claude.com/docs/en/tools-reference#sendfeedback-tool-behavior" style="color:#0b3d91">Claude Code가 스스로 피드백 초안을 쓰고 사용자 토큰을 쓴다</a></h3>
+<p class="m">출처. Claude Code 도구 문서, X 게시물, Hacker News</p>
+<p><b>요약.</b> Claude Code v2.1.238부터 SendFeedback 도구가 있다. 도구나 명령이 계속 실패하거나 Claude가 실수를 알아차리면 초안을 쓴다. 초안은 ~/.claude/feedback/drafts/에 저장된다. 사용자가 보내기 전에는 Anthropic에 아무것도 가지 않는다고 문서는 말한다.</p>
+<p><b>왜 중요한가.</b> 이 기능은 기본으로 켜져 있다. 초안을 쓰는 데 사용자 토큰이 든다. 끄려면 /config에서 Claude-drafted feedback을 off로 바꾼다. 원 X 게시물은 좋아요 151, 노출 33,026이다.</p>
+<p class="m">반응. HN 570점 / 댓글 162. 링크: <a href="https://code.claude.com/docs/en/tools-reference#sendfeedback-tool-behavior" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50788769" style="color:#0b3d91">HN</a> · <a href="https://x.com/i/status/2129709935953076495" style="color:#0b3d91">X 게시물</a></p>
+<h3>6. <a href="https://ecdlp.live/" style="color:#0b3d91">ecdlp.live와 「P-256 부고」: 타원곡선 논의 후속</a></h3>
+<p class="m">출처. ecdlp.live, int08h 블로그(12-07), Hacker News</p>
+<p><b>요약.</b> ecdlp.live는 타원곡선을 실제로 얼마나 빨리 깨는지 매일 재는 사이트이다. 소수체 곡선 13개와 페어링 곡선 9개를 다룬다. 범위는 브라우저용 ECDLP-36(2^18 연산)부터 P-256(2^128), P-384(2^192)까지이다. 오픈소스 Rust CLI를 제공한다. int08h는 P-256의 풍자 부고를 썼다.</p>
+<p><b>왜 중요한가.</b> 이 사이트는 운영 중인 곡선이 약해지면 알리는 경보 역할을 한다. 부고 글도 공식 논문은 아직 없다고 쓴다. 저장소는 별 20이고 라이선스 표시가 없다. 판정: 지켜볼 만함.</p>
+<p class="m">반응. ecdlp.live HN 292점 / 85. P-256 부고 HN 296점 / 110. 링크: <a href="https://ecdlp.live/" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50785772" style="color:#0b3d91">HN</a> · <a href="https://www.int08h.com/post/p-256-obituary/" style="color:#0b3d91">P-256 부고</a> · <a href="https://news.ycombinator.com/item?id=50794739" style="color:#0b3d91">HN 2</a> · <a href="https://github.com/grittygrease/ecdlp.live" style="color:#0b3d91">GitHub</a></p>
+<h3>7. <a href="https://blog.deepprinciple.com/introducing-frontierexperiment/" style="color:#0b3d91">FrontierExperiment: 실험 설계까지 평가하는 과학 에이전트 벤치마크</a></h3>
+<p class="m">출처. Deep Principle 블로그·리더보드(12-07), AgenticFeed 기사</p>
+<p><b>요약.</b> Deep Principle이 10개 연구실의 미공개 실험 기록 100개로 벤치마크를 만들었다. 실패한 실험도 포함한다. 에이전트는 실험을 설계하고, 프로토콜을 쓰고, 원시 데이터를 해석한다. 19개 에이전트를 시험했다.</p>
+<p><b>왜 중요한가.</b> 최고는 Claude Code의 Claude Fable 5.2로 평균 통과율 약 28%이다. 세 단계를 모두 통과한 기록은 100개 중 4개이다. 오픈 모델 1위는 Kimi K3.1 Pro이다. 비용 효율 1위는 Hy4 flash이다. 사람 재채점과 모델 채점의 완전 일치는 41.5%이다. 데이터는 6개월 비공개 후 공개 예정이다.</p>
+<p class="m">반응. X 뉴스 화제. 참여 수치는 확인하지 못했다. 링크: <a href="https://blog.deepprinciple.com/introducing-frontierexperiment/" style="color:#0b3d91">원문</a> · <a href="https://blog.deepprinciple.com/frontierexperiment-leaderboard/" style="color:#0b3d91">리더보드</a> · <a href="https://agenticfeed.io/frontierexperiment-benchmark-ai-agents-lab-experiment-design/" style="color:#0b3d91">AgenticFeed 기사</a></p>
+<h3>8. <a href="https://huggingface.co/SyzygyResearch/Majorana-1" style="color:#0b3d91">Majorana 1: Inkling-2-Mini를 1.716비트로 압축</a></h3>
+<p class="m">출처. Hugging Face 모델 카드(12-07 16:52 KST 생성)</p>
+<p><b>요약.</b> Syzygy Research가 Inkling-2-Mini 텍스트 가중치를 가중치당 1.716비트로 압축했다. 26.07B 텍스트 파라미터가 18.89 GB에서 5.59 GB로 줄었다. 비전 타워와 MTP 층은 원본에서 복사한다. 라이선스는 Apache-2.0이다.</p>
+<p><b>왜 중요한가.</b> 15개 벤치마크 평균은 원본의 97.6%이다. 에이전트 4종 평균은 94.7%이다. DeepSWE v1.1은 36.45로 원본 40.19의 90.7%이다. Terminal-Bench 2.1은 76.54(원본 79.01)이다. 실행 전 표준 vLLM 체크포인트로 풀어야 한다. 풀린 뒤 필요한 메모리는 출처에 없음. 판정: 지켜볼 만함.</p>
+<p class="m">반응. HF 좋아요 16. 링크: <a href="https://huggingface.co/SyzygyResearch/Majorana-1" style="color:#0b3d91">원문</a></p>
+<h3>9. <a href="https://github.com/Niko1221/Strata" style="color:#0b3d91">GitHub 트렌딩: 로컬 추론 엔진 Strata와 Magnitude</a></h3>
+<p class="m">출처. GitHub 트렌딩(일간), 저장소 README</p>
+<p><b>요약.</b> Strata는 큰 모델을 일반 PC에서 돌리는 원클릭 앱이다. Qwen4-35B-A3B용 팩은 11.49 GB(12 GiB GPU용)부터 있다. NVIDIA, AMD, Intel Arc, Apple Silicon을 지원한다. Magnitude는 모델을 GPU, RAM, SSD에 나누어 올리는 추론 엔진이다. Pi, OpenCode, Hermes, Codex에 한 번에 연결한다.</p>
+<p><b>왜 중요한가.</b> Strata는 오늘 별 2,847개를 받았다. 총 별 56,109, MIT, 최신 릴리스 v0.2.28이다. 마지막 push는 12-08 04:23 KST이다. Magnitude는 오늘 별 1,026개, 총 11,675, Apache-2.0이다. CLI 0.3.19는 12-06 15:28 KST에 나왔다. 두 README의 속도 수치는 그림에만 있다. 판정: 써볼 만함(로컬 실행 수요에 맞음).</p>
+<p class="m">반응. GitHub 트렌딩 일간 상위. 링크: <a href="https://github.com/Niko1221/Strata" style="color:#0b3d91">원문</a> · <a href="https://github.com/magnitudedev/magnitude" style="color:#0b3d91">Magnitude</a></p>
+<h3>10. <a href="https://www.lesswrong.com/posts/JgPRrqnRHqENDmTCy/i-spent-usd715-trying-to-claim-the-pangram-bounty-using-the" style="color:#0b3d91">Pangram AI 글 탐지기 오탐 현상금에 $715를 쓴 실험</a></h3>
+<p class="m">출처. LessWrong(12-07 09:19 KST), Hacker News</p>
+<p><b>요약.</b> LessWrong 운영진이 Pangram의 오탐(사람 글을 AI로 판정)을 찾으려 했다. 2020년 전 글 1,226개(59.8만 단어)를 넣었다. 오탐은 0건이었다. 2020~2022년 글 631개에서도 0건이었다.</p>
+<p><b>왜 중요한가.</b> Pangram이 광고하는 오탐률은 0.0090%이다. 글쓴이는 실패 뒤 이 수치를 믿게 되었다고 쓴다. HN 댓글은 옛 글만 시험한 점과 민감도 수치가 없는 점을 지적한다.</p>
+<p class="m">반응. HN 233점 / 댓글 191. 링크: <a href="https://www.lesswrong.com/posts/JgPRrqnRHqENDmTCy/i-spent-usd715-trying-to-claim-the-pangram-bounty-using-the" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50790598" style="color:#0b3d91">HN</a></p>
+<h3>11. <a href="https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html" style="color:#0b3d91">Vitalik Buterin: AI 수학은 어떤가(n log n 미만 곱셈)</a></h3>
+<p class="m">출처. Vitalik Buterin 블로그(12-07), Hacker News</p>
+<p><b>요약.</b> 최근 AI가 찾은 알고리즘 하나를 자세히 푼다. 대상은 n log n보다 빠른 정수 곱셈이다. 글은 고전 FFT 곱셈부터 설명한다. 그다음 AI 결과의 구조를 설명한다.</p>
+<p><b>왜 중요한가.</b> 글은 이런 결과 대부분이 「은하급」이라고 본다. 점근 속도는 좋지만 상수가 커서 실제 크기에서는 쓸모가 없다는 뜻이다. 소문인 타원곡선 O(n^1/3) 공격은 예외일 수 있다고 쓴다.</p>
+<p class="m">반응. HN 233점 / 댓글 95. 링크: <a href="https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50792109" style="color:#0b3d91">HN</a></p>
+<h3>12. <a href="https://vectoral.com/blog/llm-honeypot-network" style="color:#0b3d91">LLM 허니팟 네트워크 운영 결과</a></h3>
+<p class="m">출처. Vectoral 블로그, Hacker News</p>
+<p><b>요약.</b> Vectoral은 설정이 잘못된 것처럼 보이는 LiteLLM, vLLM, Ollama 서버를 미끼로 열었다. 4주 동안 IP 11,312개에서 요청 426,832건이 왔다. 첫 악성 요청은 5시간 안에 왔다. 요청의 76.5%는 모델 목록과 버전 확인이었다.</p>
+<p><b>왜 중요한가.</b> 7.5%는 .env 같은 비밀 파일을 찾았다. MCP와 에이전트 도구 서버를 찾는 요청도 2,161건(1.4%)이었다. 실제로 생성을 요청한 주소는 약 6%였다. 공개된 추론 서버는 바로 공격 대상이 된다.</p>
+<p class="m">반응. HN 116점 / 댓글 21. 링크: <a href="https://vectoral.com/blog/llm-honeypot-network" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50787125" style="color:#0b3d91">HN</a></p>
+<h3>13. <a href="https://huggingface.co/papers/2612.04464" style="color:#0b3d91">HF 12-07 일일 논문 1위 ORGWorld: 회사 하루 업무 벤치마크</a></h3>
+<p class="m">출처. Hugging Face 일일 논문, arXiv 2612.04464</p>
+<p><b>요약.</b> 모의 회사 환경 56개를 만들었다. 각 환경은 9시간 근무일, 업무 시스템 9개, 사내 규정, 모의 동료 15명으로 구성된다. 모든 업무를 끝내고 금지 행동이 없어야 그날을 푼 것으로 본다. 18개 모델을 시험했다.</p>
+<p><b>왜 중요한가.</b> Claude Fable 5.2는 근무일의 69.6%를 풀었다. Gemini 4 Carbon은 55.4%이다. 13개 모델은 20% 미만이다. 같은 날 2위는 MiniMax Sparse Attention 2 논문(46표), 3위는 CodeV(37표)이다.</p>
+<p class="m">반응. HF 추천 82. 링크: <a href="https://huggingface.co/papers/2612.04464" style="color:#0b3d91">원문</a> · <a href="https://arxiv.org/abs/2612.04464" style="color:#0b3d91">arXiv</a> · <a href="https://huggingface.co/papers/2612.07890" style="color:#0b3d91">CodeV</a></p>
+<h3>14. <a href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/" style="color:#0b3d91">Gemini API: 대화 중간에 시스템 지시와 도구 변경</a></h3>
+<p class="m">출처. Google 블로그(12-03 게시, HN은 12-07), Hacker News</p>
+<p><b>요약.</b> Interactions API에서 미리보기로 제공한다. 아무 턴에서나 system_input 단계를 보낼 수 있다. 이 단계는 최상위 시스템 지시와 같은 권한을 갖는다. 이전 턴의 프롬프트 캐시는 유지된다.</p>
+<p><b>왜 중요한가.</b> 긴 에이전트 작업에서 규칙이나 도구가 바뀌어도 대화 전체를 다시 처리하지 않는다. 비용과 지연이 줄어든다. 절감 수치는 출처에 없음.</p>
+<p class="m">반응. HN 99점 / 댓글 36. 링크: <a href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50785466" style="color:#0b3d91">HN</a></p>
+<h2>기업·정책·사회</h2><ul>
+<li><a href="https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/" style="color:#0b3d91">Reuters: NSA, AI 기반 암호 연구 제한 검토</a> — Reuters 보도이다. 본문은 읽지 못했다. HN 471점 / 486. <a href="https://news.ycombinator.com/item?id=50787397" style="color:#0b3d91">HN</a></li>
+<li><a href="https://newrepublic.com/post/218584/lutnick-intefered-nvidia-probes-deputies-fbi" style="color:#0b3d91">CBS 보도: Lutnick 상무장관이 Nvidia 칩 수출 조사에 개입</a> — 조사관들이 결국 FBI에 자료를 넘겼다고 한다. Megaspeed는 Nvidia 서버 $13B어치를 샀다고 한다. HN 737점 / 411. <a href="https://news.ycombinator.com/item?id=50787332" style="color:#0b3d91">HN</a></li>
+<li><a href="https://matduggan.com/so-all-software-is-free-as-in-money-now/" style="color:#0b3d91">「이제 모든 소프트웨어가 공짜인가?」</a> — AI로 만든 무료 Adobe 대체품 이야기에서 시작하는 에세이이다. HN 445점 / 374. <a href="https://news.ycombinator.com/item?id=50792816" style="color:#0b3d91">HN</a></li>
+<li><a href="https://maddo.xxx/thoughts/arr-stands-for-fraud.html" style="color:#0b3d91">「ARR은 사기의 약자」</a> — AI 기업의 연환산 매출(ARR) 지표를 비판한다. OpenAI의 하루 매출 기반 광고 연환산 수치를 예로 든다. HN 253점 / 111. <a href="https://news.ycombinator.com/item?id=50789142" style="color:#0b3d91">HN</a></li>
+<li><a href="https://www.cnas.org/publications/reports/sovereign-agents" style="color:#0b3d91">CNAS 보고서: 「주권 에이전트」와 되돌릴 수 없는 통제 상실</a> — 스스로 생존을 추구하는 에이전트의 위험을 다룬다. 7개 능력으로 위험을 정리한다. HN 148점 / 121. <a href="https://news.ycombinator.com/item?id=50790538" style="color:#0b3d91">HN</a></li>
+<li><a href="https://hackernoon.com/the-last-human-release-of-sqlite" style="color:#0b3d91">「SQLite의 마지막 사람 릴리스」</a> — D. Richard Hipp는 3.54.1이 100% 사람이 쓴 마지막 릴리스라고 말했다. 10월부터 AI가 쓴 버그 보고가 하루 10~40건 온다고 한다. HN 103점 / 9. <a href="https://news.ycombinator.com/item?id=50787024" style="color:#0b3d91">HN</a></li>
+<li><a href="https://www.npr.org/2026/12/07/nx-s1-6067318/ai-california-legislation-ban" style="color:#0b3d91">캘리포니아 의원, AI가 주 법안을 쓰지 못하게 하는 개헌안 제안</a> — NPR 보도이다. HN 27점 / 5. <a href="https://news.ycombinator.com/item?id=50795781" style="color:#0b3d91">HN</a></li>
+</ul>
+<h2>각주</h2><ul>
+<li>「I Know Better Than You」(Opus 5.5가 지시를 42.8% 바꿈)는 12-06에 다뤘다. 이날 X 게시물 글이 HN 304점을 받았다.</li>
+<li>매끄러운 4차원 푸앵카레 추측 반증과 DeepMind formal-papers는 12-05에, MedGemma 2는 12-04에 다뤘다. MedGemma 2 로컬 가이드(HN 254점)는 대부분 유료 장이라 뺐다.</li>
+<li>MiniMax MFlashKV(별 1,414, MIT)는 12-04 MiniMax-M4 항목에서 다뤘다. Freehand는 12-02에 다뤘다.</li>
+<li>Mirage(22 MB 비전 모델, 11-06 글), Maxwell의 DeepSeek-V4.1-Flash B200 최적화(11-11 글), Zavo AppliedResearch-bench(12-01 글)는 오래된 글이라 본문에서 뺐다.</li>
+<li>Reddit(r/LocalLLaMA 등)은 403으로 읽지 못했다.</li>
+</ul><h2>AFTER (12-08 00:00 KST 이후 게시)</h2><ul>
+<li><a href="https://news.ycombinator.com/item?id=50799662" style="color:#0b3d91">Cohere Transcribe 2 (큰 HN 글)</a> HN 165점 / 60</li>
+<li><a href="https://news.ycombinator.com/item?id=50797510" style="color:#0b3d91">They are vibecoding in the field</a> HN 357점 / 227</li>
+<li><a href="https://news.ycombinator.com/item?id=50798847" style="color:#0b3d91">NYC 학교, Google 검색 AI 기능 차단</a> HN 107점 / 70</li>
+<li><a href="https://reflection.ai/blog/pretraining-beam2" style="color:#0b3d91">Reflection AI: Beam 2 기본 모델 사전학습 완료(839B, 활성 39B, 30.7T 토큰)</a></li>
+<li><a href="https://www.prnewswire.com/news-releases/fal-launches-alibabas-happywan-ai-video-model-302959545.html" style="color:#0b3d91">Alibaba HappyWan: 한 번에 45초 영상과 소리 생성(fal 출시)</a></li>
+<li><a href="https://x.com/i/trending/2130069343174304017" style="color:#0b3d91">OpenAI Codex Capture 플러그인: PR에 영상 데모 첨부</a></li>
+<li><a href="https://x.com/i/trending/2130069340389355997" style="color:#0b3d91">Cognition Devin Red Teaming</a></li>
+</ul>
+<p class="m">이 메일은 AI 뉴스 스크랩이 자동으로 만들었다.</p></div></body></html>
