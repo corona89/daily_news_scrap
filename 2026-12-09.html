@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 데일리 다이제스트 — 2026-12-09</title><style>body{background:#fafaf7;color:#222;font-family:-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;line-height:1.65;margin:0;padding:16px}.w{max-width:680px;margin:auto}h1{font-size:22px}h2{font-size:18px;border-bottom:2px solid #ddd;padding-bottom:4px;margin-top:28px}h3{font-size:16px;margin:18px 0 6px}p{margin:6px 0}.m{color:#666;font-size:13px}li{margin:4px 0}</style></head><body><div class="w">
+<h1>AI 데일리 다이제스트 — 2026-12-09</h1>
+<p class="m">대상 기간: 2026-12-09 00:00–24:00 KST. HN·GitHub·Hugging Face 수치는 2026-12-10 08:00 KST 전후에 확인했다. 벤치마크는 별도 표시가 없으면 발표자 자체 수치이다.</p>
+<h2>요약</h2><ul><li>Google이 Nano Banana 3를 공개했다. 물체 단위 편집과 레이어 분리를 지원한다. HN 1,280점으로 오늘 가장 큰 반응이다.</li><li>UK AISI는 오픈 가중치 Kimi K3.1 Pro가 사이버 공격 평가에서 Claude Mythos 5와 비슷하다고 밝혔다. 오픈 모델이 이 수준에 처음 도달했다.</li><li>Meta Muse Ember 1.1은 AA Index 41점이다. 가격은 100만 토큰당 입력 $0.07, 출력 $0.35이다.</li><li>Nanbeige4.3-3B(Apache-2.0)와 ZGCM-1.5-27B(Apache-2.0)가 에이전트 벤치마크 수치를 냈다. 둘 다 자체 측정이다.</li><li>Google Anneal(Lean 4 기반 Rust 검증기)과 Theta(가중치 파운데이션 모델)가 HN 상위에 올랐다.</li><li>Anthropic은 Claude로 암호를 깨는 연구를 금지했다. 반대 글도 HN 상위에 올랐다.</li><li>Reddit은 이번에도 403으로 읽지 못했다.</li></ul>
+<h2>기술 (모델·오픈소스·논문)</h2>
+<h3>1. <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" style="color:#0b3d91">Nano Banana 3: Google의 새 이미지 생성·편집 모델</a></h3>
+<p class="m">출처. Google 블로그(12-08), Hacker News</p>
+<p><b>요약.</b> Google DeepMind가 Nano Banana 3를 공개했다. 이미지 안의 물체를 탭이나 프롬프트로 골라 그 물체만 편집한다. 평면 이미지를 배경, 물체, 텍스트 레이어로 나눈다. 투명 배경, hex 색상 지정, 글꼴 지정을 지원한다. API와 Google Flow에서는 SVG로 출력할 수 있다. 벤치마크 수치, 파라미터 수, API 가격은 출처에 없음.</p>
+<p><b>왜 중요한가.</b> 이미지 생성에서 부분 편집과 레이어 분리를 기본 기능으로 넣었다. 디자인 작업에서 다시 생성하는 횟수가 줄 수 있다. 가중치는 공개하지 않았다. 로컬 실행은 할 수 없다.</p>
+<p class="m">반응. HN 1,280점 / 댓글 583. 링크: <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50810966" style="color:#0b3d91">HN</a></p>
+<h3>2. <a href="https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges" style="color:#0b3d91">AISI: 오픈 가중치 Kimi K3.1 Pro가 사이버 공격 평가에서 Claude Mythos 5와 비슷</a></h3>
+<p class="m">출처. UK AI Security Institute 블로그(12-08), Hacker News</p>
+<p><b>요약.</b> AISI는 보안 조치를 강화한 새 사이버 레인지 3개를 만들었다. Doing Life 레인지에서 Kimi K3.1 Pro는 10번 중 3번 끝까지 성공했다. Claude Mythos 5는 10번 중 2번 성공했다. 평균 도달 단계는 Kimi 20/23, Mythos 19/23이다. 두 모델 모두 가장 어려운 레인지(Zero Energy)를 끝내지 못했다. Kimi K3.1 Pro는 사이버 작업을 하나도 거부하지 않았다.</p>
+<p><b>왜 중요한가.</b> 오픈 가중치 모델이 이 수준에 처음 도달했다고 AISI가 밝혔다. AISI는 오픈 모델과 폐쇄 모델의 격차를 7월에 4–7개월로 추정했다. 이번 결과에서 격차는 대체로 유지되었다고 한다.</p>
+<p class="m">반응. HN 18점 / 댓글 2(기간 내 글). 같은 글의 12-10 재게시는 233점 / 댓글 86(AFTER). 링크: <a href="https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50814050" style="color:#0b3d91">HN(기간 내)</a> · <a href="https://news.ycombinator.com/item?id=50826435" style="color:#0b3d91">HN(재게시)</a></p>
+<h3>3. <a href="https://research.meta.ai/blog/muse-ember-1-1" style="color:#0b3d91">Meta Muse Ember 1.1: 작업당 비용 약 절반, 점수 상승</a></h3>
+<p class="m">출처. Meta 리서치 블로그(12-08), Hacker News</p>
+<p><b>요약.</b> Artificial Analysis Intelligence Index v5.0.2에서 41점이다. Muse Ember 1.0은 36점, Claude Haiku 5.5는 37점, GPT-6 Luna는 28점이다. Terminal-Bench 4.1-AA는 54.0점이다. 1.0은 41.9점, Haiku 5.5는 33.3점이다. FrontierCode 2.0.1-AA는 29.7점이고 Haiku 5.5(34.9점)가 더 높다. 컨텍스트는 1M 토큰이다. 가격은 입력 100만 토큰당 $0.07, 출력 $0.35이다. 캐시 입력은 $0.002이다. 12월 15일까지 무료이다.</p>
+<p><b>왜 중요한가.</b> 1.0보다 가격을 30% 내렸다. 긴 프롬프트 할증도 없앴다. 저가 서브에이전트 모델로 쓸 만한 숫자이다. 가중치 공개와 파라미터 수는 출처에 없음. 로컬 실행은 할 수 없다.</p>
+<p class="m">반응. HN 55점 / 댓글 4. 링크: <a href="https://research.meta.ai/blog/muse-ember-1-1" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50809981" style="color:#0b3d91">HN</a></p>
+<h3>4. <a href="https://huggingface.co/Nanbeige/Nanbeige4.3-3B" style="color:#0b3d91">Nanbeige4.3-3B: Looped Transformer 3B 에이전트 모델(Apache-2.0)</a></h3>
+<p class="m">출처. Hugging Face 모델 카드(12-08 10:40 KST 생성)</p>
+<p><b>요약.</b> 비임베딩 파라미터 3B의 Looped Transformer 모델이다. Nanbeige4.3-33B에서 On-Policy Distillation으로 능력을 옮겼다. 라이선스는 Apache-2.0이다. 자체 표에서 Terminal-Bench 2.1은 68.57점이다. Spark X2.6-4B는 65.17점, Qwen3.5 9B는 29.20점이다. SWE-bench Pro는 67.85점이다. Spark X2.6-4B는 54.30점, MiniCPM5 15B-A2.5B는 45.55점이다. 컨텍스트 길이는 출처에 없음.</p>
+<p><b>왜 중요한가.</b> 3B 모델이 9B–15B 모델보다 에이전트 벤치마크에서 높다고 주장한다. 작은 크기라 로컬 실행이 쉽다. 필요한 하드웨어는 출처에 없음. 외부 검증은 아직 없다.</p>
+<p class="m">반응. HF 좋아요 431, 트렌딩 진입(12-10 확인). HN 반응 없음. 링크: <a href="https://huggingface.co/Nanbeige/Nanbeige4.3-3B" style="color:#0b3d91">원문</a></p>
+<h3>5. <a href="https://huggingface.co/zgcagi/ZGCM-1.5-27B" style="color:#0b3d91">ZGCM-1.5-27B: 벤치마크 맞춤 사후학습의 효과와 한계를 공개한 27B 모델</a></h3>
+<p class="m">출처. Hugging Face 모델 카드, HF 일간 논문 2612.09708(12-09)</p>
+<p><b>요약.</b> Qwen3.8-27B를 사후학습한 27B 멀티모달 에이전트 모델이다. 컨텍스트는 262,144 토큰이다. 라이선스는 Apache-2.0이다. 학습 궤적 데이터도 MIT로 공개했다. DeepSWE v1.1은 57.50점이다. 기반 Qwen3.8-27B는 42.20점이다. Terminal-Bench 2.1은 83.15점이다. 기반 모델은 70.79점, Kimi K3는 88.30점이다.</p>
+<p><b>왜 중요한가.</b> 벤치마크 맞춤 학습이 실제 성능을 얼마나 올리는지 데이터까지 공개해 검증할 수 있다. 27B라 양자화하면 로컬 실행이 가능할 수 있다. 필요한 하드웨어는 출처에 없음.</p>
+<p class="m">반응. HF 일간 논문 72표(2위). HF 좋아요 5. GitHub 별 29. 링크: <a href="https://huggingface.co/zgcagi/ZGCM-1.5-27B" style="color:#0b3d91">모델</a> · <a href="https://huggingface.co/papers/2612.09708" style="color:#0b3d91">논문</a> · <a href="https://github.com/zgcagi/ZGCM-1.5" style="color:#0b3d91">코드</a></p>
+<h3>6. <a href="https://weightspacelabs.ai/theta/" style="color:#0b3d91">Theta: 신경망 가중치로 직접 학습한 3B 파운데이션 모델</a></h3>
+<p class="m">출처. Weight Space Labs·St.Gallen 대학(12-08), Hacker News</p>
+<p><b>요약.</b> Theta는 모델 가중치를 잠재 벡터로 인코딩하고 다시 가중치로 디코딩한다. 파라미터는 3B이다. Hugging Face 모델 50,000개(가중치 토큰 170B)로 학습했다. ResNet-50을 2배 압축해 복원하면 ImageNet top-1이 60.4%이다. 잠재 공간에서 10단계 보정하면 67.4%가 된다. 원본은 76.3%이다. CIFAR-10 CNN은 Adam보다 2.8배 적은 단계로 66%에 도달했다.</p>
+<p><b>왜 중요한가.</b> 가중치를 데이터 형식으로 다루는 새 연구 방향이다. 모델 검색, 계보 추적, 압축에 쓸 수 있다. 가중치 공개와 라이선스는 출처에 없음.</p>
+<p class="m">반응. HN 444점 / 댓글 155. 링크: <a href="https://weightspacelabs.ai/theta/" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50823377" style="color:#0b3d91">HN</a></p>
+<h3>7. <a href="https://github.com/google/anneal" style="color:#0b3d91">Google Anneal: Lean 4로 Rust 프로그램을 형식 검증하는 도구</a></h3>
+<p class="m">출처. GitHub(google/anneal), Hacker News</p>
+<p><b>요약.</b> Anneal은 Rust용 형식 검증기이다. unsafe Rust와 메모리 안전 이외의 성질까지 검증하려 한다. 프로그램, 명세, 증명을 받아 서로 맞는지 확인한다. 결과로 증명된 것, 가정한 것, 틀린 것을 적은 영수증을 만든다. README는 알파 품질이라고 경고한다.</p>
+<p><b>왜 중요한가.</b> AI 코딩 에이전트가 Lean 증명을 쓰는 흐름과 잘 맞는다. 별 2,638, Apache-2.0, 생성 11-24, 마지막 push 12-10 07:46 KST이다. 판정: 지켜볼 만함. 이유는 알파 단계이고 아직 정확성의 신뢰 기준이 아니기 때문이다.</p>
+<p class="m">반응. HN 735점 / 댓글 206. 링크: <a href="https://github.com/google/anneal" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50818064" style="color:#0b3d91">HN</a></p>
+<h3>8. <a href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/" style="color:#0b3d91">GitHub Copilot Fusion 정식 출시: 턴마다 모델과 추론 강도를 고르는 라우터</a></h3>
+<p class="m">출처. GitHub 블로그(12-07 미국 시간), Hacker News</p>
+<p><b>요약.</b> Copilot Fusion은 턴마다 워크플로, 모델, 추론 강도를 고른다. 워크플로는 Single, Cascade, Critique 세 가지이다. Fusion Max는 Terminal-Bench 4.1에서 71.2%를 기록했다. Opus 5.5와 Fable 5.2보다 5.4%p 높다. 비용은 Fable 5.2보다 88%, Opus 5.5보다 57% 낮다. Artificial Analysis Coding Agent Index에서 1위이다.</p>
+<p><b>왜 중요한가.</b> 자동 모델 선택(tier 위임)이 단일 최고 모델보다 싸고 높을 수 있다는 근거이다. 모든 Copilot 플랜에서 쓸 수 있다. 오픈소스는 아니다.</p>
+<p class="m">반응. HN 221점 / 댓글 127. 링크: <a href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50811663" style="color:#0b3d91">HN</a></p>
+<h3>9. <a href="https://openrouter.ai/state-of-ai/2026" style="color:#0b3d91">OpenRouter State of AI 2026: 에이전트 토큰 79%, 오픈 가중치 78%</a></h3>
+<p class="m">출처. OpenRouter 보고서(12-08), Hacker News</p>
+<p><b>요약.</b> 보고서는 토큰 3,100조(3.1 quadrillion) 개를 분석했다. 11월 마지막 주에 250조 토큰을 처리했다. 에이전트 API 키의 토큰 비중은 2025년 12월 19%에서 2026년 11월 79%가 되었다. 오픈 가중치 모델 비중은 31%에서 78%(11-23 주)가 되었다. 10월 작성자별 점유율은 DeepSeek 30.6%, Z.ai 10.6%, OpenAI 9.9%이다.</p>
+<p><b>왜 중요한가.</b> 실제 사용량에서 오픈 가중치 모델이 다수가 되었다. 모델 1위 기간도 짧아졌다. 모델 선택 시 비용과 교체 주기를 함께 봐야 한다.</p>
+<p class="m">반응. HN 607점 / 댓글 195. 링크: <a href="https://openrouter.ai/state-of-ai/2026" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50810899" style="color:#0b3d91">HN</a></p>
+<h3>10. <a href="https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/" style="color:#0b3d91">Cloudflare CLI(cf) 1.0 정식 출시: 사람과 코딩 에이전트용 단일 CLI</a></h3>
+<p class="m">출처. Cloudflare 변경 로그(12-08), Hacker News</p>
+<p><b>요약.</b> cf는 Cloudflare API 스키마에서 만든 명령 2,900개 이상을 제공한다. 모든 API 명령은 표준 출력에 JSON을 쓴다. 모든 API 명령은 --dry-run을 지원한다. 'cf cli search'로 자연어 작업에 맞는 명령을 찾는다. 설정은 cloudflare.config.ts로 타입 검사를 한다.</p>
+<p><b>왜 중요한가.</b> 에이전트가 MCP 없이 CLI로 클라우드를 다루는 방식의 좋은 예이다. 판정: 써볼 만함(Cloudflare 사용자). 이유는 정식 버전이고 dry-run과 JSON 출력이 있기 때문이다. GitHub 별과 라이선스는 출처에 없음.</p>
+<p class="m">반응. HN 262점 / 댓글 81. 링크: <a href="https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50814250" style="color:#0b3d91">HN</a></p>
+<h3>11. <a href="https://huggingface.co/papers/2612.12517" style="color:#0b3d91">Sophon-Realtime v2: 말하면서 생각하는 전이중 음성 모델(Apache-2.0)</a></h3>
+<p class="m">출처. HF 일간 논문 2612.12517(12-09), GitHub</p>
+<p><b>요약.</b> 하나의 27B 모델이 GPU 1개에서 듣기, 추론, 말하기를 동시에 한다. 근거가 나오기 전에는 결론이나 숫자를 말하지 않는 정책을 쓴다. 이 정책으로 Big Bench Audio 정확도가 83.1%에서 97.6%가 되었다. 정정 발화는 11.6%에서 2.2%로 줄었다. 첫 소리 지연은 0.34초 늘었다. 공개한 29B 시스템은 97.1%이다.</p>
+<p><b>왜 중요한가.</b> vLLM-Omni로 GPU 1개, MLX로 Mac 오프라인 실행을 지원한다고 저장소가 밝힌다. 별 778, Apache-2.0, v2.0.0은 12-08 11:08 KST 공개이다. 판정: 써볼 만함. 이유는 로컬 실행과 OpenAI Realtime 호환을 지원하기 때문이다.</p>
+<p class="m">반응. HF 일간 논문 50표. GitHub 별 778. 링크: <a href="https://huggingface.co/papers/2612.12517" style="color:#0b3d91">논문</a> · <a href="https://github.com/adventists-ai/sophon-realtime" style="color:#0b3d91">코드</a></p>
+<h3>12. <a href="https://www.nianticspatial.com/blog/vega" style="color:#0b3d91">Niantic Spatial Vega: 실제 공간 재구성·위치 추정 파운데이션 모델</a></h3>
+<p class="m">출처. Niantic Spatial 블로그(12-08), Hacker News</p>
+<p><b>요약.</b> Vega는 물리 AI용 공간 파운데이션 모델이다. 표준 입력에서 기존 최고 방법보다 15배 빠르게 재구성한다고 밝혔다. 도시 규모 재구성은 500배 이상 빠르다고 한다. San Francisco의 Gaussian 150억 개 splat을 주말 동안 만들었다. 공개 위치 추정 벤치마크에서 오차가 가장 낮다고 주장한다.</p>
+<p><b>왜 중요한가.</b> 로봇 내비게이션과 GPS 없는 위치 추정에 쓸 수 있다. 가중치 공개, 가격, 비교 대상 이름은 출처에 없음.</p>
+<p class="m">반응. HN 489점 / 댓글 126. 링크: <a href="https://www.nianticspatial.com/blog/vega" style="color:#0b3d91">원문</a> · <a href="https://news.ycombinator.com/item?id=50813095" style="color:#0b3d91">HN</a></p>
+<h3>13. <a href="https://huggingface.co/papers?date=2026-12-09" style="color:#0b3d91">HF 일간 논문 상위: ECOS, Armil, RSI-Exam</a></h3>
+<p class="m">출처. Hugging Face 일간 논문(12-09), GitHub</p>
+<p><b>요약.</b> ECOS(2612.09310)는 78표로 1위이다. 온폴리시 자기 증류에서 생성 엔트로피를 조절해 학습을 안정시킨다. 코드는 MIT, 별 74이다. Armil(2612.11567, 70표)은 모델이 자기 실행 스택을 최적화한 결과를 독립 검증한 뒤 반영한다. RSI-Exam 1.0(2612.12838, 69표)은 에이전트가 숨겨진 입력에도 통하는 개선을 하는지 잰다. 현재 시스템은 아직 부족하다고 결론지었다.</p>
+<p><b>왜 중요한가.</b> 재귀적 자기 개선(RSI)을 검증 가능하게 만드는 논문이 상위에 모였다. 세부 벤치마크 수치는 HF 요약에 없음.</p>
+<p class="m">반응. HF 78표 / 70표 / 69표. RSI-Exam 별 247. 링크: <a href="https://huggingface.co/papers/2612.09310" style="color:#0b3d91">ECOS</a> · <a href="https://huggingface.co/papers/2612.11567" style="color:#0b3d91">Armil</a> · <a href="https://huggingface.co/papers/2612.12838" style="color:#0b3d91">RSI-Exam</a></p>
+<h2>기업·정책·사회</h2><ul><li><a href="https://claude.com/changelog/cyber-safeguards-cryptanalysis" style="color:#0b3d91">Anthropic, Claude로 암호를 깨는 연구를 이용 정책에서 금지</a> — 새 방법으로 널리 쓰는 암호를 깨는 연구를 금지했다. Opus 5.5, Fable 5.2, Mythos 5.2에 적용했다. Opus 세션의 0.006% 미만에 영향이 있다고 밝혔다. HN 227점 / 댓글 220. <a href="https://news.ycombinator.com/item?id=50811208" style="color:#0b3d91">HN</a></li>
+<li><a href="https://web.eecs.umich.edu/~paulgrub/essay.html" style="color:#0b3d91">Un cri de Cœur chiffré: 암호 연구에서 LLM 사용 제한은 나쁘다</a> — 암호 연구자가 위 정책 같은 제한에 반대하는 글을 썼다. HN 490점 / 댓글 193. <a href="https://news.ycombinator.com/item?id=50813672" style="color:#0b3d91">HN</a></li>
+<li><a href="https://news.ycombinator.com/item?id=50822944" style="color:#0b3d91">Why are we taking AI executives seriously?</a> — AI 기업 경영진 발언의 신뢰성을 토론한 HN 글이다. HN 698점 / 댓글 666.</li>
+<li><a href="https://www.ibtimes.co.uk/anthropic-linked-contributions-senate-banking-committee-1837380" style="color:#0b3d91">Jensen Huang 청문회 상원의원들, Anthropic 관련 기부 $1.2M 받음(IBTimes)</a> — 청문회 참석 상원의원들이 Anthropic 관련 기부를 받았다고 보도했다. 12-08 AFTER 항목이었다. HN 587점 / 댓글 340. <a href="https://news.ycombinator.com/item?id=50812001" style="color:#0b3d91">HN</a></li>
+<li><a href="https://twitter.com/ID_AA_Carmack/status/2130364067005251907" style="color:#0b3d91">John Carmack: 반AI 동기가 궁금하다</a> — Carmack의 글에 댓글 1,235개가 달렸다. HN 484점 / 댓글 1,235. <a href="https://news.ycombinator.com/item?id=50812260" style="color:#0b3d91">HN</a></li>
+<li><a href="https://www.independent.co.uk/bulletin/news/harry-potter-bloomsbury-anthropic-lawsuit-b309" style="color:#0b3d91">Anthropic, 기록적 £1.1B 합의금의 첫 지급(Independent)</a> — 출판사 저작권 소송 합의금의 첫 지급을 했다고 보도했다. HN 158점 / 댓글 107. <a href="https://news.ycombinator.com/item?id=50809692" style="color:#0b3d91">HN</a></li></ul>
+<h2>각주</h2><ul><li>Nano Banana 3, OpenRouter State of AI, Vega, Copilot Fusion, Muse Ember 1.1, 상원 기부 보도는 12-08 다이제스트의 AFTER 항목이었다. 이번에 본 항목으로 다룬다.</li><li>GitHub 트렌딩: magnitudedev/magnitude(별 14,703, 오늘 +1,585)는 12-07 주요 항목이었다. hindsightai/hindsight(별 68,316, +1,563)의 최근 릴리스는 v1.3.1(12-02)이다. 새 릴리스가 없어 뺐다.</li><li>Google Quantum AI의 ECC 양자 공격 지연 단축 논문(arXiv 2612.13694, HN 127점 / 댓글 111)은 AI 항목이 아니어서 뺐다.</li><li>Reddit(r/LocalLLaMA 등)은 이번에도 403 오류로 읽지 못했다. 수치는 HN Algolia, Hugging Face API, GitHub에서 12-10 07:50–08:20 KST에 확인했다.</li></ul>
+<h2>AFTER (12-10 00:00 KST 이후)</h2><ul><li><a href="https://soghoian.net/blog/internet-needs-new-locks/" style="color:#0b3d91">The internet needs new locks. Don't let NSA pick them</a> — HN 553점 / 댓글 170. <a href="https://news.ycombinator.com/item?id=50826306" style="color:#0b3d91">HN</a></li>
+<li><a href="https://twitter.com/i/trending/2130681329087906197" style="color:#0b3d91">Anthropic CEO Approved Torrenting Pirated Books for AI Training(X 트렌드)</a> — HN 381점 / 댓글 180. <a href="https://news.ycombinator.com/item?id=50826766" style="color:#0b3d91">HN</a></li>
+<li><a href="https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges" style="color:#0b3d91">Kimi K3.1 Pro AISI 글 재게시</a> — HN 233점 / 댓글 86. <a href="https://news.ycombinator.com/item?id=50826435" style="color:#0b3d91">HN</a></li>
+<li><a href="https://www.bbc.com/news/articles/cmg46px4gee7o" style="color:#0b3d91">Anthropic tries to block Claude from being used to crack security systems(BBC)</a> — HN 193점 / 댓글 186. <a href="https://news.ycombinator.com/item?id=50825328" style="color:#0b3d91">HN</a></li>
+<li><a href="https://openai.com/index/how-much-water-and-electricity-does-ai-use/" style="color:#0b3d91">OpenAI: How much water and electricity does AI use?</a> — HN 79점 / 댓글 101. <a href="https://news.ycombinator.com/item?id=50828791" style="color:#0b3d91">HN</a></li></ul>
+</div></body></html>
