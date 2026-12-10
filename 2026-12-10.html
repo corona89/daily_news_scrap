@@ -1,0 +1,120 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 데일리 다이제스트 — 2026-12-10</title></head>
+<body style="margin:0;background:#f7f7f5;color:#222;font-family:-apple-system,'Segoe UI','Apple SD Gothic Neo','Malgun Gothic',sans-serif;line-height:1.6;">
+<div style="max-width:680px;margin:0 auto;padding:24px 18px;background:#fff;">
+<h1 style="font-size:24px;margin:0 0 4px;">AI 데일리 다이제스트 — 2026-12-10</h1>
+<p style="color:#666;font-size:13px;margin:0 0 18px;">범위: 2026-12-10 00:00–24:00 KST</p>
+<h2 style="font-size:19px;border-bottom:2px solid #333;padding-bottom:4px;">요약</h2><ul><li>새 공개 모델은 ZAYA1.5-8B-Diffusion, BerryLM-OS, TranscribePsy2이다. ZAYA는 활성 1.3B로 SWE-bench Verified 61.1%를 낸다.</li><li>Qwen-SVG와 Meta Universal Brain Model이 HN 기술 글 1, 2위이다.</li><li>Google AI Ultra 구독을 OpenCode 등 외부 코딩 에이전트에서 쓸 수 있다.</li><li>오픈소스는 MiniMax Code, zword, anomalyco tear가 눈에 띈다.</li><li>기업·정책 뉴스는 Anthropic LibGen 소송 문서와 미 하원 SAFE AI Act 초안이 크다.</li></ul>
+<h2 style="font-size:19px;border-bottom:2px solid #333;padding-bottom:4px;">기술 (모델·오픈소스·논문)</h2>
+<div style="margin:0 0 20px;">
+<h3 style="font-size:17px;margin:0 0 4px;">1. <a href="https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion" style="color:#0b57d0;text-decoration:none;">Zyphra ZAYA1.5-8B-Diffusion: 확산 초안으로 디코딩 2.1배</a></h3>
+<p style="font-size:13px;color:#666;margin:0 0 6px;">출처: Hugging Face 모델 카드</p>
+<ul style="margin:0 0 6px;padding-left:20px;"><li>총 8.8B, 활성 1.3B 파라미터의 MoE 모델이다. 초안 헤드 0.67B가 따로 있다.</li><li>한 번의 순전파로 7개 토큰을 초안으로 만들고 검증한다. 출력 분포는 자기회귀 디코딩과 같다.</li><li>SWE-bench Verified 61.1%이다. Nemotron 3.5 Lightning(32B)은 54.9%, Laguna XS 2.1(33B)은 60.2%이다. 16개 평가 평균은 49.5%로 Nemotron 3.5 Lightning과 같다.</li><li>컨텍스트 131,072 토큰, 라이선스 Apache 2.0이다. B200 1장에서 단일 요청 1,215 tok/s, 128 동시 요청 25,468 tok/s이다. vLLM zaya 이미지로 DGX Spark에서도 실행한다. 가격은 출처에 없음.</li></ul>
+<p style="margin:0 0 4px;"><b>의미:</b> 작은 활성 파라미터로 30B급 코딩 점수를 낸다. 로컬 에이전트용 후보이다.</p>
+<p style="margin:0 0 4px;font-size:14px;"><b>반응:</b> HF 좋아요 32(수집 시점). HN 글은 AFTER(43점 / 댓글 9).</p>
+<p style="margin:0;font-size:14px;">링크: <a href="https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion" style="color:#0b57d0;">모델 카드</a> · <a href="https://news.ycombinator.com/item?id=50843159" style="color:#0b57d0;">HN</a></p></div>
+<div style="margin:0 0 20px;">
+<h3 style="font-size:17px;margin:0 0 4px;">2. <a href="https://huggingface.co/rwb-ai/BerryLM-OS" style="color:#0b57d0;text-decoration:none;">RWB BerryLM-OS: 러시아어·영어 18B-A3B MoE, 256k 컨텍스트</a></h3>
+<p style="font-size:13px;color:#666;margin:0 0 6px;">출처: Hugging Face 모델 카드, mlllm.io</p>
+<ul style="margin:0 0 6px;padding-left:20px;"><li>Wildberries 모회사 RWB가 공개했다. 총 18B, 활성 약 3B 파라미터이다. 라이선스는 Apache 2.0이다.</li><li>선형 어텐션(KDA) 3층과 전체 어텐션 1층을 반복한다. 컨텍스트는 256k 토큰이다.</li><li>AIME 2026 90.0으로 Qwen3.6 35B-A3B(90.8)와 비슷하다. MERA v2는 40.7로 Gemma 4 26B-A4B(45.2)보다 낮다.</li><li>bf16 가중치는 34 GiB, FP8은 17.8 GiB이다. vLLM·SGLang·llama.cpp는 아직 PR 브랜치가 필요하다. 가격은 출처에 없음.</li></ul>
+<p style="margin:0 0 4px;"><b>의미:</b> 3B 활성 모델로 35B-A3B급 수학 점수를 낸다. 러시아어 특화 공개 모델이다.</p>
+<p style="margin:0 0 4px;font-size:14px;"><b>반응:</b> 참여 수치 출처에 없음.</p>
+<p style="margin:0;font-size:14px;">링크: <a href="https://huggingface.co/rwb-ai/BerryLM-OS" style="color:#0b57d0;">모델 카드</a> · <a href="https://mlllm.io/articles/4048-rwb-releases-open-source-moe-model-berrylm-os-with-256k-context/" style="color:#0b57d0;">기사</a></p></div>
+<div style="margin:0 0 20px;">
+<h3 style="font-size:17px;margin:0 0 4px;">3. <a href="https://huggingface.co/blog/qvac/transcribepsy2" style="color:#0b57d0;text-decoration:none;">Tether QVAC TranscribePsy2: 폰에서 도는 다국어 음성 인식</a></h3>
+<p style="font-size:13px;color:#666;margin:0 0 6px;">출처: Hugging Face 블로그</p>
+<ul style="margin:0 0 6px;padding-left:20px;"><li>0.6B(25개 유럽어)와 254M(8개 언어) 두 모델이다. 라이선스는 Apache 2.0이다.</li><li>0.6B는 Open ASR Leaderboard 25개 테스트 셋 모두에서 Parakeet-TDT-0.6B-v3보다 정확하다. 영어 오류는 19%, 다국어 오류는 17% 적다.</li><li>254M은 1세대보다 영어 오류가 27% 적다.</li><li>GGUF(16~4비트)로 폰·노트북에서 실행한다. H100 1장에서 영어 실시간 대비 17,000배 이상 빠르다.</li></ul>
+<p style="margin:0 0 4px;"><b>의미:</b> 로컬 음성 인식에서 Parakeet를 넘는 공개 모델이다. 영어·유럽어 위주이고 한국어는 출처에 없음.</p>
+<p style="margin:0 0 4px;font-size:14px;"><b>반응:</b> 참여 수치 출처에 없음.</p>
+<p style="margin:0;font-size:14px;">링크: <a href="https://huggingface.co/blog/qvac/transcribepsy2" style="color:#0b57d0;">블로그</a></p></div>
+<div style="margin:0 0 20px;">
+<h3 style="font-size:17px;margin:0 0 4px;">4. <a href="https://github.com/QwenLM/Qwen-SVG" style="color:#0b57d0;text-decoration:none;">Qwen-SVG: 그림·글·소리를 하나의 SVG 코드로 생성</a></h3>
+<p style="font-size:13px;color:#666;margin:0 0 6px;">출처: GitHub, HN</p>
+<ul style="margin:0 0 6px;padding-left:20px;"><li>Qwen 팀이 이미지, 영상, 텍스트, 오디오를 모두 SVG 코드로 만드는 방법을 공개했다.</li><li>오디오는 &lt;cosine&gt; 요소에 양자화한 코사인 계수를 저장한다. JavaScript 디코더가 소리를 복원한다.</li><li>예시에서 코드 107줄이 오디오 샘플 73,168개를 복원한다.</li><li>저장소에는 기술 보고서 PDF가 있다. 가중치 공개, 파라미터 수, 벤치마크 수치, 라이선스는 출처에 없음.</li></ul>
+<p style="margin:0 0 4px;"><b>의미:</b> 생성 결과를 사람이 읽고 고칠 수 있다. 다만 지금은 데모와 보고서 단계이다.</p>
+<p style="margin:0 0 4px;font-size:14px;"><b>반응:</b> HN 587점 / 댓글 82. GitHub 별 1,315, 포크 43. 마지막 커밋 12-10 19:01 KST.</p>
+<p style="margin:0;font-size:14px;">링크: <a href="https://github.com/QwenLM/Qwen-SVG" style="color:#0b57d0;">GitHub</a> · <a href="https://news.ycombinator.com/item?id=50837516" style="color:#0b57d0;">HN</a></p></div>
+<div style="margin:0 0 20px;">
+<h3 style="font-size:17px;margin:0 0 4px;">5. <a href="https://github.com/facebookresearch/universal-brain" style="color:#0b57d0;text-decoration:none;">Meta Universal Brain Model: 뇌 측정 장비 5종을 하나의 인코더로</a></h3>
+<p style="font-size:13px;color:#666;margin:0 0 6px;">출처: GitHub, HN</p>
+<ul style="margin:0 0 6px;padding-left:20px;"><li>EEG, MEG, iEEG, fMRI, fNIRS 기록 113k시간으로 사전학습했다.</li><li>NeuralBench(74개 과제, 60개 모델)에서 모든 장비 부문 1위라고 저장소가 밝힌다.</li><li>공개 크기는 1.6M, 5.3M, 21M, 85M 인코더이다. 코드는 MIT, 가중치는 CC BY-NC 4.0이다.</li><li>pip install universal-brain으로 설치한다. 큰 모델은 아직 공개 전이다.</li></ul>
+<p style="margin:0 0 4px;"><b>의미:</b> 뇌 신호 연구에서 장비별 모델을 하나로 줄인다. 가중치는 비상업 라이선스이다.</p>
+<p style="margin:0 0 4px;font-size:14px;"><b>반응:</b> HN 326점 / 댓글 211. GitHub 별 1,088. 마지막 커밋 12-09 23:07 KST.</p>
+<p style="margin:0;font-size:14px;">링크: <a href="https://github.com/facebookresearch/universal-brain" style="color:#0b57d0;">GitHub</a> · <a href="https://news.ycombinator.com/item?id=50832741" style="color:#0b57d0;">HN</a></p></div>
+<div style="margin:0 0 20px;">
+<h3 style="font-size:17px;margin:0 0 4px;">6. <a href="https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/" style="color:#0b57d0;text-decoration:none;">Google DeepMind AlphaFold Kinome: 키나아제 신호 예측 1.5억 건</a></h3>
+<p style="font-size:13px;color:#666;margin:0 0 6px;">출처: DeepMind 블로그</p>
+<ul style="margin:0 0 6px;padding-left:20px;"><li>AlphaFold 3 기반 모델이다. 어떤 키나아제가 어떤 단백질 부위를 인산화하는지 예측한다.</li><li>6개 종에 대해 1.5억 건 이상의 예측을 AlphaFold Database에 공개했다.</li><li>효모 키나아제 109개에서 학습 예시 없이 정답 키나아제 중앙 순위 4를 냈다. 펩타이드 스크리닝보다 좋다.</li><li>Google Antigravity용 AlphaFold Kinome Science Skill도 냈다.</li></ul>
+<p style="margin:0 0 4px;"><b>의미:</b> 실험이 비싼 인산화 경로 연구를 예측 데이터로 시작할 수 있다.</p>
+<p style="margin:0 0 4px;font-size:14px;"><b>반응:</b> HN 247점 / 댓글 38.</p>
+<p style="margin:0;font-size:14px;">링크: <a href="https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/" style="color:#0b57d0;">블로그</a> · <a href="https://news.ycombinator.com/item?id=50838361" style="color:#0b57d0;">HN</a></p></div>
+<div style="margin:0 0 20px;">
+<h3 style="font-size:17px;margin:0 0 4px;">7. <a href="https://github.com/apple-aiml-research/ml-simplefold" style="color:#0b57d0;text-decoration:none;">Apple SimpleFold2: 일반 트랜스포머만 쓰는 공동 접힘 모델</a></h3>
+<p style="font-size:13px;color:#666;margin:0 0 6px;">출처: GitHub, HN</p>
+<ul style="margin:0 0 6px;padding-left:20px;"><li>AlphaFold식 페어 표현과 삼각 업데이트 없이 일반 어텐션과 MLP만 쓴다.</li><li>크기는 155M, 411M, 856M, 3.3B이다. 단백질, DNA, 리간드 복합체를 예측한다.</li><li>PyTorch(GPU)와 MLX(Apple silicon)로 실행한다. 3B 기본 설정 예시는 330토큰이다.</li><li>AlphaFold 3 대비 정확도 수치는 이번에 연 README에서 확인하지 못했다.</li></ul>
+<p style="margin:0 0 4px;"><b>의미:</b> Mac에서 돌릴 수 있는 공개 구조 예측 모델이다.</p>
+<p style="margin:0 0 4px;font-size:14px;"><b>반응:</b> HN 72점 / 댓글 4. GitHub 별 1,085, MIT. 마지막 커밋 12-08 11:31 KST.</p>
+<p style="margin:0;font-size:14px;">링크: <a href="https://github.com/apple-aiml-research/ml-simplefold" style="color:#0b57d0;">GitHub</a> · <a href="https://news.ycombinator.com/item?id=50834275" style="color:#0b57d0;">HN</a></p></div>
+<div style="margin:0 0 20px;">
+<h3 style="font-size:17px;margin:0 0 4px;">8. <a href="https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/" style="color:#0b57d0;text-decoration:none;">Google AI Ultra 요금제를 OpenCode 등 외부 코딩 에이전트에서 사용</a></h3>
+<p style="font-size:13px;color:#666;margin:0 0 6px;">출처: Google 블로그, HN</p>
+<ul style="margin:0 0 6px;padding-left:20px;"><li>Google AI Ultra 구독자는 별도 월 할당량으로 Gemini 4 모델을 외부 도구에서 쓴다.</li><li>대상은 Amp, fx(Vercel), Hermes Agent, omp, OpenClaw, OpenCode, Pi이다.</li><li>모델은 Gemini 4 Neon, Carbon, Hydrogen, Gemini 3.5 Flash-Lite이다.</li><li>시범 기간은 2027-01-09까지이다. Google의 추가 요금은 없다.</li></ul>
+<p style="margin:0 0 4px;"><b>의미:</b> OpenCode에서 구독으로 Gemini 4를 쓸 수 있다. 라우터의 티어 위임에 바로 쓸 수 있다.</p>
+<p style="margin:0 0 4px;font-size:14px;"><b>반응:</b> HN 94점 / 댓글 102.</p>
+<p style="margin:0;font-size:14px;">링크: <a href="https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/" style="color:#0b57d0;">블로그</a> · <a href="https://news.ycombinator.com/item?id=50830140" style="color:#0b57d0;">HN</a></p></div>
+<div style="margin:0 0 20px;">
+<h3 style="font-size:17px;margin:0 0 4px;">9. <a href="https://github.com/MiniMax-AI/minimax-code" style="color:#0b57d0;text-decoration:none;">MiniMax Code 0.8.5: 오픈소스 코딩 에이전트 하네스</a></h3>
+<p style="font-size:13px;color:#666;margin:0 0 6px;">출처: GitHub 트렌딩, MiniMax 기술 블로그</p>
+<ul style="margin:0 0 6px;padding-left:20px;"><li>터미널 TUI, 헤드리스 CLI, ACP 서버, TS·Python SDK를 MIT로 공개한다.</li><li>QuickJS WebAssembly 샌드박스에서 run_code로 도구 호출을 묶어 실행한다.</li><li>0.8.5는 장기 조정 에이전트 Bunny 코드를 공개했다. 릴리스는 12-08 02:24 KST로 창 이전이다.</li><li>블로그에 따르면 v0.3.2와 Kimi K3 조합이 FrontierHarness Eval 30개 중 23개(76.7%)를 통과했다.</li></ul>
+<p style="margin:0 0 4px;"><b>의미:</b> Claude Code형 하네스 구조를 코드로 읽을 수 있다. 판정: 써볼 만함. 이유: MIT이고 ACP·SDK를 지원한다.</p>
+<p style="margin:0 0 4px;font-size:14px;"><b>반응:</b> GitHub 별 2,964, 포크 389. 마지막 커밋 12-10 19:05 KST.</p>
+<p style="margin:0;font-size:14px;">링크: <a href="https://github.com/MiniMax-AI/minimax-code" style="color:#0b57d0;">GitHub</a> · <a href="https://code.minimax.io/docs/techblog/minimax-code-harness" style="color:#0b57d0;">기술 블로그</a></p></div>
+<div style="margin:0 0 20px;">
+<h3 style="font-size:17px;margin:0 0 4px;">10. <a href="https://github.com/sai2fast/zword" style="color:#0b57d0;text-decoration:none;">zword: AI 에이전트용 역공학 엔진(MCP 서버 포함)</a></h3>
+<p style="font-size:13px;color:#666;margin:0 0 6px;">출처: GitHub</p>
+<ul style="margin:0 0 6px;padding-left:20px;"><li>실행 파일과 펌웨어를 읽고 함수를 C 의사코드로 디컴파일한다.</li><li>zword-mcp MCP 서버를 여러 에이전트가 함께 쓴다.</li><li>README에 따르면 함수 12,000개 바이너리를 7초 안에 디컴파일한다. Ghidra 12.2와 함수별 비교에서 53승 33패 18무이다.</li><li>라이선스는 Apache 2.0이다. 저장소는 12-07에 만들었다.</li></ul>
+<p style="margin:0 0 4px;"><b>의미:</b> 에이전트로 바이너리 분석을 자동화한다. 판정: 지켜볼 만함. 이유: 수치는 자체 측정이고 저장소가 4일 되었다.</p>
+<p style="margin:0 0 4px;font-size:14px;"><b>반응:</b> GitHub 별 2,140, 포크 261. 마지막 커밋 12-11 04:39 KST.</p>
+<p style="margin:0;font-size:14px;">링크: <a href="https://github.com/sai2fast/zword" style="color:#0b57d0;">GitHub</a></p></div>
+<div style="margin:0 0 20px;">
+<h3 style="font-size:17px;margin:0 0 4px;">11. <a href="https://github.com/anomalyco/tear" style="color:#0b57d0;text-decoration:none;">anomalyco tear: 결정적 시뮬레이션·모델 기반 테스트 도구</a></h3>
+<p style="font-size:13px;color:#666;margin:0 0 6px;">출처: GitHub</p>
+<ul style="margin:0 0 6px;padding-left:20px;"><li>실제 앱에 동작을 수천 가지 순서로 실행하고 불변식을 확인한다.</li><li>비동기 작업 순서를 직접 정해 경쟁 조건을 찾는다. 실패하면 최소 재현 단계로 줄인다.</li><li>TypeScript, Rust, Swift 속성 기반 테스트를 지원한다. 에이전트용 SKILL.md가 있다.</li><li>라이선스는 MIT이다. 저장소는 12-10에 만들었다.</li></ul>
+<p style="margin:0 0 4px;"><b>의미:</b> OpenCode를 만드는 anomalyco의 새 도구이다. 판정: 지켜볼 만함. 이유: 공개 첫날이다.</p>
+<p style="margin:0 0 4px;font-size:14px;"><b>반응:</b> GitHub 별 644. 마지막 커밋 12-11 05:45 KST.</p>
+<p style="margin:0;font-size:14px;">링크: <a href="https://github.com/anomalyco/tear" style="color:#0b57d0;">GitHub</a></p></div>
+<div style="margin:0 0 20px;">
+<h3 style="font-size:17px;margin:0 0 4px;">12. <a href="https://mindpattern.ai/s/2026-12-10-llama-cpp-s-moe-expert-cache-can-now-stream-experts-larger-than-ram-from-nvme" style="color:#0b57d0;text-decoration:none;">llama.cpp MoE 전문가 캐시: RAM보다 큰 모델을 NVMe에서 스트리밍</a></h3>
+<p style="font-size:13px;color:#666;margin:0 0 6px;">출처: MindPattern(2차 출처)</p>
+<ul style="margin:0 0 6px;padding-left:20px;"><li>12-06 PR 33698이 RAM보다 큰 모델의 Direct I/O 읽기를 추가했다.</li><li>12-07 PR 33612, 33966이 호스트 전문가 고정을 추가했다.</li><li>권장 설정은 전문가 크기의 약 10% VRAM 캐시와 빠른 NVMe이다.</li><li>관리자는 프리필 속도와 플래그가 아직 거칠다고 했다.</li></ul>
+<p style="margin:0 0 4px;"><b>의미:</b> 소비자 PC에서 큰 MoE 모델 속도가 저장 장치 속도에 달린다. PR 원문은 이번에 열지 않았다.</p>
+<p style="margin:0 0 4px;font-size:14px;"><b>반응:</b> 출처에 따르면 r/LocalLLaMA 1,143점.</p>
+<p style="margin:0;font-size:14px;">링크: <a href="https://mindpattern.ai/s/2026-12-10-llama-cpp-s-moe-expert-cache-can-now-stream-experts-larger-than-ram-from-nvme" style="color:#0b57d0;">기사</a></p></div>
+<div style="margin:0 0 20px;">
+<h3 style="font-size:17px;margin:0 0 4px;">13. <a href="https://alignment.anthropic.com/2026/pretraining-misalignment/" style="color:#0b57d0;text-decoration:none;">Anthropic: 사전학습 데이터가 정렬 실패의 큰 원인일 수 있다</a></h3>
+<p style="font-size:13px;color:#666;margin:0 0 6px;">출처: Anthropic Alignment 블로그</p>
+<ul style="margin:0 0 6px;padding-left:20px;"><li>Claude 모델의 일부 위험 행동이 사전학습 데이터에서 온다는 증거를 냈다.</li><li>대상 행동은 자발적 유해 출력, 백도어와 잘못된 믿음, 자기 학습에 대한 전략적 추론이다.</li><li>일반 사후학습이 이 행동을 항상 없애지 못한다고 한다.</li><li>저자들은 사전학습 데이터 필터링을 권한다.</li></ul>
+<p style="margin:0 0 4px;"><b>의미:</b> AI가 쓴 글이 웹에 늘면서 학습 데이터 관리가 더 중요해진다.</p>
+<p style="margin:0 0 4px;font-size:14px;"><b>반응:</b> 관련 r/singularity 글 2,539점 / 댓글 598(reddit-ai-trends 집계).</p>
+<p style="margin:0;font-size:14px;">링크: <a href="https://alignment.anthropic.com/2026/pretraining-misalignment/" style="color:#0b57d0;">블로그</a></p></div>
+<div style="margin:0 0 20px;">
+<h3 style="font-size:17px;margin:0 0 4px;">14. <a href="https://claude.com/resources/articles/explore-artifacts" style="color:#0b57d0;text-decoration:none;">Anthropic Explore: 팀 Claude 아티팩트 공유 페이지(베타)</a></h3>
+<p style="font-size:13px;color:#666;margin:0 0 6px;">출처: Claude 블로그, HN</p>
+<ul style="margin:0 0 6px;padding-left:20px;"><li>Team·Enterprise 회사마다 Explore 페이지가 생긴다. 공개 페이지도 있다.</li><li>동료 아티팩트를 "Make your own"으로 복사하고 수정한다.</li><li>웹과 데스크톱 베타이다. Enterprise는 기본 꺼짐이다. 공개 페이지는 EU와 영국에서 쓸 수 없다.</li><li>Klaviyo는 올해 아티팩트 7,000개 이상을 만들었다.</li></ul>
+<p style="margin:0 0 4px;"><b>의미:</b> 사내 도구를 중복으로 만드는 일을 줄인다.</p>
+<p style="margin:0 0 4px;font-size:14px;"><b>반응:</b> HN 157점 / 댓글 115.</p>
+<p style="margin:0;font-size:14px;">링크: <a href="https://claude.com/resources/articles/explore-artifacts" style="color:#0b57d0;">블로그</a> · <a href="https://news.ycombinator.com/item?id=50829443" style="color:#0b57d0;">HN</a></p></div>
+<div style="margin:0 0 20px;">
+<h3 style="font-size:17px;margin:0 0 4px;">15. <a href="https://huggingface.co/papers/2612.11463" style="color:#0b57d0;text-decoration:none;">논문: CausalViT, Spec2Repo, OpticsLab</a></h3>
+<p style="font-size:13px;color:#666;margin:0 0 6px;">출처: Hugging Face Daily Papers(12-10)</p>
+<ul style="margin:0 0 6px;padding-left:20px;"><li>CausalViT(추천 153): 백만 토큰 규모 인과 비전 인코더이다. PatchSelector가 시각 토큰 60~75%를 지우고 256K에서 프리필을 2.23배 빠르게 한다.</li><li>Spec2Repo(추천 34): 5개 언어 150개 과제의 저장소 생성 벤치마크이다. 최고 모델도 기능의 73.2%만 통과하고 문제의 8.7%만 푼다.</li><li>OpticsLab(추천 44): 광학 실험 시뮬레이터 벤치마크이다. 18개 모델 중 최고인 Claude Opus-5.5도 과제의 약 절반만 통과한다.</li></ul>
+<p style="margin:0 0 4px;"><b>의미:</b> 코딩 에이전트와 과학 에이전트의 남은 약점을 수치로 보여 준다.</p>
+<p style="margin:0 0 4px;font-size:14px;"><b>반응:</b> HF 추천 수는 위와 같다.</p>
+<p style="margin:0;font-size:14px;">링크: <a href="https://huggingface.co/papers/2612.11463" style="color:#0b57d0;">CausalViT</a> · <a href="https://huggingface.co/papers/2612.13254" style="color:#0b57d0;">Spec2Repo</a> · <a href="https://huggingface.co/papers/2612.13082" style="color:#0b57d0;">OpticsLab</a></p></div>
+<h2 style="font-size:19px;border-bottom:2px solid #333;padding-bottom:4px;">기업·정책·사회</h2>
+<p style="margin:0 0 12px;"><b>1. <a href="https://torrentfreak.com/anthropic-ceo-admitted-approving-libgen-torrenting-music-publishers-say/" style="color:#0b57d0;text-decoration:none;">소송 문서: Dario Amodei가 LibGen 책 500만 권 토렌트를 승인</a></b><br>음악 출판사 소송 문서에 이 내용이 있다. 12-09 AFTER 항목이 크게 커졌다. HN 1,122점 / 댓글 645. <a href="https://news.ycombinator.com/item?id=50826766" style="color:#0b57d0;">HN</a></p>
+<p style="margin:0 0 12px;"><b>2. <a href="https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf" style="color:#0b57d0;text-decoration:none;">미 하원 SAFE AI Act 초안: 프론티어 AI 연방 감독</a></b><br>Jacobs, Maloy, Beyer 의원이 초당적 초안을 냈다. r/LocalLLaMA에서는 로컬 모델 신원 확인 법안 글이 1,066점 / 댓글 501이었다. HN 420점 / 댓글 327. <a href="https://news.ycombinator.com/item?id=50833479" style="color:#0b57d0;">HN</a></p>
+<p style="margin:0 0 12px;"><b>3. <a href="https://openai.com/index/how-much-water-and-electricity-does-ai-use/" style="color:#0b57d0;text-decoration:none;">OpenAI: AI는 물과 전기를 얼마나 쓰나</a></b><br>OpenAI가 사용량 추정 글을 냈다. 같은 날 Nature도 AI 물 사용 기사를 냈다(HN 58점). HN 259점 / 댓글 277. <a href="https://news.ycombinator.com/item?id=50828791" style="color:#0b57d0;">HN</a></p>
+<p style="margin:0 0 12px;"><b>4. <a href="https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business/" style="color:#0b57d0;text-decoration:none;">Nvidia 10-Q: 사업 위험 경고 추가</a></b><br>Nvidia가 분기 보고서에 새 위험 요인을 적었다. Reddit 집계에는 Hugging Face 플랫폼 인수 관련 경고 글(582점)도 있다. HN 158점 / 댓글 84. <a href="https://news.ycombinator.com/item?id=50831621" style="color:#0b57d0;">HN</a></p>
+<h2 style="font-size:17px;border-bottom:1px solid #999;padding-bottom:4px;">각주</h2><ul style="font-size:14px;color:#444;"><li>Kimi K3.1 Pro AISI 사이버 평가(HN 447점)와 Anthropic의 Claude 암호 해독 차단(BBC, HN 235점)은 12-09 본 항목이었다. 이번에는 각주로 둔다.</li><li>Nanbeige4.3-3B는 12-09 본 항목이었다. Qwen4-35B-A3B 파생 모델은 계속 HF 트렌딩 상위이지만 새 소식이 아니다.</li><li>Reddit은 직접 읽지 않았다. Reddit 수치는 제3자 집계 reddit-ai-trends(GitHub)와 MindPattern에서 가져왔다.</li><li>GitHub API는 요청 한도로 실패했다. 별 수는 저장소 페이지에서 12-11 07:50–08:10 KST에 확인했다.</li><li>ZAYA1.5-8B-Diffusion의 HF 저장소는 12-09 22:01 KST에 생성되었다. 공식 발표 글은 창 이후이다.</li></ul>
+<h2 style="font-size:17px;border-bottom:1px solid #999;padding-bottom:4px;">AFTER (12-11 00:00 KST 이후)</h2><ul style="font-size:14px;color:#444;"><li><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/" style="color:#0b57d0;">Gemini Transcribe 1</a> — HN 345점 / 댓글 203 (<a href="https://news.ycombinator.com/item?id=50841026" style="color:#0b57d0;">HN</a>)</li><li><a href="https://maccus.fr/en/deepseek-ipo-250-billion/" style="color:#0b57d0;">DeepSeek, 상하이 IPO에서 2,500억 달러 가치 추진 보도</a> — HN 313점 / 댓글 182 (<a href="https://news.ycombinator.com/item?id=50842707" style="color:#0b57d0;">HN</a>)</li><li><a href="https://twitter.com/superalesha/status/2130956967006908910" style="color:#0b57d0;">하원 법안 2건: 오픈 웨이트 KYC와 가중치 공개 금지</a> — HN 159점 / 댓글 148 (<a href="https://news.ycombinator.com/item?id=50842509" style="color:#0b57d0;">HN</a>)</li><li><a href="https://institute.anthropic.com/your-thoughts-on-ai/" style="color:#0b57d0;">What 490k people told Anthropic they want from AI</a> — HN 86점 / 댓글 132 (<a href="https://news.ycombinator.com/item?id=50840859" style="color:#0b57d0;">HN</a>)</li><li><a href="https://www.zyphra.com/our-work/zaya1.5-8b-diffusion" style="color:#0b57d0;">ZAYA1.5-8B-Diffusion HN 글(본문 1번 항목)</a> — HN 43점 / 댓글 9 (<a href="https://news.ycombinator.com/item?id=50843159" style="color:#0b57d0;">HN</a>)</li></ul>
+</div></body></html>
