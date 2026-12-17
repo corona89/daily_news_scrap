@@ -1,0 +1,225 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>AI 데일리 다이제스트 — 2026-12-17</title></head><body style="background:#fafafa;margin:0;padding:0;"><div style="max-width:680px;margin:0 auto;padding:20px;font-family:-apple-system,'Segoe UI','Malgun Gothic','Apple SD Gothic Neo',sans-serif;line-height:1.6;color:#222;background:#fff;">
+<h1 style="font-size:22px;margin-top:0;">AI 데일리 다이제스트 — 2026-12-17</h1>
+<p style="font-size:13px;color:#666;">범위: 2026-12-17 00:00–24:00 KST</p>
+
+<h2 style="font-size:17px;border-bottom:1px solid #999;padding-bottom:4px;">요약</h2>
+<ul>
+<li>Google이 사이버 방어 전용 모델 Gemini Titanium과 전이중 음성·영상 모델 Gemini Live Duplex 1을 냈다. 의료 오프라인용 740M 오픈 임베딩 모델 EmbeddingGemma for Biomedicine도 공개했다.</li>
+<li>Meta는 1M 컨텍스트 초저가 에이전트 모델 Muse Ember 1.1(입력 0.07달러/출력 0.35달러)을 냈다. Physical Intelligence는 물리 작업 지속 시간을 6분 53초로 늘린 로봇 모델 π1을 공개했다.</li>
+<li>오픈소스: OpenCode v2.6.0이 Electron을 빼고 Rust(Rune)로 전환했다. PyTorch 2.16.0은 Mooncake 분산 전송과 Apple Silicon Metal 2배 가속을 넣었다.</li>
+<li>벤치마크·안전: Requesty Go 코딩 평가에서 오픈웨이트 DeepSeek-V4.1-Flash-1214가 작업당 0.13달러로 공동 4위에 올랐다. Claude Opus 5.5 가드레일이 Huawei GPU 질문에서 오작동했다는 보고가 화제가 됐다.</li>
+<li>기업·정책: Google은 FTC와 10억 달러 합의에 도달했다. Allstate는 AI 도구의 연속 사이버 공격을 공지했다.</li>
+</ul>
+
+<h2 style="font-size:17px;border-bottom:1px solid #999;padding-bottom:4px;">기술 (모델·오픈소스·논문)</h2>
+<ol style="padding-left:22px;">
+
+<li style="margin-bottom:18px;">
+<div style="font-weight:bold;font-size:16px;"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" style="color:#0b57d0;">Google Gemini Titanium: 사이버 방어 전용 프런티어 모델 (제한 공개)</a></div>
+<div style="font-size:13px;color:#555;">출처: Google DeepMind 블로그, SiliconANGLE (12-17 01:03 KST HN 게시)</div>
+<ul style="margin:6px 0;padding-left:20px;">
+<li>승인된 핵심 인프라 운영사, 동맹국 정부, 보안 연구자만 쓰는 Fairwind Beacon 등급으로 제공한다.</li>
+<li>Chrome CodeMender 평가에서 동급 경쟁 모델보다 검증된 취약점을 5배 더 찾았다. 미공개 취약점 140건을 포함하며, 97% 이상에서 다른 선도 모델보다 나은 패치를 만들었다.</li>
+<li>Wiz Red Agent 평가에서는 15분 만에 미인증 클라우드 접근 경로를 찾았다(기존 에이전트 370시간 이상에서 치명적 취약점 0건). Mandiant 평가에서 프로그램 바이트 복원율 99.05%(이전 모델 1% 미만), 9대 PC·37개 취약점 테스트망에서 2시간 미만으로 모든 권한 상승 경로를 확보했다.</li>
+<li>Google SecOps 평가에서 실제 경보 85.2%, 모의 근본 원인 분석 79.9%를 기록했다. 이전 최고 모델보다 2.3배 이상 빠르다. 외부 5개 연구팀은 48시간 조기 테스트에서 제로데이 100건 이상을 찾았다.</li>
+<li>API 가격은 백만 토큰당 입력 6달러, 출력 30달러이다(SiliconANGLE 보도). 파라미터 수·컨텍스트 길이: 출처에 없음. 상용 폐쇄형이며 로컬 실행은 불가능하다.</li>
+</ul>
+<div><b>의미:</b> 에이전트 기반 사이버 공격과 방어 모두 실전 수준에 도달했다. 일반 모델과 분리된 보안 전용 프런티어 등급이 자리 잡고 있다.</div>
+<div style="font-size:13px;color:#555;">반응: HN 736점 · 댓글 335개</div>
+<div style="font-size:13px;">링크: <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" style="color:#0b57d0;">공식 블로그</a> · <a href="https://siliconangle.com/2026/12/16/google-launches-gemini-titanium-cybersecurity-model-and-two-new-gemini-live-voice-models/" style="color:#0b57d0;">SiliconANGLE</a> · <a href="https://news.ycombinator.com/item?id=50921547" style="color:#0b57d0;">HN</a></div>
+</li>
+
+<li style="margin-bottom:18px;">
+<div style="font-weight:bold;font-size:16px;"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/" style="color:#0b57d0;">Google Gemini Live 1 · Gemini Live Duplex 1: 전이중 실시간 음성·영상 모델</a></div>
+<div style="font-size:13px;color:#555;">출처: Google DeepMind 블로그 (12-17 05:07 KST HN 게시)</div>
+<ul style="margin:6px 0;padding-left:20px;">
+<li>Gemini Live Duplex 1은 보고 듣고 말하는 작업을 동시에 처리하는 Google 첫 전이중 모델이다. 영어 중심이며 음성 2,000개 이상을 지원한다. Gemini Live 1은 70개 이상 언어와 음성 2,000개 이상을 지원하는 상용 음성 에이전트 모델이다.</li>
+<li>Artificial Analysis Speech-to-Speech Index에서 Gemini Live Duplex 1이 종합 1위, Gemini Live 1이 3위에 올랐다. Full-Duplex-Bench v1.5(끼어들기·청자 신호·배경 음성·곁대화 평균)에서 Duplex 1이 88.4%로 1위이다. Hume Real World VoiceEQ에서도 두 모델이 선두이다.</li>
+<li>두 모델 모두 암묵적 컨텍스트 캐싱을 지원하며 캐시된 입력 토큰에 95% 할인을 적용한다. Google AI Studio와 Live Interactions API에서 바로 쓸 수 있다.</li>
+<li>파라미터 수, 컨텍스트 길이, 기본 API 단가: 공식 블로그 출처에 없음. 상용 폐쇄형이며 로컬 실행은 불가능하다.</li>
+</ul>
+<div><b>의미:</b> 차례를 기다리는 기존 음성 AI에서 벗어나 실시간 끼어들기와 화면 협업이 가능한 수준으로 넘어갔다.</div>
+<div style="font-size:13px;color:#555;">반응: HN 357점 · 댓글 141개</div>
+<div style="font-size:13px;">링크: <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/" style="color:#0b57d0;">공식 블로그</a> · <a href="https://news.ycombinator.com/item?id=50925298" style="color:#0b57d0;">HN</a></div>
+</li>
+
+<li style="margin-bottom:18px;">
+<div style="font-weight:bold;font-size:16px;"><a href="https://dev.meta.ai/models/muse-ember" style="color:#0b57d0;">Meta Muse Ember 1.1: 대규모 에이전트용 초저가 1M 멀티모달 모델</a></div>
+<div style="font-size:13px;color:#555;">출처: Meta Developer 문서 (12-17 05:31 KST HN 게시)</div>
+<ul style="margin:6px 0;padding-left:20px;">
+<li>텍스트·이미지·오디오·영상을 기본 지원하는 Meta의 최소형 멀티모달 모델이다. 병렬 하위 에이전트 실행용으로 설계했다.</li>
+<li>컨텍스트 길이는 1M 토큰이다. API 가격은 백만 토큰당 입력 0.07달러, 캐시 입력 0.002달러, 출력 0.35달러이다. 구독 요금제는 월 5/15/50/200달러이다.</li>
+<li>이전 버전 Muse Ember 1.0(max) 대비 Terminal-Bench 4.1-AA 54.0(기존 41.9, Claude Haiku 5.5 33.3, GPT-6 Luna 12.6), Coding Agent Index-AA 46(기존 40, Haiku 5.5 30, Luna 26), AutomationBench-AA 42.2(기존 37.8, Haiku 5.5 13.9, Luna 20.2), Agents' Last Exam 66.4(기존 61.6, Haiku 5.5 57.0, Luna 57.1), Artificial Analysis Index 41(기존 36, Haiku 5.5 37, Luna 28)이다. 단 FrontierCode 2.0.1-AA는 29.7로 Haiku 5.5(34.9)보다 낮다.</li>
+<li>파라미터 수: 출처에 없음. 상용 폐쇄형(Meta Model API, Google Cloud)이며 로컬 실행은 불가능하다.</li>
+</ul>
+<div><b>의미:</b> 백만 입력 토큰당 0.07달러 가격으로 1M 컨텍스트와 높은 터미널·자동화 점수를 낸다. 대형 플래너 아래에 붙이는 저비용 서브에이전트 선택지가 넓어졌다.</div>
+<div style="font-size:13px;color:#555;">반응: HN 226점 · 댓글 91개</div>
+<div style="font-size:13px;">링크: <a href="https://dev.meta.ai/models/muse-ember" style="color:#0b57d0;">모델 페이지</a> · <a href="https://news.ycombinator.com/item?id=50925648" style="color:#0b57d0;">HN</a></div>
+</li>
+
+<li style="margin-bottom:18px;">
+<div style="font-weight:bold;font-size:16px;"><a href="https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/" style="color:#0b57d0;">Google EmbeddingGemma for Biomedicine: 오프라인 의료용 740M 오픈 임베딩 모델</a></div>
+<div style="font-size:13px;color:#555;">출처: Google DeepMind 블로그, Hugging Face (12-17 공개)</div>
+<ul style="margin:6px 0;padding-left:20px;">
+<li>EmbeddingGemma 2(Gemma 4 아키텍처) 기반 의료 특화 오픈 멀티모달 임베딩 모델이다. 의료 영상, 임상 기록, 단일세포 RNA-seq 데이터를 768차원 공통 공간에 매핑한다.</li>
+<li>전체 체크포인트는 740M 파라미터이다. 텍스트 전용 270M(가중치 메모리 약 550MB) 또는 텍스트+영상 440M(약 880MB)만 선택 로드할 수 있다. LiteRT-LM 압축 버전은 200MB 미만으로 스마트폰·병원 서버·워크스테이션에서 완전 오프라인 로컬 실행이 가능하다.</li>
+<li>컨텍스트 길이는 8,192토큰이다. Matryoshka 학습으로 768차원을 512·256차원으로 줄여 인덱스 저장 공간을 최대 3배 줄인다.</li>
+<li>33개 주요 바이오메디컬 벤치마크 중 32개에서 기준선을 넘었다. 활성 크기가 약 2배인 MedSigLIP을 27개 영상·텍스트 과제 중 26개에서 앞섰고, 6개 단일세포 벤치마크 모두에서 scFoundation과 Geneformer를 앞섰다.</li>
+<li>라이선스는 Health AI Developer Foundations Terms of Use이다. 가중치 다운로드는 무료이며 호스팅 API 가격은 출처에 없음.</li>
+</ul>
+<div><b>의미:</b> 환자 데이터를 외부로 보내지 않고 사내·로컬 환경에서 멀티모달 의료 RAG를 구축할 수 있다.</div>
+<div style="font-size:13px;color:#555;">반응: HF 좋아요 37 · 다운로드 109 (공개 직후)</div>
+<div style="font-size:13px;">링크: <a href="https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/" style="color:#0b57d0;">공식 블로그</a> · <a href="https://huggingface.co/google/embeddinggemma-biomed" style="color:#0b57d0;">모델 카드</a></div>
+</li>
+
+<li style="margin-bottom:18px;">
+<div style="font-weight:bold;font-size:16px;"><a href="https://www.pi.website/blog/pi1" style="color:#0b57d0;">Physical Intelligence π1: 행동 네이티브 사전학습 로봇 파운데이션 모델</a></div>
+<div style="font-size:13px;color:#555;">출처: Physical Intelligence 블로그 (12-16~17 공개)</div>
+<ul style="margin:6px 0;padding-left:20px;">
+<li>로봇 행동을 이미지·영상·언어와 같은 1급 모달리티로 함께 사전학습(action-native multimodal pre-training)한 범용 로봇 모델이다.</li>
+<li>Mixture-of-Transformers 구조로 VLM 이해 백본, 플로우 매칭 기반 행동·영상 생성, 가치 전문가를 결합했다.</li>
+<li>300개 이상 장기 작업 평가에서 물리 작업 지속 시간을 6분 53초로 늘렸다. 이전 모델보다 약 10배 길다. 학습하지 않은 로봇으로의 제로샷 전이도 보고했다.</li>
+<li>파라미터 수, 컨텍스트 길이, 라이선스, 가격, 로컬 실행 하드웨어: 출처에 없음(비공개 연구 모델).</li>
+</ul>
+<div><b>의미:</b> VLM 위에 제어 모듈을 덧대는 기존 방식에서 벗어나 이해와 물리 행동을 한 사전학습 단계로 통합했다.</div>
+<div style="font-size:13px;">링크: <a href="https://www.pi.website/blog/pi1" style="color:#0b57d0;">공식 블로그</a></div>
+</li>
+
+<li style="margin-bottom:18px;">
+<div style="font-weight:bold;font-size:16px;"><a href="https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2" style="color:#0b57d0;">IBM Granite Switch 4.1.2: 라우팅·에이전트용 Decision 어댑터와 MCP 서버</a></div>
+<div style="font-size:13px;color:#555;">출처: Hugging Face 블로그 (12-16~17 공개)</div>
+<ul style="margin:6px 0;padding-left:20px;">
+<li>Granite 4.1 8B와 30B용 Decision LoRA/aLoRA 어댑터를 새 학습 목표로 재학습했다.</li>
+<li>Jev Decision Index 전체 점수가 30B LoRA는 53.8에서 67.6으로(+13.8p), 8B LoRA는 48.2에서 64.4로(+16.2p) 올랐다.</li>
+<li>vLLM의 새 <code>/v1/systemone</code> 엔드포인트를 지원해 선택지별 보정 확률을 한 번에 반환한다. aLoRA는 주 모델과 프롬프트 캐시를 공유한다. 질의 명확화·답변 가능성 검사·환각 탐지·인용 생성 기능을 MCP 서버로 제공한다.</li>
+<li>IBM 사내 에이전트 AskIBM(25만 명 대상, 일 약 2만 건 채팅)에서 라우터로 실제 적용했다. 컨텍스트 길이·라이선스·필요 하드웨어 세부: 블로그 본문 출처에 없음.</li>
+</ul>
+<div><b>의미:</b> 프런티어 모델 앞에 가벼운 로컬 라우터·검증 어댑터를 붙이는 실무 아키텍처에 바로 참고할 수 있다.</div>
+<div style="font-size:13px;">링크: <a href="https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2" style="color:#0b57d0;">HF 블로그</a></div>
+</li>
+
+<li style="margin-bottom:18px;">
+<div style="font-weight:bold;font-size:16px;"><a href="https://github.com/anomalyco/opencode/releases/tag/v2.6.0" style="color:#0b57d0;">OpenCode v2.6.0: Electron 제거·Rust(Rune) 전환과 2단계 서브에이전트</a></div>
+<div style="font-size:13px;color:#555;">출처: GitHub 릴리스 (12-17 17:44 KST)</div>
+<ul style="margin:6px 0;padding-left:20px;">
+<li>오픈소스 AI 코딩 에이전트 OpenCode의 대규모 업데이트이다. 데스크톱 앱에서 Electron과 Chromium을 빼고 Rust 기반 Rune으로 전환했다.</li>
+<li>기존 대비 최대 100배 빨라졌고 Windows 기준 CPU 메모리 40MB·GPU 메모리 90MB 수준으로 낮췄으며 설치 파일 크기를 최대 40% 줄였다.</li>
+<li>기본 서브에이전트 중첩 깊이를 1에서 2로 높였다. 1M 컨텍스트 Claude 모델은 367k 토큰(기존 850k)에서 자동 압축하고, OpenAI GPT-6.1+ Sol/Terra는 500k 창에 맞춘다. 빌드 없는 JS GUI 플러그인(실험), MCP 서버 스킬, 자동화 워크벤치 실시간 편집을 추가했다.</li>
+<li>성숙도: GitHub 별 233,894, 마지막 푸시 2026-12-17, MIT 라이선스.</li>
+</ul>
+<div><b>의미:</b> Electron 메모리 부담 없이 다중 서브에이전트와 MCP 스킬을 돌릴 수 있다. <b>판정: 써볼 만함</b> — 메모리 절감 폭과 자동 압축·서브에이전트 개선이 실무에 바로 유용하다.</div>
+<div style="font-size:13px;">링크: <a href="https://github.com/anomalyco/opencode/releases/tag/v2.6.0" style="color:#0b57d0;">v2.6.0 릴리스</a> · <a href="https://github.com/anomalyco/opencode" style="color:#0b57d0;">저장소</a></div>
+</li>
+
+<li style="margin-bottom:18px;">
+<div style="font-weight:bold;font-size:16px;"><a href="https://pytorch.org/blog/pytorch-2-16-release-blog/" style="color:#0b57d0;">PyTorch 2.16.0: Mooncake 분산 전송·AOT 서빙·Apple Silicon Metal 2배 가속</a></div>
+<div style="font-size:13px;color:#555;">출처: PyTorch 공식 블로그 (12-17 공개)</div>
+<ul style="margin:6px 0;padding-left:20px;">
+<li>PyTorch 2.15 이후 기여자 597명의 커밋 3,206개를 담은 정식 릴리스이다.</li>
+<li><code>torch.distributed._transport</code>에 1:N 연결용 Mooncake 백엔드를 추가했다. TCP Store와 NCCL TCP에 선택적 TLS 암호화를 지원한다. AOTInductor CUDA 그래프 재생과 Dynamo 사전 컴파일 캡처로 서빙 지연을 줄였다.</li>
+<li>Apple Silicon에서 어텐션·LSTM·FFT를 네이티브 Metal 커널로 옮겨 MPSGraph 대비 어텐션이 약 2배 빨라졌다. MPS에서 MXFP8·NVFP4 행렬곱도 지원한다. MoE 학습용 FSDP2와 CUDA 13.5·ROCm 10.2 휠을 추가했다.</li>
+<li>성숙도: GitHub 별 106,099, 마지막 푸시 2026-12-17, PyTorch 커스텀 BSD-3-Clause 계열 라이선스.</li>
+</ul>
+<div><b>의미:</b> Mac 로컬 추론부터 대형 MoE 분산 학습과 서빙까지 전 구간 성능이 올랐다. <b>판정: 써볼 만함</b> — 특히 Apple Silicon과 MoE 학습 환경에서 업그레이드 이점이 분명하다.</div>
+<div style="font-size:13px;">링크: <a href="https://pytorch.org/blog/pytorch-2-16-release-blog/" style="color:#0b57d0;">릴리스 블로그</a> · <a href="https://github.com/pytorch/pytorch" style="color:#0b57d0;">저장소</a></div>
+</li>
+
+<li style="margin-bottom:18px;">
+<div style="font-weight:bold;font-size:16px;"><a href="https://github.com/MiniMax-AI/OpenAgentCore/releases/tag/v0.16.0" style="color:#0b57d0;">MiniMax OpenAgentCore v0.16.0: 매니페스트 기반 에이전트 엔진 관리·세션 고정</a></div>
+<div style="font-size:13px;color:#555;">출처: GitHub 릴리스 (12-17 19:06 KST)</div>
+<ul style="margin:6px 0;padding-left:20px;">
+<li>여러 에이전트 엔진(하네스)을 파일 다이제스트가 포함된 봉인 매니페스트로 설치·검증·운영하는 오픈소스 에이전트 런타임이다.</li>
+<li>엔진별 지원 기능(서브에이전트·MCP·커스텀 도구·스킬)을 선언해 미지원 기능이 필요한 에이전트를 모델 호출 전에 차단한다.</li>
+<li>각 세션은 시작 시점의 엔진 빌드에 고정되어 업그레이드 중에도 실행 중인 대화가 끊기지 않는다.</li>
+<li>성숙도: GitHub 별 374, 마지막 푸시 2026-12-17, MIT 라이선스.</li>
+</ul>
+<div><b>의미:</b> 여러 에이전트 하네스를 사내 플랫폼으로 운영할 때 무중단 업그레이드와 MCP 기능 검증 패턴을 보여준다. <b>판정: 지켜볼 만함</b> — 설계는 실용적이나 아직 초기 생태계이다.</div>
+<div style="font-size:13px;">링크: <a href="https://github.com/MiniMax-AI/OpenAgentCore/releases/tag/v0.16.0" style="color:#0b57d0;">v0.16.0 릴리스</a> · <a href="https://github.com/MiniMax-AI/OpenAgentCore" style="color:#0b57d0;">저장소</a></div>
+</li>
+
+<li style="margin-bottom:18px;">
+<div style="font-weight:bold;font-size:16px;"><a href="https://github.com/kaicianflone/LoomNano" style="color:#0b57d0;">LoomNano: 처음부터 직접 학습하는 초소형 트랜스포머 3종</a></div>
+<div style="font-size:13px;color:#555;">출처: GitHub (12-17 02:40 KST HN 게시)</div>
+<ul style="margin:6px 0;padding-left:20px;">
+<li>숫자 작업과 영문 문자 예측용 초소형 트랜스포머 3종을 처음부터 학습하도록 만든 오픈소스 저장소이다. 오프라인 브라우저 데모를 포함한다.</li>
+<li>대형 학습 프레임워크보다 코드가 간결해 트랜스포머 내부 동작을 빠르게 확인하기 좋다.</li>
+<li>성숙도: GitHub 별 106, 마지막 푸시 2026-12-17, Apache-2.0 라이선스.</li>
+</ul>
+<div><b>의미:</b> 가볍게 트랜스포머 학습 과정을 실험하는 입문·검증 도구이다. <b>판정: 지켜볼 만함</b> — 실무 배포용은 아니며 학습·교육 목적에 맞다.</div>
+<div style="font-size:13px;color:#555;">반응: HN 103점 · 댓글 12개</div>
+<div style="font-size:13px;">링크: <a href="https://github.com/kaicianflone/LoomNano" style="color:#0b57d0;">저장소</a> · <a href="https://news.ycombinator.com/item?id=50922922" style="color:#0b57d0;">HN</a></div>
+</li>
+
+<li style="margin-bottom:18px;">
+<div style="font-weight:bold;font-size:16px;"><a href="https://www.requesty.ai/blog/deepseek-v4-1-flash-1214-coding-benchmark" style="color:#0b57d0;">Requesty 코딩 벤치마크: DeepSeek-V4.1-Flash-1214, 과제당 0.13달러로 공동 4위</a></div>
+<div style="font-size:13px;color:#555;">출처: Requesty 엔지니어링 블로그 (12-17 01:53 KST HN 게시)</div>
+<ul style="margin:6px 0;padding-left:20px;">
+<li>실제 Go 백엔드 변경 과제 129개를 숨겨진 테스트로 평가했다. 오픈웨이트 모델 DeepSeek-V4.1-Flash-1214가 113개(87.6%)를 풀어 36개 모델 중 공동 4위에 올랐다.</li>
+<li>Claude Sonnet 5.5(87.6%, 과제당 0.59달러)·GPT-6 Astra(87.6%, 2.40달러)와 동점이고, GPT-6.3 Astra(84.5%, 0.91달러)보다 높았다. 상위 3개 모델(Claude Opus 5.5 92.2%·1.01달러, Claude Fable 5.1 89.1%·3.90달러, Gemini 4 Argon 88.4%·2.43달러)보다 과제당 7.7배~30배 저렴하다(총 비용 14.86달러, 과제당 0.13달러).</li>
+<li>이전 버전 1017(72.9%, 0.12달러) 대비 전체 +15%p, xhard +37%p(46.7%→83.3%), xtreme +28%p(28%→56%) 올랐다.</li>
+</ul>
+<div><b>의미:</b> 실무 백엔드 코딩에서 오픈웨이트 모델이 최상위 상용 모델에 근접한 정확도를 1/8 이하 비용으로 낸다는 독립 검증이다.</div>
+<div style="font-size:13px;color:#555;">반응: HN 233점 · 댓글 96개</div>
+<div style="font-size:13px;">링크: <a href="https://www.requesty.ai/blog/deepseek-v4-1-flash-1214-coding-benchmark" style="color:#0b57d0;">벤치마크 보고서</a> · <a href="https://news.ycombinator.com/item?id=50922254" style="color:#0b57d0;">HN</a></div>
+</li>
+
+<li style="margin-bottom:18px;">
+<div style="font-weight:bold;font-size:16px;"><a href="https://news.ycombinator.com/item?id=50933107" style="color:#0b57d0;">Tell HN: Claude Opus 5.5 가드레일이 Huawei GPU·로컬 모델 질문에서 오작동</a></div>
+<div style="font-size:13px;color:#555;">출처: Hacker News (12-17 18:18 KST 게시)</div>
+<ul style="margin:6px 0;padding-left:20px;">
+<li>사용자가 Huawei Atlas 300i 2장(192GB VRAM)으로 로컬 모델을 돌리는 리눅스 드라이버·하드웨어·속도를 질문하자 Opus 5.5가 "Frontier AI" 사유로 차단하고 하위 모델로 전환했다는 보고가 올라왔다.</li>
+<li>일반 하드웨어·로컬 추론 리서치 질문까지 프런티어 안전 필터에 걸리는 오탐 문제가 큰 논쟁이 됐다.</li>
+</ul>
+<div><b>의미:</b> 상용 API 모델의 과도한 안전 필터가 개발·인프라 조사 업무를 방해할 수 있어 로컬·오픈웨이트 대안 수요를 키운다.</div>
+<div style="font-size:13px;color:#555;">반응: HN 673점 · 댓글 313개</div>
+<div style="font-size:13px;">링크: <a href="https://news.ycombinator.com/item?id=50933107" style="color:#0b57d0;">HN 스레드</a></div>
+</li>
+
+<li style="margin-bottom:18px;">
+<div style="font-weight:bold;font-size:16px;"><a href="https://huggingface.co/papers/2612.21936" style="color:#0b57d0;">논문 2편 (HF Daily Papers 12-17): Embodied-SafeWorld · 다중 턴 주의 불일치</a></div>
+<div style="font-size:13px;color:#555;">출처: Hugging Face Daily Papers (12-17 제출)</div>
+<ul style="margin:6px 0;padding-left:20px;">
+<li><b>Embodied-SafeWorld</b>(BAAI, HF 추천 192): 로봇의 물리 제약이 아닌 인간 중심 안전을 평가한다. 9개 위험 범주·6개 과제 차원에 걸쳐 위험/안전 과제 쌍 21.6K개를 만들고 23개 모델을 평가했다.</li>
+<li><b>What Matters Right Now?</b>(HF 추천 98): 실제 다중 턴 대화 40,375턴에서 사용자의 즉각적 초점 예측을 평가했다. 거의 절반의 턴에서 초점이 답변 중간에 나타나고 초점 이후 새 내용은 1% 미만만 활용된다. 평가된 모든 LLM의 top-1 적중률은 46% 미만이었다.</li>
+</ul>
+<div><b>의미:</b> 로봇 안전 평가 기준이 물리 충돌에서 인간 피해로 넓어졌고, 대화형 AI는 긴 답변보다 핵심 선배치가 과제 완료율을 높인다.</div>
+<div style="font-size:13px;">링크: <a href="https://huggingface.co/papers/2612.21936" style="color:#0b57d0;">Embodied-SafeWorld</a> · <a href="https://huggingface.co/papers/2612.11568" style="color:#0b57d0;">What Matters Right Now?</a></div>
+</li>
+
+<li style="margin-bottom:18px;">
+<div style="font-weight:bold;font-size:16px;"><a href="https://math.mit.edu/~drew/alpoge-anon-claude/further/index.html" style="color:#0b57d0;">Alpöge–Anon–Claude 미발표 정리 60건 추가 검증(MIT)과 공개 방식 논란</a></div>
+<div style="font-size:13px;color:#555;">출처: MIT Andrew Sutherland, Proofs and Prompts (12-17 04:15 / 13:20 KST HN 게시)</div>
+<ul style="margin:6px 0;padding-left:20px;">
+<li>12-15에 다룬 41개 Lean 증명 외에 원본 저장소에서 미발표 정리 62건이 확인됐다. MIT Andrew Sutherland가 Claude Code로 이 중 60건의 Mathlib 단독 진술과 브리지 검증을 마쳤다.</li>
+<li>한편 저자 익명 처리와 공개 절차를 비판한 글이 HN 307점(댓글 328개)으로 큰 논쟁을 불렀다.</li>
+</ul>
+<div><b>의미:</b> 형식 검증(Lean)을 통한 AI 수학 검증 범위가 넓어지는 동시에, 연구 공개 윤리 기준을 둘러싼 갈등도 커졌다.</div>
+<div style="font-size:13px;color:#555;">반응: MIT 검증 HN 173점(댓글 127개) · 비판 글 HN 307점(댓글 328개)</div>
+<div style="font-size:13px;">링크: <a href="https://math.mit.edu/~drew/alpoge-anon-claude/further/index.html" style="color:#0b57d0;">MIT 추가 검증</a> · <a href="https://news.ycombinator.com/item?id=50924467" style="color:#0b57d0;">HN(MIT)</a> · <a href="https://proofsandprompts.com/2026/12/16/condemn-alpoge-and-anthropics-anti-scientific-behavior/" style="color:#0b57d0;">비판 글</a> · <a href="https://news.ycombinator.com/item?id=50930674" style="color:#0b57d0;">HN(비판)</a></div>
+</li>
+
+</ol>
+
+<h2 style="font-size:17px;border-bottom:1px solid #999;padding-bottom:4px;">기업·정책·사회</h2>
+<ul style="padding-left:20px;">
+<li style="margin-bottom:10px;"><b><a href="https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/" style="color:#0b57d0;">Google, FTC 합의로 10억 달러 지급·학교 AI 모드 해제 허용</a></b> (Reuters·FTC, HN 617점/댓글 257개): 13세 미만 아동에게 부모 동의 없이 Gemini와 AI 검색을 기본 활성화한 혐의로 역대 최대 10억 달러 합의에 도달했다. 13세 미만용 비-AI 검색 모드를 제공하고 부모와 학교가 Gemini를 끌 수 있게 한다. <a href="https://news.ycombinator.com/item?id=50921426" style="color:#0b57d0;">HN</a></li>
+<li style="margin-bottom:10px;"><b><a href="https://www.allstate.com/serviceupdate" style="color:#0b57d0;">Allstate, AI 도구의 연속 사이버 공격 공지</a></b> (Allstate·SEC 8-K, HN 548점/댓글 400개): 11월 18일부터 AI 기반 사이버 공격이 거의 연속으로 이어져 일부 시스템을 오프라인으로 내렸고 고객 서비스·설계사 지원·신규 판매에 일시 장애가 생겼다. 보험금 청구와 긴급 출동은 백업 계획으로 유지했다. <a href="https://news.ycombinator.com/item?id=50921788" style="color:#0b57d0;">HN</a></li>
+<li style="margin-bottom:10px;"><b><a href="https://www.anthropic.com/research/economic-index-december-2026-report" style="color:#0b57d0;">Anthropic 경제 지수 보고서: AI 노출 업종 생산성 +6%p·컴퓨터 전공 등록 약 20% 감소</a></b> (Anthropic, HN 48점/댓글 69개): 미국 AI 노출 상위 25% 업종의 연간 노동 생산성 증가율이 다른 업종보다 6%p 높아졌으나 실업률·임금 격차는 아직 뚜렷한 변화가 없다. 2024년 이후 미국 4년제 대학 컴퓨터 전공 등록은 거의 20% 줄었다. <a href="https://news.ycombinator.com/item?id=50923471" style="color:#0b57d0;">HN</a></li>
+<li style="margin-bottom:10px;"><b><a href="https://dcnnmagazine.com/news/toronto-approves-one-year-data-centre-moratorium/" style="color:#0b57d0;">토론토 시의회, 하이퍼스케일 데이터센터 1년 유예 가결</a></b> (DCNN, HN 94점/댓글 118개): 토론토 시의회가 22대 2로 신규 하이퍼스케일 데이터센터 건설 1년 유예를 통과시켰다. AI 데이터센터의 전력·물 소비와 지역 전기요금 상승 우려가 배경이다. <a href="https://news.ycombinator.com/item?id=50923141" style="color:#0b57d0;">HN</a></li>
+</ul>
+
+<h2 style="font-size:17px;border-bottom:1px solid #999;padding-bottom:4px;">각주 및 참고</h2>
+<ul style="font-size:13px;color:#444;padding-left:20px;">
+<li><b>Opensky</b> (<a href="https://github.com/saadkamal/opensky" style="color:#0b57d0;">GitHub</a> · <a href="https://news.ycombinator.com/item?id=50920909" style="color:#0b57d0;">HN 590점/댓글 154개</a>): 12-15 다이제스트 메인으로 다뤘던 OpenAI Skydive 오픈소스 대체 프로젝트가 12-17에 HN에서 다시 크게 주목받았다.</li>
+<li><b>llama.cpp v1.2.0</b> (<a href="https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0" style="color:#0b57d0;">릴리스</a>, GitHub 별 139,594, MIT): 12-16 19:52 KST 공개로 이번 범위 직전이다. <code>llama-server</code> 서비스 모드(<code>--service-sock</code>), 모델 언로드, Llama Chat 기본 MCP 확장, Nemotron 3.5 Decision 8B 지원을 추가했다.</li>
+<li><b>리더보드 참고</b> (<a href="https://www.benchleader.com/benchmarks/lmarena_text" style="color:#0b57d0;">BenchLeader</a>): 12-17 기준 LMArena Text 1위는 GPT-6.3 Astra(1,549), 2위 Gemini 4 Carbon(1,528), 3위 Gemini 4 Argon(1,523)이다.</li>
+<li><b>수집 제한</b>: Reddit(r/LocalLLaMA, r/MachineLearning)은 HTTP 403 오류로 확인하지 못했다.</li>
+</ul>
+
+<h2 style="font-size:17px;border-bottom:1px solid #999;padding-bottom:4px;">AFTER (범위 이후 게시)</h2>
+<ul style="font-size:13px;color:#444;padding-left:20px;">
+<li><b>Mistral 5 Flash Preview(422.1B, 활성 24.1B) · Mistral 5 Nano Preview(95.2B, 활성 6.7B)</b>: 1M 컨텍스트 오픈웨이트 MoE 프리뷰 모델 공개(12-18 00:30~02:56 KST, HN 126점/80점, HF 좋아요 274/692) — <a href="https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview" style="color:#0b57d0;">Flash 모델 카드</a> · <a href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview" style="color:#0b57d0;">Nano 모델 카드</a> · <a href="https://news.ycombinator.com/item?id=50939643" style="color:#0b57d0;">HN</a></li>
+<li><b>Mojo v1.3.0 출시</b>: 12-18 04:02 KST (HN 80점/댓글 26개) — <a href="https://mojolang.org/releases/v1.3.0/" style="color:#0b57d0;">릴리스 노트</a> · <a href="https://news.ycombinator.com/item?id=50940786" style="color:#0b57d0;">HN</a></li>
+<li><b>llama.cpp b13435 (<code>--moe-cache-fit</code>)</b>: MoE 캐시 인자 자동 계산 추가 (12-18 04:03 KST) — <a href="https://github.com/ggml-org/llama.cpp/releases" style="color:#0b57d0;">릴리스</a></li>
+</ul>
+</div></body></html>
