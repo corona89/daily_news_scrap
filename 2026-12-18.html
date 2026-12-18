@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>AI 데일리 다이제스트 — 2026-12-18</title></head><body style="background:#fafafa;margin:0;padding:0;"><div style="max-width:680px;margin:0 auto;padding:20px;font-family:-apple-system,'Segoe UI','Malgun Gothic','Apple SD Gothic Neo',sans-serif;line-height:1.6;color:#222;background:#fff;">
+<h1 style="font-size:22px;margin-top:0;">AI 데일리 다이제스트 — 2026-12-18</h1>
+<p style="font-size:13px;color:#666;">범위: 2026-12-18 00:00–24:00 KST · 수집 제외: Reddit(r/LocalLLaMA·r/MachineLearning HTTP 403 차단)</p>
+
+<h2 style="font-size:17px;border-bottom:1px solid #999;padding-bottom:4px;">요약</h2>
+<ul>
+<li>Mistral AI와 NVIDIA가 1M 컨텍스트 오픈 웨이트 MoE 모델 Mistral 5 Flash(422.1B/활성 24.1B)와 Nano(95.2B/활성 6.7B)를 공개했다. Flash는 AA Index 40.4점을 기록했고 Nano는 단일 H100에서 동작한다.</li>
+<li>General Reasoning은 1999년 12월 31일 지식 컷오프 모델 Relic-Y2K-20B-Chat(Apache-2.0)을 냈다.</li>
+<li>오픈소스: Google LiteRT가 TensorRT RTX·Apple Core AI·Intel OpenVINO 백엔드를 추가해 Gemma 4 로컬 추론 속도를 최대 1.6배 높였다. Modular는 합 타입과 guard 문을 넣은 Mojo v1.3.0·MAX v26.8을 출시했다.</li>
+<li>연구·벤치마크: Anthropic은 AI가 찾은 생물학 가설 카탈로그 Claude Conjectures와 1억 달러 연구 보조금을 발표했다. Hamel Husain은 공개 AI 벤치마크의 점수 변동 문제를 분석했다.</li>
+</ul>
+
+<h2 style="font-size:17px;border-bottom:1px solid #999;padding-bottom:4px;margin-top:24px;">기술 (모델·오픈소스·논문)</h2>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">1. <a href="https://mistral.ai/news/mistral-5/" style="color:#0b57d0;text-decoration:none;">Mistral 5 Flash (NemoChonk-Flash-422B-A24B-Preview)</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: Mistral AI · NVIDIA | <a href="https://news.ycombinator.com/item?id=50940325" style="color:#555;">HN 1,638점 · 댓글 386개</a> | <a href="https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview" style="color:#555;">HF 좋아요 528</a> | <a href="https://docs.mistral.ai/models/mistral-5-flash" style="color:#555;">공식 문서</a></p>
+<p style="margin:0 0 6px;">Mistral AI와 NVIDIA Nemotron 팀이 공동 사전학습한 오픈 웨이트 멀티모달(텍스트·이미지 입력) MoE 모델이다. 총 파라미터 422.1B, 활성 파라미터 24.1B, 컨텍스트 길이 1M 토큰(최대 출력 256K), 라이선스는 Mistral Ecosystem Open Weight License다. 프리뷰 API 가격은 입력 100만 토큰당 0.21달러, 캐시 입력 0.025달러, 출력 0.60달러다. Artificial Analysis Intelligence Index v5.0.2에서 40.4점을 기록했고, Mistral 내부 모노레포 PR 200개 평가에서 77%를 풀어 Mistral Large 4(60%)보다 17%p 앞섰다. Surge AI 블라인드 에이전트 코딩 승률은 Kimi K3.1 대비 68%, DeepSeek-Flash-4.1-1214 대비 64%다. Hugging Face 가중치로 자체 호스팅(vLLM 등)이 가능하나 필요 GPU RAM 수치는 공식 문서에 출처에 없음(N/A)으로 표기됐다.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>의미:</strong> Mistral Large 4의 절반 이하 크기로 DeepSeek·Qwen 최신 모델과 대등한 코딩·에이전트 성능을 냈다. 자체 VPC나 데이터센터에 올릴 수 있는 고효율 프런티어 오픈 모델 선택지가 늘었다.</p>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">2. <a href="https://docs.mistral.ai/models/mistral-5-nano" style="color:#0b57d0;text-decoration:none;">Mistral 5 Nano (NemoChonk-Nano-95B-A7B-Preview)</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: Mistral AI · NVIDIA | <a href="https://news.ycombinator.com/item?id=50940325" style="color:#555;">HN 1,638점 · 댓글 386개</a> | <a href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview" style="color:#555;">HF 좋아요 1,435</a></p>
+<p style="margin:0 0 6px;">Mistral 5 계열의 경량 오픈 웨이트 멀티모달 MoE 모델이다. 총 파라미터 95.2B, 활성 파라미터 6.7B, 컨텍스트 길이 1M 토큰(최대 출력 256K), 라이선스는 Mistral Ecosystem Open Weight License다. 프리뷰 API 가격은 입력 100만 토큰당 0.105달러, 캐시 입력 0.0125달러, 출력 0.30달러다. 내부 모노레포 코딩 평가에서 Mistral Large 4를 넘었고 15배 이상 빠르게 동작했으며, 내부 301개 멀티턴 평가에서 DeepSeek 최신 모델을 앞섰다(개별 AA 점수는 출처에 없음). 단일 NVIDIA H100 또는 H200 GPU에서 로컬 실행할 수 있다.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>의미:</strong> GPU 1장으로 1M 컨텍스트 에이전트 모델을 운영할 수 있다. 대량 호출과 낮은 지연이 필요한 사내 AI 서비스에 적합하다.</p>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">3. <a href="https://www.gr.inc/releases/relic" style="color:#0b57d0;text-decoration:none;">Relic-Y2K-20B-Chat — 1999년 컷오프 시점 고정 모델</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: General Reasoning | <a href="https://news.ycombinator.com/item?id=50946994" style="color:#555;">HN 135점 · 댓글 61개</a> | <a href="https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat" style="color:#555;">HF 좋아요 146</a></p>
+<p style="margin:0 0 6px;">지식 컷오프를 1999년 12월 31일로 제한해 학습한 20B 오픈 웨이트 모델이다. 컨텍스트 길이는 131,072 토큰, 라이선스는 Apache-2.0이다. GR API 가격은 입력 100만 토큰당 0.10달러, 출력 0.30달러다. 21세기 데이터 없이 구형 Llama 수준 성능을 냈고, 2000년 이후 위키백과 사건 텍스트에서 GLM-5.3 Flash 대비 뚜렷한 놀람도(bpb) 상승을 보였다(표준 벤치마크 점수는 출처에 없음). Hugging Face 가중치와 커뮤니티 GGUF·MLX 양자화본으로 로컬 실행이 가능하다(공식 권장 하드웨어는 출처에 없음).</p>
+<p style="margin:0 0 10px;color:#333;"><strong>의미:</strong> 미래 데이터를 모르는 모델로 장기 예측과 과학 가설 검증 능력을 역사 기록과 대조해 평가할 수 있다.</p>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">4. <a href="https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/" style="color:#0b57d0;text-decoration:none;">Google LiteRT, Gemma 4 데스크톱 가속 백엔드 3종 추가</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: Google Developers Blog | <a href="https://news.ycombinator.com/item?id=50952346" style="color:#555;">HN 146점 · 댓글 37개</a> | <a href="https://github.com/google-ai-edge/LiteRT" style="color:#555;">GitHub</a></p>
+<p style="margin:0 0 6px;">Google AI Edge의 온디바이스 추론 런타임 LiteRT가 Windows·macOS·Linux용 NVIDIA TensorRT RTX, Apple Core AI(ANE), Intel OpenVINO NPU 백엔드를 추가했다. RTX 5080 64k 컨텍스트(Gemma 4 26B-A4B)에서 llama.cpp보다 프리필 1.6배, 디코드 1.4배 빠르고 최대 256k 컨텍스트를 지원한다. M4 Pro MacBook Pro(Gemma 4 E2B)에서는 GPU 대비 1.5배 빠르고 에너지를 13.2배 덜 썼다. 성숙도: GitHub 스타 3,732개, 최근 커밋 2026-12-18, Apache-2.0 라이선스다.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>판정: 써볼 만함</strong> — 벤더별 코드 재작성 없이 데스크톱 GPU·NPU 가속과 긴 컨텍스트 로컬 추론을 바로 쓸 수 있다.</p>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">5. <a href="https://mojolang.org/releases/v1.3.0/" style="color:#0b57d0;text-decoration:none;">Mojo v1.3.0 및 MAX v26.8 출시</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: Modular | <a href="https://news.ycombinator.com/item?id=50940786" style="color:#555;">HN 159점 · 댓글 66개</a> | <a href="https://github.com/modular/modular" style="color:#555;">GitHub</a></p>
+<p style="margin:0 0 6px;">AI 커널·추론용 언어 Mojo v1.3.0과 MAX v26.8(13개 아키텍처 20개 신규 모델 지원)이 나왔다. <code>enum</code>·<code>union</code> 합 타입, <code>guard</code> 문, 다중 타입 지정 <code>except</code>, 람다 타입 추론, 내부 오리진(interior origin) 지원, 파라미터화 코드 컴파일 시간 단축을 담았다. Python·C++ 혼합 커널 개발보다 타입 안전성과 성능 제어를 함께 잡는다. 성숙도: GitHub 스타 30,300개, 최근 커밋 2026-12-18, 라이선스는 GitHub상 커스텀(NOASSERTION) 표기다.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>판정: 지켜볼 만함</strong> — 언어 완성도가 크게 올라갔으나 커스텀 라이선스와 기존 생태계 호환성을 먼저 확인해야 한다.</p>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">6. <a href="https://github.com/web-casa/divemakeup" style="color:#0b57d0;text-decoration:none;">divemakeup — 30MB Go 기반 오픈소스 Skydive 대안</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: GitHub | <a href="https://news.ycombinator.com/item?id=50947359" style="color:#555;">HN 268점 · 댓글 115개</a></p>
+<p style="margin:0 0 6px;">OpenAI Skydive를 대체하는 100% Go 및 MyGo Native GPU 기반 실시간 시각 데스크톱 튜터·AI 컴퓨터 사용(Computer Use) 도구다. 약 30MB 단일 바이너리로 macOS 14+, Windows 10/11, Linux(Wayland·X11)를 지원해 Electron 기반 도구보다 가볍다. 성숙도: GitHub 스타 740개, 최근 커밋 2026-12-18, 라이선스는 GitHub상 커스텀(NOASSERTION) 표기다.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>판정: 지켜볼 만함</strong> — 초경량 Go 구현과 멀티 OS 지원이 장점이지만 초기 프로젝트라 안정성 검증이 필요하다.</p>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">7. <a href="https://lukstei.com/dsh-plugins/" style="color:#0b57d0;text-decoration:none;">@lukstei/dsh-plugins — 병렬 코딩 에이전트 관리 플러그인</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: lukstei.com | <a href="https://news.ycombinator.com/item?id=50943885" style="color:#555;">HN 79점 · 댓글 15개</a></p>
+<p style="margin:0 0 6px;">DeepSeek Harness에서 여러 코딩 에이전트를 병렬로 운영하는 플러그인 모음이다. 칸반 보드, 세션 핸드오프, 인라인 Git 커밋 리뷰, YAML 워크플로, 토큰을 쓰지 않는 백그라운드 스케줄 스크립트를 제공한다. 성숙도: 공식 문서에 MIT 라이선스로 명시됐으나 공개 GitHub 저장소 링크와 스타 수는 출처에 없음.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>판정: 지켜볼 만함</strong> — 멀티 에이전트 코딩 워크플로 설계 패턴으로 참고할 요소가 많다.</p>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">8. <a href="https://www.anthropic.com/conjectures" style="color:#0b57d0;text-decoration:none;">Anthropic, Claude Conjectures 공개 및 1억 달러 연구 보조금 발표</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: Anthropic | <a href="https://news.ycombinator.com/item?id=50938868" style="color:#555;">HN 663점 · 댓글 399개</a></p>
+<p style="margin:0 0 6px;">Anthropic 분자생물학 팀이 Claude 에이전트 팀과 두 달간 공개 유전체 데이터를 분석해 수만 건의 가설 후보를 발굴하고, 수백 건을 공개 카탈로그로 냈다. 8염기 유전암호 후보, 인간 뇌 활성 유전자, 자연 유래 유전자 편집기 후보 등이 포함됐고 실험 검증에 최대 1억 달러 보조금을 지원한다.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>의미:</strong> AI 에이전트가 실제 공개 과학 데이터에서 검증 가능한 신규 생물학 가설을 대량 도출한 첫 대형 공개 사례다.</p>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">9. <a href="https://hamel.dev/blog/posts/benchmarks/" style="color:#0b57d0;text-decoration:none;">Lies, Damned Lies, and AI Benchmarks</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: Hamel Husain · Antaripa Saha | <a href="https://news.ycombinator.com/item?id=50948647" style="color:#555;">HN 449점 · 댓글 168개</a></p>
+<p style="margin:0 0 6px;">공개 AI 벤치마크와 종합 지수(Artificial Analysis Index 등)의 구조적 결함을 분석한 글이다. Anthropic 연구원 Eugene Yan의 발표를 인용해 Terminal-Bench 4에서 미명시 요구사항을 넣자 같은 모델 점수가 63%에서 89%로 뛰었고, LiveMCPBench 23회 반복에서 점수가 58%대부터 크게 흔들렸다고 지적했다.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>의미:</strong> 외부 리더보드 순위만 믿고 모델을 선택하면 실제 서비스 품질과 크게 달라질 수 있다. 사내 평가셋 구축이 필수다.</p>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">10. <a href="https://www.pangram.com/blog/false-positive-bounty-update-2026" style="color:#0b57d0;text-decoration:none;">Pangram AI 탐지기 오탐 바운티 최초 성공</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: Pangram | <a href="https://news.ycombinator.com/item?id=50944080" style="color:#555;">HN 311점 · 댓글 246개</a></p>
+<p style="margin:0 0 6px;">2021년 이전 인간 작성 글(750단어 이상)을 AI 작성 75% 이상으로 오탐시키는 2,500달러 바운티가 3일 만에 뚫렸다. 우승자는 ModernBERT 기반 분류기 3개와 서브에이전트 43개로 온라인 소설 2억 1,400만 단어와 Common Crawl 3,460만 페이지를 걸러 오탐 문서를 찾아냈다.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>의미:</strong> 정밀도를 강조하는 AI 텍스트 탐지기도 대규모 자동 탐색 앞에서는 오탐이 발생한다.</p>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">11. <a href="https://huggingface.co/papers/2612.23279" style="color:#0b57d0;text-decoration:none;">AASIST4: 대규모 음성 딥페이크 탐지 연구</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: Hugging Face Daily Papers | 추천 336개 | <a href="https://github.com/lab260ai/AASIST4" style="color:#555;">GitHub 스타 5개</a></p>
+<p style="margin:0 0 6px;">W2V-BERT 2.0 프론트엔드와 심층 AASIST 그래프 백엔드를 결합한 음성 딥페이크 탐지 모델이다. 40개 이상 언어, 42개 코퍼스, 26,000시간 음성 데이터로 학습해 새로운 음성 생성기와 채널 환경에서의 일반화 성능을 높였다.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>의미:</strong> 단일 벤치마크에만 과적합된 기존 음성 탐지기의 현장 성능 저하 문제를 대규모 다국어 학습으로 개선했다.</p>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">12. <a href="https://huggingface.co/papers/2612.28817" style="color:#0b57d0;text-decoration:none;">ARC-AGI-3D</a> 및 <a href="https://huggingface.co/papers/2612.29160" style="color:#0b57d0;text-decoration:none;">ESPA</a> (HF Daily Papers 주요 논문)</h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: Hugging Face Daily Papers | ARC-AGI-3D 추천 69개 · ESPA 추천 61개</p>
+<p style="margin:0 0 6px;">ARC-AGI-3D는 물리 기반 3D 시뮬레이션 12개 장면·5개 도메인·48개 과제로 추상적 목표 실행 능력을 평가하는 새 벤치마크다. ESPA는 메모리·연산·컨텍스트를 함께 최적화하고 샌드박스 접근을 적용해 소비자 기기에서 초거대 모델 기반 개인 비서를 실행하는 방식을 제안했다.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>의미:</strong> 3D 물리 환경 에이전트 평가와 소비자 기기용 로컬 초거대 모델 추론 연구가 나란히 진전됐다.</p>
+
+<h2 style="font-size:17px;border-bottom:1px solid #999;padding-bottom:4px;margin-top:24px;">기업·정책·사회</h2>
+
+<p style="margin:8px 0;"><strong>13. <a href="https://www.cbsnews.com/news/states-sue-ai-companies-high-risk-ai-openai-anthropic-google/" style="color:#0b57d0;text-decoration:none;">미국 4개 주, OpenAI·Anthropic·Google 등 상대 고위험 AI 중단 소송</a></strong> (CBS News) — 켄터키·뉴햄프셔·뉴멕시코·로드아일랜드 4개 주 법무장관이 안전 검증 전까지 고위험 AI 모델 개발 중단을 요구하며 미국(OpenAI·Anthropic·Google·Meta·SpaceX) 및 중국(Alibaba·DeepSeek·Moonshot·Z.ai) AI 기업을 제소했다.</p>
+
+<p style="margin:8px 0;"><strong>14. <a href="https://canarics.com/blog/google-suspended-our-gcp-project" style="color:#0b57d0;text-decoration:none;">Google, Gemini 약관 위반 의심으로 스타트업 GCP 전체 정지 후 복구</a></strong> (Canarics · <a href="https://news.ycombinator.com/item?id=50938539" style="color:#555;">HN 452점 · 댓글 198개</a>) — 자동 시스템이 Gemini 약관 위반을 이유로 스타트업의 GCP 프로젝트 전체를 정지했고, HN 공론화 2시간 뒤에야 Google 담당자가 연락해 복구했다.</p>
+
+<p style="margin:8px 0;"><strong>15. <a href="https://www.tomshardware.com/pc-components/ddr5/finished-32gb-ddr5-rdimm-spot-prices-fall-roughly-38-percent-signaling-possible-downstream-relief-while-contract-pricing-remains-stubbornly-high" style="color:#0b57d0;text-decoration:none;">서버용 32GB DDR5 RDIMM 현물 가격 38% 하락</a></strong> (Tom's Hardware · <a href="https://news.ycombinator.com/item?id=50940265" style="color:#555;">HN 145점 · 댓글 34개</a>) — TrendForce 데이터 기준 32GB DDR5 RDIMM 현물 가격이 가을 고점(약 2,200달러)에서 12월 7일 1,300달러 초반으로 약 38% 내렸으나 계약 가격은 여전히 높다.</p>
+
+<h2 style="font-size:15px;border-bottom:1px solid #ccc;padding-bottom:3px;margin-top:24px;color:#555;">각주 (이전 다이제스트 메인)</h2>
+<ul style="font-size:13px;color:#555;">
+<li><a href="https://news.ycombinator.com/item?id=50936753" style="color:#555;">OpenCode v2.6.0 (Rust Rune 전환)</a> — HN 1,015점 · 댓글 606개. 2026-12-17 메인으로 다뤘다.</li>
+<li><a href="https://news.ycombinator.com/item?id=50945268" style="color:#555;">Physical Intelligence π1</a> — HN 156점 · 댓글 71개. 2026-12-17 메인으로 다뤘다.</li>
+</ul>
+
+<h2 style="font-size:15px;border-bottom:1px solid #ccc;padding-bottom:3px;margin-top:18px;color:#555;">AFTER (2026-12-18 24:00 KST 이후)</h2>
+<ul style="font-size:13px;color:#555;">
+<li><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" style="color:#555;">Gemini Helium</a> (<a href="https://news.ycombinator.com/item?id=50953587" style="color:#555;">HN 539점 · 댓글 443개</a>) — Google 신규 Gemini 모델 공개.</li>
+<li><a href="https://github.com/anthropics/rattle" style="color:#555;">Anthropic's Rattle Language</a> (<a href="https://news.ycombinator.com/item?id=50953345" style="color:#555;">HN 499점 · 댓글 334개</a>) — Anthropic 오픈소스 언어 공개.</li>
+<li><a href="https://openai.com/index/introducing-gpt-live-1-2/" style="color:#555;">GPT-Live-1.2</a> (<a href="https://news.ycombinator.com/item?id=50953208" style="color:#555;">HN 362점 · 댓글 162개</a>) — OpenAI 전이중 비디오 모델 공개.</li>
+<li><a href="https://github.com/V3sr/chonk.cpp" style="color:#555;">chonk.cpp</a> (<a href="https://news.ycombinator.com/item?id=50956530" style="color:#555;">HN 140점 · 댓글 51개</a>) — 단일 RTX 3090에서 Mistral 5 Nano(95B) 초당 107.9토큰 구동.</li>
+<li><a href="https://dev.meta.ai/models/muse-glimmer" style="color:#555;">Meta Muse Glimmer 30B</a> (<a href="https://news.ycombinator.com/item?id=50957517" style="color:#555;">HN 121점 · 댓글 35개</a>) — Meta 신규 30B 모델 공개.</li>
+<li><a href="https://news.ycombinator.com/item?id=50956920" style="color:#555;">Neel Nanda, Google DeepMind 퇴사</a> (HN 128점 · 댓글 188개) — 3년간 이끈 AI 해석가능성 팀 사임.</li>
+</ul>
+
+</div></body></html>
