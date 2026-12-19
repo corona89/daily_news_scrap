@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 데일리 다이제스트 — 2026-12-19</title></head><body style="background:#fafafa;margin:0;padding:0;"><div style="max-width:680px;margin:0 auto;padding:20px;font-family:-apple-system,'Segoe UI','Malgun Gothic','Apple SD Gothic Neo',sans-serif;line-height:1.6;color:#222;background:#fff;">
+<h1 style="font-size:22px;margin-top:0;">AI 데일리 다이제스트 — 2026-12-19</h1>
+<p style="font-size:13px;color:#666;">범위: 2026-12-19 00:00–24:00 KST · 수집 제외: Reddit(r/LocalLLaMA HTTP 403 차단) · Hugging Face Daily Papers 2026-12-19 목록은 비어 있었음</p>
+
+<h2 style="font-size:17px;border-bottom:1px solid #999;padding-bottom:4px;">요약</h2>
+<ul>
+<li>Meta가 로컬 실행용 오픈 웨이트 모델 Muse Glimmer 1.5 30B(Apache 2.0)를 공개했다. AA Intelligence Index에서 34점을 받았다. Qwen4-35B-A3B는 25점이었다.</li>
+<li>Google은 빠른 고빈도 작업용 모델 Gemini Helium을 공개했다. AA Intelligence Index v5.1에서 55점을 받았다. Gemini Hydrogen은 50점이었다.</li>
+<li>OpenAI는 전이중 비디오를 지원하는 음성 모델 GPT-Live-1.2를 공개했다. Meta는 영상 생성 모델 Muse Video 2를 공개했다.</li>
+<li>오픈소스: Anthropic이 형식 검증 언어 Rattle을 연구 프리뷰로 공개했다. chonk.cpp는 RTX 3090에서 Mistral 5 Nano(95B)를 기본 llama.cpp보다 2.45배 빠르게 디코드한다.</li>
+<li>정책: Anthropic이 다음 Opus 모델부터 LLM 사전학습 연구를 차단한다고 발표했다. 이 발표에 대한 비판이 HN에서 가장 많은 점수를 받았다.</li>
+</ul>
+
+<h2 style="font-size:17px;border-bottom:1px solid #999;padding-bottom:4px;margin-top:22px;">기술 (모델·오픈소스·논문)</h2>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">1. <a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B" style="color:#0b57d0;text-decoration:none;">Meta Muse Glimmer 1.5 30B — 로컬 실행용 오픈 웨이트 에이전트 모델</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: Meta Superintelligence Labs | <a href="https://news.ycombinator.com/item?id=50957517" style="color:#555;">HN 736점 · 댓글 226개</a> | <a href="https://research.meta.ai/blog/muse-glimmer-1-5" style="color:#555;">Meta 블로그</a> | <a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B" style="color:#555;">HF 좋아요 758</a></p>
+<p style="margin:0 0 6px;">Muse Glimmer 1.5는 30B(약 29.6B, 비전 인코더 포함) 크기의 밀집(dense) 멀티모달 모델이다. 텍스트·이미지·비디오를 입력받고 텍스트를 출력한다. 컨텍스트 길이는 1M 토큰 이상이다. 라이선스는 Apache 2.0이다. API 가격은 출처에 없음. Artificial Analysis Intelligence Index v5.0.2에서 34점을 받았다. 비교 점수는 Muse Glimmer 1.0 6점, Inkling 2 Mini 20점, Qwen 3.8-27B 20점, Qwen4-35B-A3B 25점이다. DeepSWE v1.1에서 74.1%를 기록했다. 비교 점수는 1.0 4.4%, Qwen4-35B-A3B 63.0%다. Agents' Last Exam(ALE v1.1)에서는 39.7%를 기록했다. 비교 점수는 1.0 13.2%, Qwen4-35B-A3B 28.9%다. ScreenSpot Pro(원본)에서는 72.6%로 Inkling 2 Mini(76.5%)보다 낮았다. 로컬 실행이 가능하다. INT4 또는 NVFP4 가중치와 1M 토큰 KV 캐시에 약 22GiB가 필요하다. 24GB GPU는 512K 컨텍스트까지 들어간다. RTX 5090(NVFP4)에서 디코드 속도는 초당 258.6토큰(입력 128토큰)이다. Apple M5 Max에서는 초당 55.6토큰이다.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>의미:</strong> 30B급 모델이 소비자용 GPU 1장에서 더 큰 오픈 모델과 경쟁하는 에이전트·코딩 점수를 냈다. 사내망이나 개인 PC에서 코딩 에이전트를 운영하는 선택지가 늘었다.</p>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">2. <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" style="color:#0b57d0;text-decoration:none;">Google Gemini Helium — 빠르고 저렴한 고빈도 작업용 모델</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: Google | <a href="https://news.ycombinator.com/item?id=50953587" style="color:#555;">HN 806점 · 댓글 658개</a> | <a href="https://docs.cloud.google.com/gemini/platform/models/gemini/helium" style="color:#555;">모델 문서</a></p>
+<p style="margin:0 0 6px;">Gemini Helium은 속도, 효율, 대량 처리 작업에 맞춘 Google의 신규 모델이다. 컨텍스트 창은 1M 토큰이다. API 가격은 입력 100만 토큰당 1.50달러, 출력 100만 토큰당 7.50달러다. 파라미터 수와 라이선스는 출처에 없음. Artificial Analysis Intelligence Index v5.1에서 xhigh 사고 수준으로 55점을 받았다. Gemini Hydrogen은 50점이었다. Agents' Last Exam에서 74.3%를 기록했다. Hydrogen은 67.3%였다. GraphWalks(256k–1M 토큰)에서 86.8%를 기록했다. Hydrogen은 58.5%였다. 기본 사고 설정에서 Hydrogen의 최고 지능 점수와 같으면서 출력 토큰을 40% 넘게 적게 쓴다. Arena Agent Arena Index에서 1,284점을 받았다. Hydrogen은 1,265점이었다. 로컬 실행 가능 여부는 출처에 없음.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>의미:</strong> 같은 계열의 이전 모델보다 긴 문서 처리와 에이전트 작업 점수가 올랐다. 출력 토큰 사용량이 줄어 대량 호출 비용을 낮출 수 있다.</p>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">3. <a href="https://openai.com/index/introducing-gpt-live-1-2/" style="color:#0b57d0;text-decoration:none;">OpenAI GPT-Live-1.2 — 전이중 비디오를 지원하는 음성 모델</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: OpenAI | <a href="https://news.ycombinator.com/item?id=50953208" style="color:#555;">HN 468점 · 댓글 205개</a></p>
+<p style="margin:0 0 6px;">GPT-Live-1.2는 듣기, 말하기, 보기를 동시에 하는 음성 모델이다. 카메라 영상과 휴대폰 화면 공유를 실시간으로 처리한다. OpenAI는 비디오 벤치마크 5개 중 4개에서 비교 모델보다 높거나 같은 점수를 받았다고 밝혔다. 음성 벤치마크 5개 중 4개에서도 비교 모델보다 높은 점수를 받았다고 밝혔다. 개별 점수는 대부분 이미지 표에만 있다. ProactiveVideoQA의 WEB+EGO 부분 집합에서는 50.6%를 기록했다. ChatGPT Plus·Pro·Business·Enterprise 사용자의 기본 음성 모델이 됐다. Free·Go 사용자는 GPT-Live-1.2 Quip을 쓴다. OpenAI API에서도 쓸 수 있다. 파라미터 수, 컨텍스트 길이, API 가격, 라이선스는 출처에 없음. 로컬 실행 가능 여부는 출처에 없음.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>의미:</strong> 음성 에이전트가 화면을 보면서 대화할 수 있다. API로 고객 안내나 화면 안내 에이전트를 만들 수 있다.</p>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">4. <a href="https://dev.meta.ai/models/muse-video" style="color:#0b57d0;text-decoration:none;">Meta Muse Video 2 — 소리 포함 영상 생성·편집 모델</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: Meta | <a href="https://news.ycombinator.com/item?id=50960160" style="color:#555;">HN 114점 · 댓글 88개</a></p>
+<p style="margin:0 0 6px;">Muse Video 2는 텍스트와 참조 이미지·영상·오디오로 소리가 있는 영상을 만든다. 영상 길이는 4–30초다. 해상도는 720p다. 화면비는 21:9부터 9:16까지 6종이다. 기존 영상의 화면, 카메라, 동작, 소리를 편집할 수 있다. API 가격은 입력 초당 0.08달러, 출력 초당 0.08달러다. 벤치마크 점수, 파라미터 수, 라이선스는 출처에 없음. 로컬 실행 가능 여부는 출처에 없음.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>의미:</strong> 참조 자료로 인물과 제품을 일관되게 유지하는 영상 생성 선택지가 늘었다.</p>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">5. <a href="https://github.com/anthropics/rattle" style="color:#0b57d0;text-decoration:none;">Anthropic Rattle — 형식 검증을 지원하는 Rust 계열 언어 (연구 프리뷰)</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: Anthropic (GitHub) | <a href="https://news.ycombinator.com/item?id=50953345" style="color:#555;">HN 791점 · 댓글 440개</a> | GitHub 별 20,597개</p>
+<p style="margin:0 0 6px;">Rattle은 의존 타입을 쓰는 Rust 계열 언어다. 프로그램의 정확성을 실행 파일의 바이트 수준까지 검증하는 것을 목표로 한다. 계약과 증명은 함께 공개한 증명 보조기 AnTT로 작성한다. 저장소는 디버그 빌드가 Rust보다 10배 빠른 것을 목표로 한다고 밝힌다. 검증된 zlib 예제는 libdeflate보다 약 1.5배 빠르게 압축을 푼다고 저장소가 밝힌다. 라이선스는 Apache-2.0이다. 저장소는 연구 프리뷰이며 유지보수하지 않고 기여를 받지 않는다고 밝힌다. 마지막 커밋은 2026-12-18 03:59 KST다. 보안 감사를 받지 않았다고 경고한다.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>판정:</strong> 지켜볼 만함. 검증 범위는 넓지만 연구 프리뷰이고 유지보수 계획이 없다.</p>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">6. <a href="https://github.com/V3sr/chonk.cpp" style="color:#0b57d0;text-decoration:none;">chonk.cpp — GPU 메모리를 넘는 MoE 모델을 빠르게 돌리는 llama.cpp 확장</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: GitHub | <a href="https://news.ycombinator.com/item?id=50956530" style="color:#555;">HN 408점 · 댓글 116개</a> | GitHub 별 225개</p>
+<p style="margin:0 0 6px;">chonk.cpp는 가중치가 GPU 메모리보다 큰 희소 MoE 모델을 llama.cpp로 실행하는 CUDA 확장이다. 자주 쓰는 전문가를 VRAM에 캐시한다. PCIe 전송과 계산을 겹쳐서 처리한다. RTX 3090(24GB)에서 NemoChonk-Nano-95B-A7B를 초당 108.2토큰(다양한 4K 산문)으로 디코드한다. 같은 기기·같은 가중치 비교에서 기본 llama.cpp는 4K 입력 디코드 초당 37.2토큰이었다. chonk v1.1은 초당 91.3토큰으로 2.45배 빨랐다. 12GB GPU에서도 동작한다. 이때 호스트 RAM 64GB 이상을 권장한다. 최신 릴리스는 v1.2.0이다. 라이선스는 MIT다. 마지막 커밋은 2026-12-20 05:26 KST다.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>판정:</strong> 써볼 만함. 24GB GPU에서 95B MoE 모델의 디코드 속도가 기본 llama.cpp보다 2배 이상 빠르다.</p>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">7. <a href="https://github.com/Bndrwe/bob" style="color:#0b57d0;text-decoration:none;">Bob — AI 에이전트용 3D 모델링·렌더링 엔진</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: GitHub | GitHub 별 1,144개</p>
+<p style="margin:0 0 6px;">Bob은 AI 에이전트가 스크립트로 3D 모델을 만들고 렌더링하는 엔진이다. 의존성 없는 1.08MB 단일 실행 파일이다. MCP 서버로도 동작한다. 각 부품마다 닫힌 입체 여부, 구멍, 부피 같은 검사 결과를 돌려준다. 에이전트는 이 결과로 자기 오류를 고친다. 저장소의 31개 부품 테스트에서 전체 실행 시간 기하평균은 Bob 3.20ms, Sculta 0.4.8 6.22ms, Blender 4.0.2 614ms였다. 저장소는 테스트 부품이 작아서 Blender 시작 시간이 큰 비중을 차지한다고 밝힌다. 라이선스는 MIT다. 최신 릴리스는 v0.1.7이다. 마지막 커밋은 2026-12-20 07:38 KST다.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>판정:</strong> 써볼 만함. 작고 빠르며 에이전트가 결과를 검사할 수 있다. 다만 0.1.x 초기 버전이다.</p>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">8. <a href="https://blog.jetbrains.com/junie/2026/12/qwen4-35b-junie-local/" style="color:#0b57d0;text-decoration:none;">JetBrains — 12GB GPU에서 Qwen4-35B-A3B 실행</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: JetBrains 블로그 | <a href="https://news.ycombinator.com/item?id=50964502" style="color:#555;">HN 36점 · 댓글 5개</a></p>
+<p style="margin:0 0 6px;">JetBrains는 Qwen4-35B-A3B(총 35B, 활성 3B)와 Inkling-2-Mini를 12GB NVIDIA GPU에서 실행하는 방법을 공개했다. 컨텍스트는 최대 500K 토큰이다. 12GB RTX 4070 SUPER에서 Qwen4는 프리필 초당 최대 4,410토큰, 디코드 초당 최대 167토큰을 기록했다. 24GB RTX 3090에서는 디코드 초당 321토큰이다. 긴 컨텍스트에서도 시스템 RAM 사용량은 20GiB 미만이다. Strata 포크의 적응형 전문가 캐시를 쓴다. 기본 설정은 Unsloth UD-Q3_K_XL(18.6GB) 양자화다. 기능은 Junie Local 얼리 프리뷰로 제공된다.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>의미:</strong> 보급형 GPU에서 35B MoE 코딩 모델을 긴 컨텍스트로 돌릴 수 있다. 로컬 코딩 에이전트의 하드웨어 요구량이 낮아진다.</p>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">9. <a href="https://modulovalue.com/blog/bugs-in-a-verified-parser/" style="color:#0b57d0;text-decoration:none;">Rattle의 검증된 파서에서 버그 3개 발견</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: modulovalue 블로그 | <a href="https://news.ycombinator.com/item?id=50958822" style="color:#555;">HN 557점 · 댓글 148개</a></p>
+<p style="margin:0 0 6px;">Modestas Valauskas는 Rattle 파서에서 버그 3개를 찾았다. 예를 들어 문자 리터럴 앞에 힌트가 있으면 match 문이 거부된다. 파서는 명세와 일치함이 증명됐다. 그러나 명세가 작성자의 의도와 조금 다르게 쓰였다. HN 사용자 gavinray는 Rattle 컴파일러로 버그 3개를 모두 재현했다.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>의미:</strong> 형식 검증은 구현이 명세와 같은지만 보장한다. 명세 자체의 오류는 따로 검토해야 한다.</p>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">10. <a href="https://arxiv.org/abs/2612.28930" style="color:#0b57d0;text-decoration:none;">논문: CPU 코어 1개에서 0.76ms 만에 다음 토큰 예측</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: arXiv | <a href="https://news.ycombinator.com/item?id=50958326" style="color:#555;">HN 106점 · 댓글 10개</a></p>
+<p style="margin:0 0 6px;">이 논문은 CPU 코어 1개에서 토큰당 1ms 이하로 다음 토큰을 예측하는 방법을 다룬다. 방법은 결정 트리, 1,400만 파라미터 트랜스포머의 은닉 상태 8,370만 개에 대한 최근접 이웃 검색, 작은 신경망을 결합한다. 하이브리드 방식은 토큰당 0.76ms에서 정확도 0.333을 기록했다. 같은 트랜스포머를 일반 언어 모델로 쓰면 1.19ms에서 정확도 0.251이었다. 문법 지식이나 텍스트 추론 벤치마크에서는 성능이 오르지 않았다.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>의미:</strong> 작은 하드웨어에서 빠른 다음 토큰 예측이 필요한 작업에 참고할 수 있다.</p>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">11. <a href="https://www.morphik.ai/guides/why-we-finetuned-a-4b-model-to-code-invoices" style="color:#0b57d0;text-decoration:none;">Morphik — 송장 코딩 작업의 약 80%를 파인튜닝한 4B 모델로 이전</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: Morphik 블로그 | <a href="https://news.ycombinator.com/item?id=50955200" style="color:#555;">HN 27점 · 댓글 2개</a></p>
+<p style="margin:0 0 6px;">Morphik은 Qwen3.8-Max의 실행 2,307건으로 Qwen3.5-4B를 LoRA로 지도학습했다. 개발 세트 553건에서 오류율이 25.7%에서 14.6%로 줄었다. 오류가 43% 줄었다. 여러 GL 계정으로 나뉜 송장 56건 중 정답은 기본 모델 18건, 파인튜닝 모델 38건, Sonnet 39건이었다. 추론 비용은 송장당 11.85센트에서 3.77센트로 약 68% 줄었다.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>의미:</strong> 반복되는 업무 작업은 작은 파인튜닝 모델로 비용을 크게 줄일 수 있다.</p>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">12. <a href="https://epoch.ai/publications/evidence-of-distillation" style="color:#0b57d0;text-decoration:none;">Epoch AI — 모델 출력에서 증류 흔적 분석</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: Epoch AI</p>
+<p style="margin:0 0 6px;">Epoch AI는 AI 모델 131개의 글쓰기 패턴을 비교했다. 각 모델의 출력을 예측하는 작은 모방 언어 모델을 학습해 모델 간 유사도를 측정했다. Kimi K3와 GLM-5.3은 Claude Fable 5와 강한 유사성을 보였다. 보고서는 이 방법으로 증류를 확인할 수는 없다고 밝힌다.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>의미:</strong> 모델 간 증류 여부를 출력만으로 추정하는 방법을 제시했다.</p>
+
+<h2 style="font-size:17px;border-bottom:1px solid #999;padding-bottom:4px;margin-top:22px;">기업·정책·사회</h2>
+
+<p><strong>13. <a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" style="color:#0b57d0;text-decoration:none;">Anthropic, AI 연구에 대한 Claude 보호 조치 확대</a></strong> (Anthropic · <a href="https://news.ycombinator.com/item?id=50960304" style="color:#555;">HN 744점 · 댓글 759개</a>) — Anthropic은 다음 Opus 모델부터 LLM 사전학습 연구를 차단한다고 밝혔다. 공개 모델의 LLM 연구 능력 향상 속도도 학습 단계에서 늦춘다고 밝혔다. 내부 연구 모델에는 이 제한이 없다.</p>
+
+<p><strong>14. <a href="https://twitter.com/mark_k/status/2134189805395120497" style="color:#0b57d0;text-decoration:none;">"Anthropic은 과학적 자유에 대한 가장 큰 위협 중 하나"</a></strong> (Mark Kretschmann (X) · <a href="https://news.ycombinator.com/item?id=50965083" style="color:#555;">HN 1,773점 · 댓글 656개</a>) — Mark Kretschmann은 Anthropic이 공개 모델의 LLM 연구 능력을 일부러 낮춘다고 비판했다. 내부 모델에는 제한이 없다는 점도 지적했다. 이 게시물은 X에서 좋아요 26,522개를 받았다.</p>
+
+<p><strong>15. <a href="https://www.npr.org/2026/12/19/nx-s1-6081685/openai-anthropic-prioritized-winning-over-safety" style="color:#0b57d0;text-decoration:none;">전 직원들, OpenAI·Anthropic이 안전보다 승리를 우선했다고 주장</a></strong> (NPR · <a href="https://news.ycombinator.com/item?id=50964854" style="color:#555;">HN 317점 · 댓글 202개</a>) — 소송 서류에서 전 직원들은 두 회사 경영진이 안전 약속을 완화했다고 진술했다. 한 전 Anthropic 직원은 2026년 초 모델 출시 약 8일 전에 보안 기준 일부가 완화됐다고 말했다.</p>
+
+<p><strong>16. <a href="https://twitter.com/NeelNanda5/status/2134011578966216936" style="color:#0b57d0;text-decoration:none;">Neel Nanda, Google DeepMind 퇴사</a></strong> (Neel Nanda (X) · <a href="https://news.ycombinator.com/item?id=50956920" style="color:#555;">HN 156점 · 댓글 248개</a>) — Neel Nanda는 3년간 이끈 AI 해석가능성 팀을 떠나 Google을 퇴사했다고 밝혔다. AI 개발 속도를 늦추고 안전 연구를 앞당겨야 한다고 말했다.</p>
+
+<h2 style="font-size:15px;border-bottom:1px solid #ccc;padding-bottom:3px;margin-top:18px;color:#555;">각주 (이전 다이제스트 메인)</h2>
+<ul style="font-size:13px;color:#555;">
+<li><a href="https://twitter.com/Jwestrob/status/2133940936669581496" style="color:#555;text-decoration:none;">Claude Conjectures가 미공개 결과를 자기 결과처럼 제시했다는 주장</a> (<a href="https://news.ycombinator.com/item?id=50964415" style="color:#555;">HN 76점 · 댓글 11개</a>) — 연구자 Jacob West-Roberts가 제기했다. Claude Conjectures는 2026-12-18 메인으로 다뤘다.</li>
+</ul>
+
+<h2 style="font-size:15px;border-bottom:1px solid #ccc;padding-bottom:3px;margin-top:18px;color:#555;">AFTER (2026-12-19 24:00 KST 이후)</h2>
+<ul style="font-size:13px;color:#555;">
+<li><a href="https://github.com/the-shop/mitnc" style="color:#555;text-decoration:none;">MIT + NO CLAUDE License (MITNC-1.0)</a> (<a href="https://news.ycombinator.com/item?id=50966598" style="color:#555;">HN 1,511점 · 댓글 384개</a>) — Anthropic을 제외한 모두에게 MIT 방식 조건을 주는 라이선스.</li>
+<li><a href="https://news.ycombinator.com/item?id=50968353" style="color:#555;text-decoration:none;">Tell HN: Opus 5.5가 "biology-adjacent" 코드 작업을 거부</a> (HN 865점 · 댓글 296개)</li>
+<li><a href="https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner" style="color:#555;text-decoration:none;">Google, 코딩 에이전트 토큰 사용량을 줄이는 오픈소스 도구 공개</a> (<a href="https://news.ycombinator.com/item?id=50967147" style="color:#555;">HN 85점 · 댓글 23개</a>)</li>
+<li><a href="https://www.manifold.security/blog/chicane-open-source-web-decoy" style="color:#555;text-decoration:none;">Manifold, AI 기반 공격 방어용 Chicane 오픈소스 공개</a> (<a href="https://news.ycombinator.com/item?id=50967788" style="color:#555;">HN 57점 · 댓글 4개</a>)</li>
+</ul>
+
+</div></body></html>
