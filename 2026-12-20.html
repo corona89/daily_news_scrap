@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 데일리 다이제스트 — 2026-12-20</title></head><body style="background:#fafafa;margin:0;padding:0;"><div style="max-width:680px;margin:0 auto;padding:20px;font-family:-apple-system,'Segoe UI','Malgun Gothic','Apple SD Gothic Neo',sans-serif;line-height:1.6;color:#222;background:#fff;">
+<h1 style="font-size:22px;margin-top:0;">AI 데일리 다이제스트 — 2026-12-20</h1>
+<p style="font-size:13px;color:#666;">범위: 2026-12-20 00:00–24:00 KST · 수집 제외: Reddit(r/LocalLLaMA·r/MachineLearning HTTP 403 차단) · Hugging Face Daily Papers 2026-12-19·2026-12-20 목록은 비어 있었음 · 일요일에는 새 모델 공개가 적었음</p>
+
+<h2 style="font-size:17px;border-bottom:1px solid #999;padding-bottom:4px;">요약</h2>
+<ul>
+<li>OpenAI가 내부 모델이 작성한 Birch–Swinnerton-Dyer 랭크 추측 증명 원고를 공개했다. 독립 검증은 아직 보고되지 않았다.</li>
+<li>Prime Intellect의 오픈 웨이트 모델 INTELLECT-4(284B MoE, MIT)는 12-18에 공개됐다. 이전 다이제스트에서 다루지 않아 이번에 다룬다. 평균 점수 54.3%를 기록했다.</li>
+<li>NVIDIA의 Nemotron-Labs Cascade-3-30B-A3B도 12-18에 공개됐고 이전 다이제스트에서 다루지 않았다. Terminal Bench 2.1에서 85.3점을 받았다.</li>
+<li>오픈소스: Google이 코딩 에이전트 토큰 사용을 줄이는 SpannerCG를 공개했다. OpenCode v2.6.5·v2.6.6이 나왔다. llama.cpp는 Vulkan MoE 융합 커널을 추가했다.</li>
+<li>커뮤니티: Anthropic의 사전학습 연구 차단 발표 이후 MITNC 라이선스와 Opus 5.5 생물학 코드 거부 사례가 HN에서 큰 반응을 얻었다.</li>
+</ul>
+
+<h2 style="font-size:17px;border-bottom:1px solid #999;padding-bottom:4px;margin-top:22px;">기술 (모델·오픈소스·논문)</h2>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">1. <a href="https://github.com/openai/math" style="color:#0b57d0;text-decoration:none;">OpenAI — 내부 모델이 작성한 Birch–Swinnerton-Dyer 랭크 추측 증명 원고 공개</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: OpenAI (GitHub openai/math) | <a href="https://news.ycombinator.com/item?id=50972208" style="color:#555;">HN 373점 · 댓글 224개</a> | <a href="https://news.ycombinator.com/item?id=50972351" style="color:#555;">HN 86점 · 댓글 1개</a> | <a href="https://www.alphaxiv.org/abs/2612.birch-and-swinnerton-dyer-rank-conjecture" style="color:#555;">alphaXiv</a> | GitHub 별 21,795개</p>
+<p style="margin:0 0 6px;">OpenAI는 12월 19일 openai/math 저장소에 원고 4편을 추가했다. 원고는 이름이 공개되지 않은 내부 모델이 작성했다. 첫 원고는 유리수체 위의 모든 타원곡선에서 랭크 추측이 성립한다는 증명을 주장한다. 이 추측은 Clay 밀레니엄 문제인 Birch–Swinnerton-Dyer 추측의 일부다. 나머지 원고는 이 곡선과 대칭곱에 대한 리만 가설, 수체 위 아벨 다양체의 Tate–Shafarevich 군 유한성을 다룬다. 저장소는 랭크 결과가 일반적으로 최고차 계수를 결정하지 않는다고 밝힌다. 저장소 전체에서 주요 결과의 약 42%가 Lean으로 형식화됐다. 독립 검증 결과는 출처에 없음.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>의미:</strong> AI 모델이 밀레니엄 문제 수준의 증명을 주장했다. 주장의 가치는 수학계의 검증 결과에 달려 있다.</p>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">2. <a href="https://huggingface.co/PrimeIntellect/INTELLECT-4" style="color:#0b57d0;text-decoration:none;">Prime Intellect INTELLECT-4 — 장기 에이전트 작업용 284B 오픈 웨이트 MoE 모델 (12-18 공개, 이전 다이제스트 미포함)</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: Prime Intellect (Hugging Face) | HF 공개 2026-12-18 13:49 KST | <a href="https://news.ycombinator.com/item?id=50972132" style="color:#555;">HN 2점 · 댓글 0개</a> | HF 좋아요 95 | <a href="https://www.primeintellect.ai/blog/intellect-4" style="color:#555;">블로그</a></p>
+<p style="margin:0 0 6px;">INTELLECT-4는 전체 284B, 활성 13B 파라미터의 MoE 모델이다. DeepSeek-V4-Flash-Base를 사후학습했다. 라이선스는 MIT다. 컨텍스트 길이는 1M 토큰이다. 텍스트만 입력받는다. 모델은 유지되는 Python 커널에서 코드를 작성하고, 도구를 호출하고, 하위 에이전트에 작업을 맡기고, 자기 컨텍스트를 압축한다. 모델 카드의 평균 점수는 54.3%다. DeepSWE 1.1에서 58.0점을 받았다. 비교 점수는 GLM-5.3 Flash 63.7, DS-V4 Flash-0731 54.4, Inkling 2 Small 72.1이다. Terminal-Bench 2.1에서 81.0점을 받았다. 비교 점수는 GLM-5.3 Flash 84.3, DS-V4 Flash-0731 82.7이다. APEX-Agents 1.1 pass@1에서 64.3점을 받았다. 비교 점수는 GLM-5.3 Flash 52.8, DS-V4 Flash-0731 55.3이다. 비교 모델은 서로 다른 상용 하네스에서 실행됐다. API 가격은 출처에 없음. 로컬 실행은 가능하다. 모델 카드는 vLLM nightly와 텐서 병렬 4를 사용하는 서빙 명령을 제시한다.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>의미:</strong> MIT 라이선스의 대형 오픈 모델이 장기 에이전트 작업에 맞춰 학습됐다. 코딩 점수는 비교 모델보다 낮고, 에이전트 작업 점수는 일부 비교 모델보다 높다.</p>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">3. <a href="https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B" style="color:#0b57d0;text-decoration:none;">NVIDIA Nemotron-Labs Cascade-3-30B-A3B — 에이전트 코딩용 30B MoE 모델 (12-18 공개, 이전 다이제스트 미포함)</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: NVIDIA (Hugging Face) | HF 공개 2026-12-18 14:31 KST | HF 좋아요 416 | <a href="https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/" style="color:#555;">블로그</a></p>
+<p style="margin:0 0 6px;">Cascade-3는 전체 약 30B(31,577,937,344), 활성 약 3B 파라미터의 MoE 모델이다. Nemotron-3-Nano-30B-A3B-Base에서 사후학습했다. 라이선스는 OpenMDW 1.1이다. 설정상 컨텍스트 한도는 1,048,576 토큰이다. SWE Verified에서 75.7점을 받았다. 비교 점수는 Muse Glimmer-30B 76.0, Inkling2 Mini 79.2다. Terminal Bench 2.1에서 85.3점을 받았다. 비교 점수는 Qwen4 35B-A3B 85.7, Qwen3.8 27B 73.0이다. DeepSWE v1.1에서 55.4점을 받았다. 비교 점수는 Qwen4 35B-A3B 61.8, Inkling2 Mini 48.2다. NL2Repo에서 55.6점을 받았다. Qwen4 35B-A3B는 51.7점이었다. API 가격은 출처에 없음. 로컬 실행은 가능하다. 모델 카드는 GPU 1장 vLLM 서빙 명령을 제시한다. 테스트 하드웨어로 H100, H200, GB200을 적었다.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>의미:</strong> 활성 3B 모델이 터미널·저장소 작업에서 비슷한 크기의 오픈 모델과 경쟁한다. GPU 1장으로 코딩 에이전트를 운영하는 선택지가 늘었다.</p>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">4. <a href="https://github.com/cloudspannerecosystem/spannercg" style="color:#0b57d0;text-decoration:none;">Google SpannerCG — 코딩 에이전트 토큰 사용을 줄이는 오픈소스 코드 그래프·MCP 도구</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: Google Cloud 블로그 (2026-12-19) | <a href="https://news.ycombinator.com/item?id=50967147" style="color:#555;">HN 110점 · 댓글 31개</a> | GitHub 별 327개</p>
+<p style="margin:0 0 6px;">SpannerCG는 저장소의 코드 그래프를 Spanner에 만들고 MCP로 코딩 에이전트에 제공하는 도구다. Claude Code, Google Antigravity, OpenAI Codex용 플러그인이 있다. Google은 큰 다중 파일 저장소 벤치마크에서 토큰을 최대 50% 적게 쓰고 도구 호출을 최대 65% 적게 했다고 밝혔다. 소스 파일은 사용자 환경에 남고 그래프 메타데이터만 Spanner에 저장된다. 성숙도: GitHub 별 327개, 라이선스 MIT, 마지막 커밋 2026-12-18 02:06 KST.</p>
+<p style="margin:0 0 6px;"><strong>판정:</strong> 지켜볼 만함. 토큰 절감 수치는 Google 자체 벤치마크이고, 공유 저장소로 Spanner를 사용한다. 로컬 배포는 Spanner Omni로 가능하다.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>의미:</strong> 큰 코드베이스에서 에이전트가 코드 검색에 쓰는 토큰을 줄이는 방법이다. 사내 코딩 에이전트 비용 관리에 참고할 수 있다.</p>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">5. <a href="https://github.com/anomalyco/opencode/releases" style="color:#0b57d0;text-decoration:none;">OpenCode v2.6.5·v2.6.6 — Gemini Helium 기본 설정, 웹·원격 서버 GUI 플러그인</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: OpenCode (GitHub 릴리스) | <a href="https://github.com/anomalyco/opencode/releases/tag/v2.6.5" style="color:#555;">v2.6.5</a> | <a href="https://github.com/anomalyco/opencode/releases/tag/v2.6.6" style="color:#555;">v2.6.6</a> | GitHub 별 234,792개</p>
+<p style="margin:0 0 6px;">v2.6.5(12-20 06:22 KST)는 Google AI 플랜의 새 세션과 TUI 로그인에서 Gemini Helium을 high 노력 수준으로 기본 선택한다. 프롬프트 전송·줄바꿈 단축키를 바꿀 수 있다. 빈 정지 응답 뒤에도 모델 실행을 계속한다. v2.6.6(12-20 16:28 KST)은 실험 기능인 GUI 플러그인을 OpenCode Web과 Desktop의 원격 서버에서 실행한다. 성숙도: GitHub 별 234,792개, 라이선스 MIT, 마지막 푸시 2026-12-21 07:59 KST.</p>
+<p style="margin:0 0 6px;"><strong>판정:</strong> 써볼 만함. 이미 널리 쓰이는 도구의 정기 업데이트다. 변경은 작지만 안정적이다.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>의미:</strong> OpenCode 사용자가 Google 모델 기본값 변경을 알아야 한다.</p>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">6. <a href="https://github.com/ggml-org/llama.cpp/releases" style="color:#0b57d0;text-decoration:none;">llama.cpp — Vulkan MoE 융합 커널, Metal TQ1_0 삼진 행렬곱 추가</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: ggml-org/llama.cpp (GitHub 릴리스) | <a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13522" style="color:#555;">b13522</a> | <a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13542" style="color:#555;">b13542</a> | GitHub 별 140,004개</p>
+<p style="margin:0 0 6px;">b13522(12-20 02:18 KST)는 Vulkan에 MoE 전문가 융합 커널을 추가했다. gate+up 계산과 down+전문가 합산을 합친다. b13521은 Vulkan 명령 버퍼를 기록하고 재사용한다. b13542(12-20 20:29 KST)는 Metal에 TQ1_0 삼진 행렬곱을 추가했다. b13518은 NemoChonk의 recurrent rollback을 켰다. 성숙도: GitHub 별 140,004개, 마지막 푸시 2026-12-21.</p>
+<p style="margin:0 0 6px;"><strong>판정:</strong> 써볼 만함. 로컬 추론의 기본 도구다. 이번 변경은 백엔드별 성능 개선이다.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>의미:</strong> Vulkan과 Metal 사용자의 MoE·삼진 모델 실행 경로가 개선됐다. 속도 향상 수치는 릴리스 노트에 없음.</p>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">7. <a href="https://github.com/manifold-security/chicane" style="color:#0b57d0;text-decoration:none;">Manifold Chicane — AI 공격 에이전트를 미끼로 유도하는 오픈소스 리버스 프록시</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: Manifold 블로그 (2026-12-17) | <a href="https://news.ycombinator.com/item?id=50967788" style="color:#555;">HN 90점 · 댓글 9개</a> | GitHub 별 162개</p>
+<p style="margin:0 0 6px;">Chicane은 웹 애플리케이션 앞에 두는 Go 리버스 프록시다. 규칙에 따라 자동 스캐너와 AI 공격 에이전트에게 미끼 파일, 가짜 자격 증명, 모의 쓰기 응답을 준다. 일반 사용자 요청은 그대로 통과한다. 요청 경로에서 LLM을 쓰지 않는다. 성숙도: GitHub 별 162개, 라이선스 Apache-2.0, 저장소 생성 2026-12-17, 마지막 커밋 2026-12-20 23:46 KST.</p>
+<p style="margin:0 0 6px;"><strong>판정:</strong> 지켜볼 만함. 초기 공개이고 별 수가 적다. Docker Compose로 시험할 수 있다.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>의미:</strong> 차단 응답은 에이전트에게 실패를 알려 준다. 미끼 응답은 에이전트의 시간과 토큰을 쓰게 한다.</p>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">8. <a href="https://github.com/xibe-ai/xibe" style="color:#0b57d0;text-decoration:none;">Xibe — 47ms에 시작하고 유휴 메모리 21MB를 쓰는 C++ 코딩 에이전트</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: GitHub | <a href="https://news.ycombinator.com/item?id=50973935" style="color:#555;">HN 5점 · 댓글 0개</a> | GitHub 별 576개</p>
+<p style="margin:0 0 6px;">Xibe는 C++26으로 작성한 터미널 코딩 에이전트다. 하나의 정적 바이너리로 배포한다. 제작자 측정에서 입력 준비까지 47ms, 유휴 메모리 21MB, 디스크 23MB를 기록했다. 같은 측정에서 Claude Code는 635ms·152MB, opencode는 5.2초·651MB였다. Claude, ChatGPT, Copilot, Kimi 구독이나 API 키, Ollama 로컬 모델을 쓸 수 있다. 성숙도: GitHub 별 576개, 라이선스 MIT, 최신 릴리스 v0.9.82(2026-12-20 21:58 KST).</p>
+<p style="margin:0 0 6px;"><strong>판정:</strong> 지켜볼 만함. 가볍지만 HN 반응이 작고 0.9.x 버전이다. 성능 수치는 제작자 측정이다.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>의미:</strong> 느린 PC나 원격 서버에서 가벼운 코딩 에이전트가 필요할 때 대안이 될 수 있다.</p>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">9. <a href="https://github.com/Sudhendra/pretrain-index" style="color:#0b57d0;text-decoration:none;">pretrain-index — 사전학습 기법 354개를 정리한 에이전트용 지식 베이스</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: GitHub | GitHub 별 738개</p>
+<p style="margin:0 0 6px;">pretrain-index는 파운데이션 모델 사전학습 기법을 Markdown으로 정리한 색인이다. 기법 명세 354개, 관계 연결 1,450개, 프런티어 연구소 자료 24개를 담았다. 1차 출처 1,104개를 검증했다고 밝힌다. REST API와 원격 MCP를 제공한다. 성숙도: GitHub 별 738개, 라이선스 NOASSERTION(표준 식별자 없음), 저장소 생성 2026-12-20 06:14 KST, 최신 릴리스 v0.5.0(2026-12-20 23:14 KST).</p>
+<p style="margin:0 0 6px;"><strong>판정:</strong> 지켜볼 만함. 하루 만에 별 738개를 받았지만 라이선스가 명확하지 않다.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>의미:</strong> 사전학습 기법을 에이전트가 찾기 쉬운 형태로 모았다. 모델 학습 조사에 참고 자료가 될 수 있다.</p>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">10. <a href="https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html" style="color:#0b57d0;text-decoration:none;">Don't pay Claude API rates — 작업당 비용과 지능 지수 비교</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: lukasschwab.me 블로그 (2026-12-15 게시) | <a href="https://news.ycombinator.com/item?id=50971112" style="color:#555;">HN 949점 · 댓글 428개</a></p>
+<p style="margin:0 0 6px;">글쓴이는 Artificial Analysis Intelligence Index와 평가 비용을 작업당 비용으로 바꿔 비교했다. Claude Fable 5.2만 비용-지능 경계선에 있다고 분석했다. Fable 5.2는 GPT-6.3 Astra보다 지능 점수 0.74점이 높고 가격은 4.3배라고 적었다. 두 모델의 토큰 가격은 입력 100만 토큰당 8달러, 출력 100만 토큰당 40달러로 같다. 차이는 작업당 토큰 사용량에서 나온다고 설명했다. Sonnet 5.5(high) 대신 GPT-6.2 Sol(max)을 쓰면 지능 점수 20점이 높고 비용은 38% 낮다고 적었다.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>의미:</strong> 토큰 단가가 같아도 작업당 비용은 다를 수 있다. API 모델을 고를 때 작업당 비용을 비교할 필요가 있다.</p>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">11. <a href="https://github.com/zhu-j-faceonlive/Chotu-TTS" style="color:#0b57d0;text-decoration:none;">Chotu-TTS — 0.99MB 스트리밍 영어 음성 합성 모델</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: GitHub | GitHub 별 73개 | <a href="https://huggingface.co/Zhu-FaceOnLive/Chotu-TTS-v0.3" style="color:#555;">HF 모델</a></p>
+<p style="margin:0 0 6px;">Chotu-TTS는 보코더를 포함한 전체가 0.99MB ONNX 파일인 영어 TTS 모델이다. GPU가 필요 없다. 제작자는 CPU 코어 1개에서 실시간보다 약 100배 빠르다고 밝힌다. 텍스트를 단어 단위로 넣으면 오디오를 조각 단위로 낸다. 음성 8개를 섞을 수 있다. 성숙도: GitHub 별 73개, 라이선스 Apache-2.0, 저장소 생성 2026-12-20 16:33 KST.</p>
+<p style="margin:0 0 6px;"><strong>판정:</strong> 지켜볼 만함. 매우 작지만 공개 직후이고 음질 비교 수치는 출처에 없음.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>의미:</strong> 브라우저나 엣지 장치의 오프라인 음성 에이전트에 쓸 수 있는 작은 모델이다.</p>
+
+<h2 style="font-size:17px;border-bottom:1px solid #999;padding-bottom:4px;margin-top:22px;">기업·정책·사회</h2>
+<ol start="12">
+<li style="margin-bottom:8px;"><a href="https://github.com/the-shop/mitnc" style="color:#0b57d0;text-decoration:none;">MIT + NO CLAUDE License (MITNC-1.0)</a> (GitHub · <a href="https://news.ycombinator.com/item?id=50966598" style="color:#555;">HN 2,071점 · 댓글 499개</a> · GitHub 별 11,845개) — Anthropic을 제외한 모두에게 MIT 방식 권한을 주는 라이선스다. Anthropic의 사전학습 연구 차단 발표에 대한 대응으로 나왔다.</li>
+<li style="margin-bottom:8px;"><a href="https://news.ycombinator.com/item?id=50968353" style="color:#0b57d0;text-decoration:none;">Tell HN: Opus 5.5가 생물학 관련 코드 작업을 거부</a> (HN 1,804점 · 댓글 538개) — 한 생물의학 박사후 연구원은 Opus 5.5가 혈액 세포 분석용 딥러닝 코드 작업을 거부한다고 썼다.</li>
+<li style="margin-bottom:8px;"><a href="https://www.daniellitt.com/research-preview/" style="color:#0b57d0;text-decoration:none;">Claudn't — 모든 요청을 거부하는 챗봇</a> (Daniel Litt · <a href="https://news.ycombinator.com/item?id=50972693" style="color:#555;">HN 382점 · 댓글 72개</a>) — Claude 인터페이스를 흉내 내고 모든 요청을 거부하는 풍자 웹페이지다.</li>
+<li style="margin-bottom:8px;"><a href="https://dumpclaude.com/" style="color:#0b57d0;text-decoration:none;">Cancel Claude and Keep AI Research Open</a> (<a href="https://news.ycombinator.com/item?id=50970379" style="color:#555;">HN 275점 · 댓글 63개</a>) — Anthropic의 연구 제한에 반대해 Claude 구독 해지를 촉구하는 사이트다. Yann LeCun도 <a href="https://news.ycombinator.com/item?id=50968602" style="color:#555;">"It's Time to Declaude"</a>(HN 189점)를 게시했다.</li>
+</ol>
+
+<h2 style="font-size:17px;border-bottom:1px solid #999;padding-bottom:4px;margin-top:22px;">각주</h2>
+<ul>
+<li>INTELLECT-4와 Nemotron-Labs Cascade-3는 2026-12-18에 공개됐다. 2026-12-18·2026-12-19 다이제스트에는 포함되지 않았다.</li>
+<li><a href="https://compute.cheap/models/deepseek-v4-1-flash" style="color:#0b57d0;">Compute Cheap의 DeepSeek V4.1 1214 Flash API</a> (<a href="https://news.ycombinator.com/item?id=50972876" style="color:#555;">HN 467점 · 댓글 224개</a>) — 검열 해제 모델 API 판매 페이지다. 광고성으로 판단해 제외했다.</li>
+<li>Reddit r/LocalLLaMA와 r/MachineLearning은 HTTP 403으로 수집하지 못했다.</li>
+</ul>
+
+<h2 style="font-size:17px;border-bottom:1px solid #999;padding-bottom:4px;margin-top:22px;">AFTER (2026-12-20 24:00 KST 이후)</h2>
+<ul>
+<li><a href="https://github.com/LEXUGE/robotic" style="color:#0b57d0;">Block Anthropic traffic from your websites</a> (<a href="https://news.ycombinator.com/item?id=50976255" style="color:#555;">HN 1,314점 · 댓글 565개</a>, 12-20 21:37 KST) — Anthropic 네트워크를 차단하는 규칙을 만드는 저장소다. 현재 README는 "Removed"로 표시된다.</li>
+<li><a href="https://github.com/deepseek-ai/3fs" style="color:#0b57d0;">3FS: High Performance Distributed Filesystem</a> (<a href="https://news.ycombinator.com/item?id=50979897" style="color:#555;">HN 221점 · 댓글 45개</a>, 12-21 03:22 KST) — DeepSeek의 AI 학습·추론용 분산 파일 시스템이다. GitHub 별 11,154개, MIT.</li>
+<li><a href="https://geohot.github.io//blog/jekyll/update/2026/12/20/its-already-too-late.html" style="color:#0b57d0;">It's already too late</a> (<a href="https://news.ycombinator.com/item?id=50978627" style="color:#555;">HN 652점 · 댓글 633개</a>, 12-21 01:41 KST)</li>
+</ul>
+</div></body></html>
