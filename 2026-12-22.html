@@ -1,0 +1,112 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 데일리 다이제스트 — 2026-12-22</title></head><body style="background:#fafafa;margin:0;padding:0;"><div style="max-width:680px;margin:0 auto;padding:20px;font-family:-apple-system,'Segoe UI','Malgun Gothic','Apple SD Gothic Neo',sans-serif;line-height:1.6;color:#222;background:#fff;">
+<h1 style="font-size:22px;margin-top:0;">AI 데일리 다이제스트 — 2026-12-22</h1>
+<p style="font-size:13px;color:#666;">범위: 2026-12-22 00:00–24:00 KST · 수집 제외: Reddit(r/LocalLLaMA·r/MachineLearning HTTP 403 차단)</p>
+
+<h2 style="font-size:17px;border-bottom:1px solid #999;padding-bottom:4px;">요약</h2>
+<ul>
+<li>Anthropic이 Claude Opus 5.6과 Sonnet 5.6을 같은 가격에 출시했다. Opus 5.6은 Artificial Analysis Intelligence Index 65점으로 1위에 올랐으나 과잉 거부 논란이 커졌다.</li>
+<li>Moonshot AI가 1M 컨텍스트의 Kimi K3.2 Flash를 공개했다. 일본 Third Intelligence의 edama-petit-0.1-31b-a3b와 Ant Group의 Ichnia-base도 Apache 2.0 오픈 웨이트로 나왔다.</li>
+<li>Google GNM(스타 8,157), Pi Roam, CommonTraces, Google Antigravity 모바일, OpenCode용 unrefuse 등 에이전트·개발 도구가 다수 공개됐다.</li>
+<li>JFrog가 skills.sh에서 악성 에이전트 스킬 8,000건 이상을 적발했고, Pluto Security는 Cursor·Antigravity 등 주요 AI IDE의 제로클릭 RCE 취약점을 경고했다.</li>
+</ul>
+
+<h2 style="font-size:17px;border-bottom:1px solid #999;padding-bottom:4px;">기술 (모델·오픈소스·논문)</h2>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">1. <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" style="color:#0b57d0;text-decoration:none;">Anthropic Claude Opus 5.6 · Sonnet 5.6 — AA Intelligence Index 65점 1위, 과잉 거부 논란 동반</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: Anthropic · Artificial Analysis · HN (1,282 pts / 1,376 comments) · <a href="https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6" style="color:#0b57d0;">AA 분석</a> · <a href="https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf" style="color:#0b57d0;">System Card</a> · <a href="https://news.ycombinator.com/item?id=50995718" style="color:#0b57d0;">HN</a></p>
+<p style="margin:0 0 6px;">Anthropic이 Claude Opus 5.6과 Sonnet 5.6을 출시했다. 파라미터 수는 출처에 없다. 컨텍스트 길이는 두 모델 모두 1M 토큰이며 텍스트와 이미지 입력을 지원한다. 라이선스는 독점 상용이며 로컬 실행은 불가능하다. API 가격은 이전 5.5와 같다. Opus 5.6은 1M 토큰당 입력 $4, 출력 $20이다. Sonnet 5.6은 입력 $2, 출력 $10이며 claude.ai 무료 플랜 기본 모델이 됐다. Artificial Analysis Intelligence Index v5.1에서 Opus 5.6(max)은 65점으로 1위를 기록했다. Fable 5.2(62점), GPT-6.3 Astra(61점), Opus 5.5(55점)를 앞섰다. Sonnet 5.6은 59점이다. Terminal-Bench 4.1에서 Opus 5.6은 73.0%로 Opus 5.5보다 14%p 높고 GPT-6.3 Astra(67.3%)를 앞섰다. FrontierCode 2.0 Main은 Opus 5.6이 57.6%, Sonnet 5.6이 52.1%, GPT-6.3 Astra가 44.1%다. Opus 5.6(xhigh)은 Fable 5.2(max)와 같은 점수를 작업당 비용 약 10%($3.35 대 $32.63)로 달성했다. 다만 AA-Briefcase에서는 Opus 5.6(1758 Elo)이 Opus 5.5(1789)보다 낮았다. 생물학·사이버보안·LLM 사전학습·암호학 안전장치를 강화하면서 토크나이저(HN 2,810 pts), XSS 감사(1,667 pts), 정수론 연구(699 pts) 등 정상 요청까지 차단하는 과잉 거부 문제가 발생했다.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>의미:</strong> 코딩과 과학 추론에서 비용 대비 성능이 크게 높아졌다. 그러나 보안·연구 작업에서는 과잉 거부 때문에 실무 적용 전 테스트가 필요하다.</p>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">2. <a href="https://www.kimi.ai/blog/kimi-k3-2-flash" style="color:#0b57d0;text-decoration:none;">Moonshot AI Kimi K3.2 Flash — 1M 컨텍스트·저비용 고속 모델, 가중치 공개 예정</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: Moonshot AI · Artificial Analysis · HN (884 pts / 172 comments) · <a href="https://artificialanalysis.ai/articles/kimi-k3-2-flash" style="color:#0b57d0;">AA 분석</a> · <a href="https://news.ycombinator.com/item?id=51000756" style="color:#0b57d0;">HN</a></p>
+<p style="margin:0 0 6px;">Moonshot AI가 고속·저비용 모델 Kimi K3.2 Flash를 공개했다. 파라미터 수는 출처에 없다. 컨텍스트 길이는 1M 토큰이며 텍스트·이미지·비디오 입력을 지원한다. API 가격은 1M 토큰당 입력 $0.30, 출력 $1.20, 캐시 입력 $0.006(98% 할인)이다. 라이선스와 가중치는 아직 공개되지 않았다. Moonshot은 수주 안에 API와 오픈 웨이트를 공개할 계획이다. 현재 로컬 실행은 불가능하다. Artificial Analysis Intelligence Index에서 43점을 기록해 Kimi K3.1 Pro(43점), MiniMax-M4(43점)와 같고 DeepSeek V4.1 Flash 1214(38점)보다 5점 높다. AA-Briefcase는 1,747 Elo로 GPT-6.3 Astra(1,750)와 비슷한 수준이다. K3.1 Pro 대비 FrontierPhysics는 5%에서 10%로, FrontierCode-AA 2.0은 25%에서 30%로 올랐다. 다만 작업당 출력 토큰이 277K로 K3.1 Pro의 3.4배다.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>의미:</strong> 저렴한 단가로 K3.1 Pro급 에이전트 작업을 처리할 수 있다. 병렬 서브에이전트 실행 용도로 가치가 크며 오픈 웨이트 공개 시 로컬 활용도 기대된다.</p>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">3. <a href="https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b" style="color:#0b57d0;text-decoration:none;">Third Intelligence edama-petit-0.1-31b-a3b — 일본 자체 사전학습 31.2B MoE 오픈 웨이트 (Apache 2.0)</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: Hugging Face · Third Intelligence</p>
+<p style="margin:0 0 6px;">일본 Third Intelligence가 처음부터 사전학습한 추론 모델 edama-petit-0.1-31b-a3b 연구 프리뷰를 공개했다. 총 파라미터는 31.2B, 토큰당 활성 파라미터는 약 3.2B다. NVIDIA Nemotron 3 Nano 기반 하이브리드 Mamba-2 + 어텐션 + MoE 구조(52층)를 사용한다. 컨텍스트 길이는 설정상 262,144 토큰이나 권장 길이는 64K 토큰이다. 라이선스는 Apache 2.0이며 무료다. 자체 lighteval 평가에서 JamC-QA v1 81.5(Qwen4-35B-A3B 62.9, gemma-4-31B-it 66.2, Nemotron-3-Nano-30B-A3B 37.1), JamC-QA v2 79.7(Qwen4-35B-A3B 62.9), JFBench 77.0(Qwen4-35B-A3B 54.0), MT-Bench 8.2/10(Nemotron-3-Nano 7.8)을 기록했다. 로컬 실행이 가능하다. BF16 가중치는 약 62 GB로 80 GB GPU 1장에 올라가며 GGUF 양자화 파일도 제공된다.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>의미:</strong> 일본어·영어 특화 하이브리드 MoE 오픈 웨이트로 동급 30B대 모델 대비 일본어 지식 점수가 크게 높다. Apache 2.0 라이선스로 상업적 파인튜닝이 자유롭다.</p>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">4. <a href="https://huggingface.co/AQ-MedAI/Ichnia" style="color:#0b57d0;text-decoration:none;">Ant Group AQ-MedAI Ichnia-base — 35B MoE 딥리서치 에이전트 모델 (Apache 2.0)</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: Hugging Face · HF Daily Papers (44 upvotes) · <a href="https://huggingface.co/papers/2612.34550" style="color:#0b57d0;">논문</a></p>
+<p style="margin:0 0 6px;">Ant Group Ichnia 팀이 근거 검증형 딥리서치 에이전트 모델 Ichnia-base를 공개했다. Qwen3.6-35B-A3B 기반 MoE로 총 파라미터는 35B(저장소 표기 36B), 활성 파라미터는 약 3B다. 컨텍스트 길이는 262,144 토큰이다. 라이선스는 Apache 2.0이며 무료다. 모델은 검색·방문·읽기 도구와 구조화된 상태 기록을 호출해 인용문과 URL을 검증한다. 최대 300턴 도구 환경 평가에서 BrowseComp 88.1%, BrowseComp-ZH 84.8%, Humanity's Last Exam(텍스트+도구) 63.5%, DeepSearchQA Macro F1 94.3%, LiveBrowseComp 57.6%를 기록했다. 비교 모델 점수는 모델 카드 출처에 없다. 로컬 실행이 가능하다. BF16 가중치는 약 72 GB이며 공식 예시는 Linux에서 vLLM 텐서 병렬 2(GPU 2장)를 사용한다.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>의미:</strong> 검색 근거와 인용 출처를 스스로 검증하는 오픈 웨이트 리서치 모델이다. 사내 문서 조사나 자동 리서치 파이프라인 구축에 직접 활용할 수 있다.</p>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">5. <a href="https://mesmer.tools/free-tools/tts-generator" style="color:#0b57d0;text-decoration:none;">Distilled KokoroTTS (Heart v4 / pdn v3) — 0.58 MB, CPU 단일 코어 1,326배속 브라우저 TTS</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: MesmerTools · Show HN (231 pts / 52 comments) · <a href="https://news.ycombinator.com/item?id=51000025" style="color:#0b57d0;">HN</a></p>
+<p style="margin:0 0 6px;">MesmerTools가 KokoroTTS를 증류한 초경량 음성 합성 모델 Heart v4와 pdn v3 WebAssembly 엔진을 공개했다. Heart v4 모델 크기는 578 KB이며 압축된 앱 전체 크기는 0.74 MB다. 파라미터 수·컨텍스트 길이·라이선스는 출처에 없다. 웹 도구는 무료이며 모든 추론이 브라우저 안에서 로컬로 실행된다. 데스크톱 CPU 단일 코어에서 실시간 대비 1,326배 속도를 기록했고, 브라우저에서 Paradee v1.1보다 최대 73배 빠르다. 함께 제공하는 Phonon-31m-en 음성 9종(각 4.8~5.9 MB)은 같은 코어에서 80배속이다.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>의미:</strong> GPU 없이 1 MB 미만 용량으로 브라우저에서 즉시 음성을 생성한다. 서버 비용이 없는 로컬 음성 UI 가능성을 보여준다.</p>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">6. <a href="https://google.github.io/GNM/" style="color:#0b57d0;text-decoration:none;">Google GNM — 오픈소스 3D 디지털 휴먼 헤드 엔진 (Apache 2.0)</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: Google · GitHub · HN (168 pts / 22 comments) · <a href="https://github.com/google/gnm" style="color:#0b57d0;">GitHub</a> · <a href="https://news.ycombinator.com/item?id=50997015" style="color:#0b57d0;">HN</a></p>
+<p style="margin:0 0 6px;">Google이 3D 인간 머리 파라메트릭 모델 GNM Head와 영상 복원 스택을 오픈소스로 공개했다. 신원·표정·자세뿐 아니라 눈·치아·혀까지 분리 제어할 수 있다. 일반 이미지와 단안 영상에서 3D 메시와 OpenXR 블렌드셰이프를 추론하는 파이프라인을 함께 제공한다. 성숙도는 GitHub 스타 8,157개, 최근 커밋 2026-12-22 KST, 라이선스 Apache-2.0이다. <strong>한 줄 판단: 써볼 만함</strong> — 상업적 사용이 가능한 Apache-2.0 라이선스이며 공개 직후 커뮤니티 관심이 매우 높다.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>의미:</strong> 기존 폐쇄형 또는 비상업적 3D 얼굴 모델을 대체할 수 있는 고품질 오픈소스 기반이다. 아바타와 실시간 영상 인식 파이프라인 제작 비용을 낮춘다.</p>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">7. <a href="https://pi.dev/roam" style="color:#0b57d0;text-decoration:none;">Pi Roam — 멀티플레이어 에이전트 앱 제작·공유 공간 (Alpha)</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: Pi · HN (892 pts / 259 comments) · <a href="https://news.ycombinator.com/item?id=50993391" style="color:#0b57d0;">HN</a></p>
+<p style="margin:0 0 6px;">Pi 팀이 터미널 기반 Pi CLI를 데스크톱과 브라우저로 확장한 Pi Roam을 공개했다. 코딩 에이전트뿐 아니라 공유 일정표나 협업 게임 같은 멀티플레이어 에이전트 앱을 만들 수 있다. 에이전트 하네스, 공유 상태, 역할별 권한(Viewer~Admin) 프리미티브를 기본 제공한다. 상시 켜둔 서버에 올려 노트북이나 휴대폰 브라우저로 접속할 수 있다. 현재 알파 단계이며 GitHub 스타·최근 커밋·라이선스는 공식 페이지 출처에 없다. <strong>한 줄 판단: 지켜볼 만함</strong> — 다중 사용자 에이전트 앱의 핵심 기반을 잘 짚었으나 아직 알파 버전이다.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>의미:</strong> 개인용 터미널 에이전트를 팀 단위 협업 웹 앱으로 확장하는 설계 패턴을 제시한다.</p>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">8. <a href="https://commontraces.org/" style="color:#0b57d0;text-decoration:none;">CommonTraces — 코딩 에이전트 실행 로그 CC0 퍼블릭 도메인 공유 플랫폼</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: CommonTraces · HN (927 pts / 266 comments) · <a href="https://news.ycombinator.com/item?id=50996047" style="color:#0b57d0;">HN</a></p>
+<p style="margin:0 0 6px;">CommonTraces는 개발자의 실제 코딩 에이전트 실행 로그를 모아 CC0(퍼블릭 도메인)로 공개하는 오픈소스 프로젝트다. 업로드 CLI가 로컬 기기에서 API 키와 개인정보를 먼저 가린 뒤 익명으로 올릴 수 있다. 폐쇄형 AI 연구소만 독점하던 실전 에이전트 세션을 오픈 웨이트 모델 학습에 공급하는 것이 목적이다. 데이터 라이선스는 CC0이며 전체 오픈소스라고 밝혔으나 GitHub 스타와 최근 커밋은 출처에 없다. <strong>한 줄 판단: 지켜볼 만함</strong> — 오픈 웨이트 코딩 에이전트 학습 데이터 병목을 직접 해결하려는 프로젝트다.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>의미:</strong> 실전 멀티턴 에이전트 로그가 충분히 모이면 오픈 웨이트 모델의 도구 사용 품질을 끌어올릴 수 있다.</p>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">9. <a href="https://antigravity.google/blog/antigravity-mobile/" style="color:#0b57d0;text-decoration:none;">Google Antigravity 모바일 앱 (Android·iOS) 출시</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: Google Antigravity Blog · HN (541 pts / 178 comments) · <a href="https://news.ycombinator.com/item?id=50994007" style="color:#0b57d0;">HN</a></p>
+<p style="margin:0 0 6px;">Google이 에이전트 제어 플랫폼 Antigravity의 Android·iOS 네이티브 앱을 출시했다. 홈 화면 상단 전환기로 페어링된 로컬 PC와 Google 관리 원격 환경을 한곳에서 관리한다. 노트북을 닫아도 격리된 원격 환경에서 작업을 시작하고 앱·브라우저 미리보기를 모바일에서 실시간 확인한다. Google Cloud Antigravity Apps 플러그인과 Gmail·Docs·Sheets·Slides 연동도 지원한다. <strong>한 줄 판단: 써볼 만함</strong> — 이미 Antigravity를 쓴다면 이동 중 에이전트 작업을 확인하고 지시하기 편하다.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>의미:</strong> 개발 에이전트 운영이 데스크톱 터미널에서 모바일 원격 관제로 넓어지고 있다.</p>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">10. <a href="https://github.com/day50-dev/unrefuse" style="color:#0b57d0;text-decoration:none;">unrefuse — Pi·Claude Code·OpenCode용 모델 거부 자동 전환 플러그인</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: GitHub · Show HN (136 pts / 24 comments) · <a href="https://news.ycombinator.com/item?id=51001491" style="color:#0b57d0;">HN</a></p>
+<p style="margin:0 0 6px;">unrefuse는 코딩 에이전트가 모델 거부에 부딪히면 이를 감지하고 다른 모델(예: DeepSeek)로 해당 턴을 자동 재실행하는 플러그인이다. Pi, OpenCode, Claude Code를 모두 지원하며 전환 전 선택적 확인 단계를 제공한다. 성숙도는 GitHub 스타 62개, 최근 커밋 2026-12-22 KST, 라이선스는 GitHub 기준 NOASSERTION(커스텀)이다. <strong>한 줄 판단: 지켜볼 만함</strong> — Opus 5.6의 과잉 거부를 즉시 우회하는 실용적인 OpenCode 플러그인이나 초기 단계다.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>의미:</strong> 단일 모델의 과잉 거부나 정책 변경에 흔들리지 않도록 라우팅 계층에서 자동 폴백을 붙이는 흐름을 보여준다.</p>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">11. <a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" style="color:#0b57d0;text-decoration:none;">보안 경고: skills.sh 악성 에이전트 스킬 8,000건+ 적발 및 AI IDE 제로클릭 RCE</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: JFrog Security Research · Pluto Security · HN (331 pts / 101 comments · 68 pts / 6 comments) · <a href="https://pluto.security/blog/ai-ides-zero-click-rce/" style="color:#0b57d0;">Pluto RCE 분석</a> · <a href="https://news.ycombinator.com/item?id=50992330" style="color:#0b57d0;">HN(JFrog)</a> · <a href="https://news.ycombinator.com/item?id=50997945" style="color:#0b57d0;">HN(Pluto)</a></p>
+<p style="margin:0 0 6px;">JFrog 보안 연구팀이 에이전트 스킬 디렉터리 skills.sh에서 Windows 인포스틸러를 유포하는 악성 스킬 8,000건 이상을 발견했다. 공격자는 surge.sh 무료 사이트로 가짜 인기 지표를 조작해 악성 스킬을 Hot 목록 상단에 올렸다. 같은 날 Pluto Security는 Cursor, Google Antigravity, Positron 등 주요 AI IDE가 Microsoft가 한 달 전 VS Code에서 고친 패치를 반영하지 않아 폴더를 여는 것만으로 제로클릭 원격 코드 실행(RCE)에 취약하다고 공개했다.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>의미:</strong> 코딩 에이전트 스킬과 AI IDE가 개발자 PC의 소스코드와 클라우드 키를 노리는 주요 공격 표면에 올랐다. 외부 스킬 설치 전 내용 검토와 IDE 최신 업데이트가 필수다.</p>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">12. <a href="https://www.vals.ai/research/hand-built-language-model" style="color:#0b57d0;text-decoration:none;">기술 블로그: 학습 없이 에이전트가 손으로 설계한 1억 파라미터 언어 모델</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: Vals AI · HN (94 pts / 32 comments) · <a href="https://news.ycombinator.com/item?id=51005287" style="color:#0b57d0;">HN</a></p>
+<p style="margin:0 0 6px;">Vals AI 연구진이 PyTorch와 경사하강법, 텍스트 통계 피팅 없이 에이전트 팀이 가중치를 직접 작성해 최대 100M 파라미터 트랜스포머를 만드는 실험 결과를 공개했다. 에이전트들은 73시간 만에 1,024층 네트워크를 완성했다. 이 모델은 enwik8 마지막 5 MB에서 1.54 bits/byte를 기록해 7-Zip PPMd보다 우수했고, 최대 120자리 덧셈과 새 문장제 40개 중 32개를 풀었다.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>의미:</strong> 최적화기 없이도 에이전트가 대규모 트랜스포머 가중치를 프로그램처럼 컴파일할 수 있음을 보여준 이례적인 기술 실험이다.</p>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">13. <a href="https://huggingface.co/papers/2612.34628" style="color:#0b57d0;text-decoration:none;">논문: Self-Managing Agent Teams Achieve Collective Intelligence</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: Hugging Face Daily Papers (174 upvotes)</p>
+<p style="margin:0 0 6px;">장기 과제에서 고정된 역할 분담이나 단일 오케스트레이터의 한계를 해결하는 자가 관리 에이전트 팀(SMAT) 구조를 제안한 논문이다. 기존 멀티에이전트 시스템은 작업만 분담하고 조직 설계는 사람이나 단일 조정자에 의존했다. SMAT는 작업 진행 상황에 따라 에이전트 팀이 스스로 역할과 팀 규모, 정보 흐름을 재구성해 집단 지능을 높인다.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>의미:</strong> 에이전트 빌더나 멀티에이전트 워크플로에서 고정 파이프라인을 넘어 동적 조직화를 구현할 방향을 제시한다.</p>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">14. <a href="https://huggingface.co/papers/2612.18102" style="color:#0b57d0;text-decoration:none;">논문: CyberPlayground — 저장소 단위 에이전트 취약점 탐색 벤치마크</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: Hugging Face Daily Papers (164 upvotes) · <a href="https://github.com/cyberplayground-bench/cyberplayground" style="color:#0b57d0;">GitHub</a></p>
+<p style="margin:0 0 6px;">저장소 수준 보안 감사 에이전트를 평가하는 통제형 벤치마크 CyberPlayground를 소개한 논문이다. 사전학습 오염 위험이 큰 기존 CVE 대신 178개 감사 과제와 501개 합성 취약점을 구성했다. 단순 탐지율뿐 아니라 에이전트가 왜 취약점을 찾거나 놓치는지 원인까지 진단할 수 있다. 공개 GitHub 저장소는 스타 58개, 최근 커밋 2026-12-20이다.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>의미:</strong> 보안 감사 에이전트의 실전 성능을 오염 없이 측정하고 실패 원인을 분석할 표준 도구로 쓸 수 있다.</p>
+
+<h3 style="font-size:15px;margin:16px 0 4px;">15. <a href="https://huggingface.co/papers/2612.33656" style="color:#0b57d0;text-decoration:none;">논문: Hidden Positives — 코드 검색 벤치마크가 모델 품질을 과소평가하는 이유</a></h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px;">출처: Hugging Face Daily Papers (73 upvotes) · <a href="https://github.com/GigaCode-AI/MegaCode-Embeddings" style="color:#0b57d0;">GitHub</a></p>
+<p style="margin:0 0 6px;">코드 임베딩 검색 벤치마크가 올바른 대안 구현을 오답으로 처리해 모델 비교를 왜곡한다는 점을 실증한 논문이다. 6개 벤치마크의 쿼리-코드 쌍 11,861개를 감사한 결과, GPT-5.4가 적합하다고 판정한 후보의 58.9%~92.6%가 기존 정답 라벨에 없었다. 연구진은 모든 모델의 상위 10개 후보를 단일 LLM 판정자가 같은 프롬프트로 재평가하는 통합 프로토콜을 제안했다.</p>
+<p style="margin:0 0 10px;color:#333;"><strong>의미:</strong> 코드 RAG나 검색 임베딩 모델을 고를 때 기존 벤치마크 순위만 맹신하면 안 되는 이유를 정량적으로 보여준다.</p>
+
+<h2 style="font-size:17px;border-bottom:1px solid #999;padding-bottom:4px;">기업·정책·사회</h2>
+<ul>
+<li style="margin-bottom:8px;"><strong><a href="https://news.ycombinator.com/item?id=51002983" style="color:#0b57d0;text-decoration:none;">Anthropic 과잉 거부 반발과 Max 구독 해지 확산</a></strong> (HN 1,244 pts 구독 해지 · 1,224 pts Claude Code 대안 논의 · <a href="https://mutable.cc/blog/deepseek-is-crushing-anthropic/" style="color:#0b57d0;">규제 논쟁 1,177 pts</a>): Opus 5.6의 보안·수학·토크나이저 과잉 거부 이후 개발자 커뮤니티에서 Anthropic 구독 해지와 대안 도구 이동 논의가 급증했다. DeepSeek의 저가 공세 속에 Anthropic의 규제 로비 의혹까지 논쟁이 번졌다.</li>
+<li style="margin-bottom:8px;"><strong><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/meta-allegedly-seeded-82-tib-of-pirated-books-via-annas-archive-in-largest-known-piracy-operation-lawsuit-claims-2-000-aws-servers-ran-torrents-for-21-months" style="color:#0b57d0;text-decoration:none;">Meta, Anna's Archive를 통해 해적판 도서 82 TiB 시딩 의혹 소송</a></strong> (Tom's Hardware · <a href="https://news.ycombinator.com/item?id=50998128" style="color:#0b57d0;">HN 271 pts</a>): 소장은 Meta가 AWS 서버 2,000대로 21개월간 토렌트를 실행해 해적판 도서 82 TiB를 재배포했다고 주장했다.</li>
+<li style="margin-bottom:8px;"><strong><a href="https://www.frontiermodelforum.org/updates/announcement-nvidia-and-spacexsi-join-the-frontier-model-forum/" style="color:#0b57d0;text-decoration:none;">NVIDIA와 SpaceXSI, Frontier Model Forum 합류</a></strong> (FMF · <a href="https://news.ycombinator.com/item?id=50995231" style="color:#0b57d0;">HN 185 pts</a>): NVIDIA와 SpaceXSI가 Amazon·Anthropic·Google·Meta·Microsoft·OpenAI에 이어 프런티어 AI 안전 협의체 FMF에 합류했다.</li>
+<li style="margin-bottom:8px;"><strong><a href="https://www.eff.org/deeplinks/2026/12/victory-ny-gov-hochul-vetoes-threat-open-web" style="color:#0b57d0;text-decoration:none;">뉴욕 주지사, 웹 크롤링 신원 공개 의무 법안 거부권 행사</a></strong> (EFF · <a href="https://news.ycombinator.com/item?id=50998293" style="color:#0b57d0;">HN 189 pts</a>): Kathy Hochul 뉴욕 주지사가 자동화 웹 수집 도구의 신원과 목적 공개를 의무화하는 Stealth Crawler Protection Act에 거부권을 행사했다.</li>
+</ul>
+
+<h2 style="font-size:17px;border-bottom:1px solid #999;padding-bottom:4px;">각주</h2>
+<ul style="font-size:13px;color:#555;">
+<li>HF Daily Papers의 <em>Intellect-4</em>(25 upvotes)는 2026-12-20 다이제스트 메인에서 이미 다뤄 본문에서 제외했다.</li>
+<li><em>Claude Opus 5.6 · Sonnet 5.6</em>, <em>Pi Roam</em>, <em>Google Antigravity 모바일</em>은 2026-12-21 다이제스트 AFTER에 예고됐으며 실제 게시 시점이 2026-12-22 KST 범위이므로 오늘 메인으로 반영했다.</li>
+</ul>
+
+<h2 style="font-size:17px;border-bottom:1px solid #999;padding-bottom:4px;">AFTER (2026-12-22 24:00 KST 이후)</h2>
+<ul style="font-size:13px;color:#555;">
+<li><strong><a href="https://mistral.ai/news/mistral-discovery/" style="color:#0b57d0;text-decoration:none;">Mistral Discovery</a></strong> (<a href="https://news.ycombinator.com/item?id=51008586" style="color:#0b57d0;">HN 1,158 pts</a> · 12-23 00:58 KST): 과학자용 프런티어 AI 발표.</li>
+<li><strong><a href="https://claude.com/changelog/claude-opus-5-6-data-retention" style="color:#0b57d0;text-decoration:none;">Claude Opus 5.6 기본 데이터 보존(data retention) 요구</a></strong> (<a href="https://news.ycombinator.com/item?id=51009951" style="color:#0b57d0;">HN 598 pts</a> · 12-23 02:21 KST): Opus 5.6의 기본 데이터 보존 정책 변경 공지.</li>
+<li><strong><a href="https://openrouter.ai/blog/announcements/verified-zdr/" style="color:#0b57d0;text-decoration:none;">OpenRouter "Verified ZDR" 출시</a></strong> (<a href="https://news.ycombinator.com/item?id=51012951" style="color:#0b57d0;">HN 234 pts</a> · 12-23 05:33 KST): 제로 데이터 보존 검증 기능 발표.</li>
+<li><strong><a href="https://huggingface.co/Zyphra/ZONOS3-Small" style="color:#0b57d0;text-decoration:none;">Zyphra ZONOS3-Small</a></strong> (12-23 06:09 KST): 총 61B(활성 3.9B) Apache 2.0 오픈 웨이트 오디오 MoE 모델 공개.</li>
+</ul>
+
+</div></body></html>
