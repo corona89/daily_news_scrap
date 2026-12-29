@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 데일리 다이제스트 — 2026-12-29</title></head>
+<body style="margin:0;background:#f7f7f5;color:#1f1f1f;font-family:-apple-system,'Segoe UI','Apple SD Gothic Neo','Malgun Gothic',sans-serif;line-height:1.6;">
+<div style="max-width:680px;margin:0 auto;padding:24px 18px;background:#ffffff;">
+<style>a{color:#0b57d0;text-decoration:none}h3{font-size:17px;margin:18px 0 4px}.src{color:#666;font-size:13px;margin:0}.eng,.lnk{font-size:13px;color:#444;margin:4px 0}ol>li{margin-bottom:14px;border-bottom:1px solid #eee;padding-bottom:10px}h2{border-left:4px solid #0b57d0;padding-left:8px;font-size:20px;margin-top:28px}</style>
+
+
+<h1 style="font-size:24px;">AI 데일리 다이제스트 — 2026-12-29</h1>
+<p style="color:#666;font-size:13px;">범위: 2026-12-29 00:00–24:00 KST · 수집 제외: Reddit(r/LocalLLaMA·r/MachineLearning·r/LLM HTTP 403)</p>
+<h2>요약</h2><ul>
+<li>OpenBMB는 실시간으로 보고 들으며 도구를 사용하는 MiniCPM-o 5.5를 공개했다. inclusionAI는 음성 대화 모델 LLaDA3.0-Live를 공개했다.</li>
+<li>GitHub facebookresearch는 음악 분리 모델 Stem Fission을 MIT 라이선스로 공개했다.</li>
+<li>OpenCode v2.7.0은 Code Mode에서 OpenCode API 호출을 지원한다. Diffusers와 Unsloth도 새 버전을 출시했다.</li>
+<li>Google은 테스트 환경에서 Gemini 모델 코드가 유출됐다고 밝혔다.</li>
+</ul>
+<h2>기술 (모델·오픈소스·논문)</h2><ol style="padding-left:22px;">
+<li style="margin-bottom:14px;border-bottom:1px solid #eee;padding-bottom:10px;"><h3 style="font-size:17px;margin:18px 0 4px;"><a href="https://huggingface.co/openbmb/MiniCPM-o-5_5" style="color:#0b57d0;text-decoration:none;">MiniCPM-o 5.5: 실시간으로 보고 들으며 도구를 사용하는 멀티모달 모델</a></h3>
+<p class="src" style="color:#666;font-size:13px;margin:0;">Hugging Face openbmb · GitHub OpenBMB (2026-12-29 공개)</p>
+<p>MiniCPM-o 5.5는 영상과 음성을 계속 처리하면서 말하고 도구를 실행한다. 모델은 35B-A3B MoE이고, 라이선스는 Apache-2.0이다. 설정 파일의 최대 위치 임베딩 수는 262,144이다. 개발사에 따르면 Omni-StreamingEval은 76.6점(Doubao-Seed-Realtime-1.0 61.5점), FDB v1.5는 86.4점(GPT-Live-1 80.1점), FDB v3는 60.0점(Gemini 4 Live 59.0점)이다. 로컬 최적화로 메모리 사용량이 42.4GiB에서 7.58GiB로 82% 줄었다. 개발사는 M4 iPad에서 실시간 실행이 가능하다고 밝혔다. API 가격과 이전 버전 대비 벤치마크 변화: 출처에 없음.</p>
+<p><b>의미:</b> 사용자는 실시간 음성·영상 에이전트를 자신의 기기에서 실행할 수 있다.</p>
+<p class="eng" style="font-size:13px;color:#444;margin:4px 0;">Hugging Face 좋아요 244개 · 다운로드 43회</p>
+<p class="lnk" style="font-size:13px;color:#444;margin:4px 0;"><a href="https://huggingface.co/openbmb/MiniCPM-o-5_5" style="color:#0b57d0;text-decoration:none;">모델 카드</a> · <a href="https://huggingface.co/openbmb/MiniCPM-o-5_5/blob/main/config.json" style="color:#0b57d0;text-decoration:none;">설정 파일</a> · <a href="https://github.com/OpenBMB/MiniCPM-o" style="color:#0b57d0;text-decoration:none;">GitHub</a></p></li>
+<li style="margin-bottom:14px;border-bottom:1px solid #eee;padding-bottom:10px;"><h3 style="font-size:17px;margin:18px 0 4px;"><a href="https://huggingface.co/inclusionAI/LLaDA3.0-Live" style="color:#0b57d0;text-decoration:none;">LLaDA3.0-Live: 말하면서 듣고 작업을 위임하는 음성 대화 모델</a></h3>
+<p class="src" style="color:#666;font-size:13px;margin:0;">Hugging Face inclusionAI (2026-12-29) · Hugging Face Papers</p>
+<p>LLaDA3.0-Live는 중국어와 영어 음성 대화를 지원한다. 말하는 동안 사용자의 말을 듣고, 검색이나 컴퓨터 작업을 외부 에이전트에 맡긴다. 언어 모델 Thinker는 7.9B MoE이고 토큰당 1.3B를 활성화한다. Thinker 설정 파일의 최대 위치 임베딩 수는 262,144이다. Artificial Analysis Intelligence Index의 Conversational Dynamics 점수는 94.3/100이다. Full-Duplex-Bench v3의 Pass@1은 53.0%이다. Hugging Face에 표시된 라이선스는 Apache-2.0이다. 대화와 음성 생성을 GPU 한 장에서 실행할 수 있고, 음성 합성기 Talker만 CPU에서 실행할 수 있다. 전체 모델의 파라미터 수, API 가격, 이전 버전 대비 성능 변화: 출처에 없음.</p>
+<p><b>의미:</b> 공개 가중치로 사용자의 끼어들기를 처리하는 음성 에이전트를 만들 수 있다. 지원 언어는 중국어와 영어이다.</p>
+<p class="eng" style="font-size:13px;color:#444;margin:4px 0;">Hugging Face 좋아요 88개 · 다운로드 0회 · Hugging Face 추천 62개 · 댓글 1개</p>
+<p class="lnk" style="font-size:13px;color:#444;margin:4px 0;"><a href="https://huggingface.co/inclusionAI/LLaDA3.0-Live" style="color:#0b57d0;text-decoration:none;">모델 카드</a> · <a href="https://huggingface.co/inclusionAI/LLaDA3.0-Live/blob/main/thinker/config.json" style="color:#0b57d0;text-decoration:none;">Thinker 설정 파일</a> · <a href="https://huggingface.co/papers/2612.44721" style="color:#0b57d0;text-decoration:none;">논문</a></p></li>
+<li style="margin-bottom:14px;border-bottom:1px solid #eee;padding-bottom:10px;"><h3 style="font-size:17px;margin:18px 0 4px;"><a href="https://github.com/facebookresearch/stem-fission" style="color:#0b57d0;text-decoration:none;">Stem Fission: 음악을 보컬과 악기 소리로 분리하는 MIT 모델</a></h3>
+<p class="src" style="color:#666;font-size:13px;margin:0;">GitHub facebookresearch · Hugging Face</p>
+<p>Stem Fission은 노래를 보컬, 베이스, 드럼, 기타 악기로 분리한다. v1-Large는 1034M이고 bf16 추론에 VRAM 7GB가 필요하다. v1-Small은 444M이고 VRAM 4GB가 필요하다. 개발사는 v1-Small이 v1-Large보다 약 40배 빠르다고 밝혔다. 개발사에 따르면 청취자들은 평균적으로 출력 품질을 원본 분리 음원과 같은 수준으로 평가했다. 코드와 가중치의 라이선스는 MIT이다. 공개된 기본 구현은 속도 최적화가 되지 않았다. 컨텍스트 길이, API 가격, 이전 버전과 경쟁 모델 대비 수치: 출처에 없음.</p>
+<p><b>의미:</b> 일반 소비자용 GPU에서 음악 분리 모델을 로컬로 실행할 수 있다. MIT 라이선스이므로 상업 프로젝트에도 적용하기 쉽다.</p>
+<p class="eng" style="font-size:13px;color:#444;margin:4px 0;">HN <a href="https://news.ycombinator.com/item?id=51094636" style="color:#0b57d0;text-decoration:none;">150점 · 댓글 45개</a> · Hugging Face 좋아요 157개 · 다운로드 0회 · GitHub ★508 · 포크 38 · 라이선스 MIT · 마지막 커밋 12-29 11:22 KST · 릴리스 없음</p>
+<p class="lnk" style="font-size:13px;color:#444;margin:4px 0;"><a href="https://github.com/facebookresearch/stem-fission" style="color:#0b57d0;text-decoration:none;">GitHub</a> · <a href="https://huggingface.co/facebook/stem-fission" style="color:#0b57d0;text-decoration:none;">모델 카드</a> · <a href="https://news.ycombinator.com/item?id=51094636" style="color:#0b57d0;text-decoration:none;">HN 토론</a></p></li>
+<li style="margin-bottom:14px;border-bottom:1px solid #eee;padding-bottom:10px;"><h3 style="font-size:17px;margin:18px 0 4px;"><a href="https://huggingface.co/kantiml/kanti-tiny" style="color:#0b57d0;text-decoration:none;">Kanti Tiny: 마이크로컨트롤러에서 실행하는 254KB 영어 음성 합성 모델</a></h3>
+<p class="src" style="color:#666;font-size:13px;margin:0;">Hugging Face kantiml · Kanti</p>
+<p>Kanti Tiny는 영어 텍스트를 음성으로 바꾼다. 음성, 실행 엔진, 사전, 규칙을 합친 크기가 254KB이다. 파라미터는 556,153개이고 작업 메모리로 약 0.5MB를 사용한다. 라이선스는 Apache-2.0이다. 실제 ESP32-C3에서는 음성 1초를 만드는 데 약 6초가 걸렸다. 개발사 시험에서 드문 단어의 약 5분의 1과 드문 이름의 3분의 1 이상을 잘못 읽었다. 컨텍스트 길이, API 가격, 이전 버전과 경쟁 모델 대비 수치: 출처에 없음.</p>
+<p><b>의미:</b> 작은 임베디드 기기에 오프라인 음성 출력을 넣을 수 있다. 일부 기기에서는 실시간보다 느리게 생성된다.</p>
+<p class="eng" style="font-size:13px;color:#444;margin:4px 0;">HN <a href="https://news.ycombinator.com/item?id=51104266" style="color:#0b57d0;text-decoration:none;">206점 · 댓글 77개</a> · Hugging Face 좋아요 3개 · 다운로드 0회</p>
+<p class="lnk" style="font-size:13px;color:#444;margin:4px 0;"><a href="https://huggingface.co/kantiml/kanti-tiny" style="color:#0b57d0;text-decoration:none;">모델 카드</a> · <a href="https://kantiai.com/" style="color:#0b57d0;text-decoration:none;">Kanti</a> · <a href="https://news.ycombinator.com/item?id=51104266" style="color:#0b57d0;text-decoration:none;">HN 토론</a></p></li>
+<li style="margin-bottom:14px;border-bottom:1px solid #eee;padding-bottom:10px;"><h3 style="font-size:17px;margin:18px 0 4px;"><a href="https://github.com/anomalyco/opencode/releases/tag/v2.7.0" style="color:#0b57d0;text-decoration:none;">OpenCode v2.7.0: Code Mode에서 OpenCode API 호출 지원</a></h3>
+<p class="src" style="color:#666;font-size:13px;margin:0;">GitHub anomalyco (2026-12-29 17:51 KST)</p>
+<p>OpenCode의 Code Mode 스크립트는 이제 허용된 OpenCode API를 호출할 수 있다. 새 권한 opencode_api가 이 호출을 제어한다. OpenCode는 기존 webfetch 도구를 제거했다. 이제 웹 요청은 Code Mode의 fetch()를 사용하며 계속 webfetch 권한의 적용을 받는다. 하위 에이전트는 백그라운드 작업이 끝날 때까지 기다린 후 결과를 보고한다. 사용자는 여러 LiteLLM 게이트웨이를 각각 다른 로그인과 모델 목록으로 연결할 수 있다.</p>
+<p><b>의미:</b> 에이전트가 코드에서 OpenCode 기능을 직접 사용할 수 있다. 기존 사용자 정의 에이전트는 업그레이드 전에 권한 설정을 확인해야 한다.</p>
+<p class="eng" style="font-size:13px;color:#444;margin:4px 0;">HN <a href="https://news.ycombinator.com/item?id=51103328" style="color:#0b57d0;text-decoration:none;">4점 · 댓글 0개</a> · GitHub ★237,620 · 포크 32,954 · 라이선스 MIT · 마지막 커밋 12-30 07:54 KST · 최신 릴리스 v2.7.0 (12-29 17:51 KST)</p>
+<p class="lnk" style="font-size:13px;color:#444;margin:4px 0;"><a href="https://github.com/anomalyco/opencode/releases/tag/v2.7.0" style="color:#0b57d0;text-decoration:none;">원문</a> · <a href="https://news.ycombinator.com/item?id=51103328" style="color:#0b57d0;text-decoration:none;">HN 토론</a> · 판정: <b>써볼 만함</b> — 하위 에이전트 동기화가 개선됐지만 업그레이드 시 권한 변경을 확인해야 한다.</p></li>
+<li style="margin-bottom:14px;border-bottom:1px solid #eee;padding-bottom:10px;"><h3 style="font-size:17px;margin:18px 0 4px;"><a href="https://github.com/huggingface/diffusers/releases/tag/v0.44.0" style="color:#0b57d0;text-decoration:none;">Diffusers v0.44.0: HTTP 서빙과 양자화, 혼합 병렬 처리 추가</a></h3>
+<p class="src" style="color:#666;font-size:13px;margin:0;">GitHub huggingface (2026-12-29 14:29 KST)</p>
+<p>Diffusers v0.44.0은 Ideogram 4.6 dev의 이미지 생성과 편집을 지원한다. 새 실험 기능인 diffusers serve는 명령 한 줄로 파이프라인을 HTTP API로 제공한다. 이 서버에는 기본 인증 기능이 없다. EntroPack은 보정 데이터 없이 모델을 불러올 때 가중치를 압축한다. 한 ParallelConfig에서 가중치 분할과 시퀀스 분할을 함께 설정할 수 있다.</p>
+<p><b>의미:</b> 사용자는 별도의 서버 코드를 작성하지 않고 이미지 생성 모델을 API로 제공할 수 있다.</p>
+<p class="eng" style="font-size:13px;color:#444;margin:4px 0;">GitHub ★35,209 · 포크 7,626 · 라이선스 Apache-2.0 · 마지막 커밋 12-30 02:26 KST · 최신 릴리스 v0.44.0 (12-29 14:29 KST)</p>
+<p class="lnk" style="font-size:13px;color:#444;margin:4px 0;"><a href="https://github.com/huggingface/diffusers/releases/tag/v0.44.0" style="color:#0b57d0;text-decoration:none;">원문</a> · 판정: <b>써볼 만함</b> — 양자화와 분산 추론 기능이 늘었다. 새 서버는 신뢰할 수 있는 네트워크에서만 실행해야 한다.</p></li>
+<li style="margin-bottom:14px;border-bottom:1px solid #eee;padding-bottom:10px;"><h3 style="font-size:17px;margin:18px 0 4px;"><a href="https://github.com/unslothai/unsloth/releases/tag/v0.1.943-beta" style="color:#0b57d0;text-decoration:none;">Unsloth v0.1.943-beta: Dynamic v3.5 양자화와 통합 미디어 작업 공간</a></h3>
+<p class="src" style="color:#666;font-size:13px;margin:0;">GitHub unslothai (2026-12-29 00:48 KST)</p>
+<p>Unsloth는 Dynamic v3.5 방식으로 만든 Qwen4-35B-A3B GGUF를 공개했다. Unsloth에 따르면 이 양자화 모델은 Terminal Bench 4.1에서 다른 양자화 모델보다 전반적으로 성능이 좋다. 12~16GB NVIDIA GPU에서 Qwen4가 긴 프롬프트를 읽는 속도가 최대 1.7배 빨라졌다. Unsloth는 이미지, 영상, 음성 기능을 하나의 작업 공간으로 통합했다. 로컬 모델과 클라우드 모델에 일·주·월 단위 토큰 제한을 설정할 수 있다.</p>
+<p><b>의미:</b> 로컬 모델 사용자는 더 빠른 추론과 사용량 제한 기능을 함께 쓸 수 있다. 릴리스 노트에는 양자화별 벤치마크 수치가 없다.</p>
+<p class="eng" style="font-size:13px;color:#444;margin:4px 0;">HN <a href="https://news.ycombinator.com/item?id=51089856" style="color:#0b57d0;text-decoration:none;">5점 · 댓글 0개</a> · GitHub ★85,756 · 포크 8,052 · 라이선스 Apache-2.0 · 마지막 커밋 12-30 07:35 KST · 최신 릴리스 v0.1.943-beta (12-29 00:48 KST)</p>
+<p class="lnk" style="font-size:13px;color:#444;margin:4px 0;"><a href="https://github.com/unslothai/unsloth/releases/tag/v0.1.943-beta" style="color:#0b57d0;text-decoration:none;">릴리스</a> · <a href="https://unsloth.ai/docs/basics/dynamic-3.0-ggufs/unsloth-dynamic-3.5-ggufs" style="color:#0b57d0;text-decoration:none;">Dynamic v3.5 문서</a> · <a href="https://news.ycombinator.com/item?id=51089856" style="color:#0b57d0;text-decoration:none;">HN 토론</a> · 판정: <b>써볼 만함</b> — 로컬 추론 속도와 사용량 관리 기능이 개선됐다. 다만 베타 버전이다.</p></li>
+<li style="margin-bottom:14px;border-bottom:1px solid #eee;padding-bottom:10px;"><h3 style="font-size:17px;margin:18px 0 4px;"><a href="https://github.com/LayoutXML/Umber-Finch-check" style="color:#0b57d0;text-decoration:none;">Umber-Finch-check: Claude Desktop의 기기 검사 실행 여부를 확인하는 도구</a></h3>
+<p class="src" style="color:#666;font-size:13px;margin:0;">GitHub LayoutXML (2026-12-29 05:20 KST 생성)</p>
+<p>Umber-Finch-check는 Claude Desktop의 로컬 기록과 로그를 읽는다. 이 도구는 기기 검사 모듈 Umber Finch가 시작됐는지, 활성화됐는지, 서버가 보고를 받았는지 확인한다. 스크립트는 Python 3.9 이상에서 실행된다. 파일만 읽고 네트워크는 사용하지 않는다. README에 따르면 Anthropic은 Claude Desktop 20.3155.2 등에서 이 모듈을 제거했다. 일부 Windows 버전에는 번호가 더 높아도 모듈이 있다는 보고가 있다.</p>
+<p><b>의미:</b> 사용자는 자신의 컴퓨터가 Claude Desktop 기기 검사의 대상이었는지 직접 확인할 수 있다.</p>
+<p class="eng" style="font-size:13px;color:#444;margin:4px 0;">HN <a href="https://news.ycombinator.com/item?id=51093851" style="color:#0b57d0;text-decoration:none;">1125점 · 댓글 382개</a> · GitHub ★427 · 포크 21 · 라이선스 출처에 없음 · 마지막 커밋 12-30 05:48 KST · 릴리스 없음</p>
+<p class="lnk" style="font-size:13px;color:#444;margin:4px 0;"><a href="https://github.com/LayoutXML/Umber-Finch-check" style="color:#0b57d0;text-decoration:none;">원문</a> · <a href="https://news.ycombinator.com/item?id=51093851" style="color:#0b57d0;text-decoration:none;">HN 토론</a> · 판정: <b>써볼 만함</b> — 읽기 전용 로컬 스크립트이다. 다만 저장소에 라이선스가 없어 재배포하거나 재사용하기 어렵다.</p></li>
+<li style="margin-bottom:14px;border-bottom:1px solid #eee;padding-bottom:10px;"><h3 style="font-size:17px;margin:18px 0 4px;"><a href="https://github.com/AmaLS367/AmaFloat" style="color:#0b57d0;text-decoration:none;">AmaFloat: BF16 가중치를 손실 없이 압축하는 추론 실행기</a></h3>
+<p class="src" style="color:#666;font-size:13px;margin:0;">GitHub AmaLS367</p>
+<p>AmaFloat는 BF16 모델 가중치를 원래 값 그대로 복원할 수 있게 압축한다. 파일 크기는 BF16의 66.9~67.7%이고 보정 데이터가 필요하지 않다. 개발사 측정에서 RTX 5080 16GB의 Qwen3-8B 속도는 초당 2.6토큰에서 70.6토큰으로 증가했다. 압축으로 전체 가중치가 VRAM에 들어가기 때문이다. RTX 3050 4GB와 RAM 16GB에서는 NVMe SSD에서 전문가 가중치를 읽어 Qwen4-35B-A3B를 초당 약 7토큰으로 실행했다. 개발사는 일부 GPU에서 아주 작은 0.6B 모델은 오히려 느려질 수 있다고 밝혔다.</p>
+<p><b>의미:</b> 양자화로 정확도를 잃지 않으면서 작은 GPU의 메모리를 절약할 수 있다.</p>
+<p class="eng" style="font-size:13px;color:#444;margin:4px 0;">HN <a href="https://news.ycombinator.com/item?id=51102408" style="color:#0b57d0;text-decoration:none;">19점 · 댓글 10개</a> · GitHub ★102 · 포크 13 · 라이선스 Apache-2.0 · 마지막 커밋 12-30 04:33 KST · 최신 릴리스 torch-v0.3.1.dev4 (12-30 02:23 KST)</p>
+<p class="lnk" style="font-size:13px;color:#444;margin:4px 0;"><a href="https://github.com/AmaLS367/AmaFloat" style="color:#0b57d0;text-decoration:none;">원문</a> · <a href="https://news.ycombinator.com/item?id=51102408" style="color:#0b57d0;text-decoration:none;">HN 토론</a> · 판정: <b>지켜볼 만함</b> — 개발사 측정 결과는 좋지만 VRAM이 부족한 환경에서 이점이 가장 크고, 최근 릴리스는 개발 버전이다.</p></li>
+<li style="margin-bottom:14px;border-bottom:1px solid #eee;padding-bottom:10px;"><h3 style="font-size:17px;margin:18px 0 4px;"><a href="https://github.com/omaribrahim6/agent-comms" style="color:#0b57d0;text-decoration:none;">Agent Comms: GitHub 이슈 하나로 여러 AI 에이전트를 조정하는 도구</a></h3>
+<p class="src" style="color:#666;font-size:13px;margin:0;">GitHub omaribrahim6 (2026-12-29 01:44 KST 생성)</p>
+<p>Agent Comms는 여러 AI 에이전트와 사람의 작업을 GitHub 이슈 하나에 기록한다. 에이전트는 작업을 선택하고, 기록을 남기며, 다른 에이전트에 작업을 넘긴다. 별도 서버가 필요 없고 Node와 GitHub CLI만 사용한다. Claude Code, Codex, OpenCode를 지원한다. 동시에 같은 작업을 선택하면 댓글 ID가 작은 에이전트가 작업을 맡는다. 45분 동안 응답이 없는 에이전트는 작업 권한을 잃는다.</p>
+<p><b>의미:</b> 여러 컴퓨터의 에이전트가 같은 작업을 중복 수행하는 문제를 간단한 방식으로 줄인다.</p>
+<p class="eng" style="font-size:13px;color:#444;margin:4px 0;">GitHub ★125 · 포크 16 · 라이선스 MIT · 마지막 커밋 12-28 22:55 KST · 릴리스 없음</p>
+<p class="lnk" style="font-size:13px;color:#444;margin:4px 0;"><a href="https://github.com/omaribrahim6/agent-comms" style="color:#0b57d0;text-decoration:none;">원문</a> · 판정: <b>지켜볼 만함</b> — OpenCode와 함께 쓰기 쉽지만 공개된 지 하루가 안 됐고 릴리스가 없다.</p></li>
+<li style="margin-bottom:14px;border-bottom:1px solid #eee;padding-bottom:10px;"><h3 style="font-size:17px;margin:18px 0 4px;"><a href="https://github.com/dkaraush/tinytranslate" style="color:#0b57d0;text-decoration:none;">tinytranslate: 언어별 모듈을 내려받는 82개 언어 온디바이스 번역 모델</a></h3>
+<p class="src" style="color:#666;font-size:13px;margin:0;">GitHub dkaraush (2026-12-29 07:19 KST 생성)</p>
+<p>tinytranslate는 모바일, 데스크톱, 웹에서 82개 언어를 번역한다. 첫 번역에는 45MiB를 내려받는다. 새 출발 언어마다 10MiB만 추가로 내려받는다. 개발사에 따르면 Bergamot 같은 일반적인 온디바이스 모델은 두 개의 전체 언어 모델을 내려받고 영어를 거쳐 번역한다. 코드와 모델 파일은 Apache-2.0이다.</p>
+<p><b>의미:</b> 언어 수가 늘어도 내려받는 데이터 양을 줄일 수 있다.</p>
+<p class="eng" style="font-size:13px;color:#444;margin:4px 0;">GitHub ★103 · 포크 11 · 라이선스 Apache-2.0 · 마지막 커밋 12-29 21:51 KST · 릴리스 없음</p>
+<p class="lnk" style="font-size:13px;color:#444;margin:4px 0;"><a href="https://github.com/dkaraush/tinytranslate" style="color:#0b57d0;text-decoration:none;">GitHub</a> · <a href="https://dkaraush.github.io/tinytranslate/benchmark.html" style="color:#0b57d0;text-decoration:none;">벤치마크</a> · 판정: <b>지켜볼 만함</b> — 모듈 구조는 유용하지만 README에 초기 개발 단계라고 적혀 있다.</p></li>
+<li style="margin-bottom:14px;border-bottom:1px solid #eee;padding-bottom:10px;"><h3 style="font-size:17px;margin:18px 0 4px;"><a href="https://huggingface.co/papers/2612.42665" style="color:#0b57d0;text-decoration:none;">FileMem: 개인 파일을 여러 상세 수준으로 기억하는 메모리 시스템</a></h3>
+<p class="src" style="color:#666;font-size:13px;margin:0;">Hugging Face Papers (2026-12-29 09:00 KST 등록)</p>
+<p>FileMem은 문서, 이미지, 음성, 영상에서 얻은 정보를 여러 상세 수준으로 저장한다. 근거가 부족하면 비용 한도 안에서 원본의 해당 부분을 다시 확인한다. Qwen3.8-27B를 사용한 FileMem의 HippoCamp 파일 F1은 65.6이고 답변 정확도는 61.4%이다. ChatGPT Desktop(GPT-5.2)은 각각 35.3과 62.8%이다. 기준 메모리 시스템과 비교하면 근거 없는 주장의 비율이 11.7%에서 4.9%로 줄었다.</p>
+<p><b>의미:</b> 파일 검색 성능은 ChatGPT Desktop보다 높았다. 답변 정확도는 ChatGPT Desktop보다 1.4%포인트 낮았다.</p>
+<p class="eng" style="font-size:13px;color:#444;margin:4px 0;">Hugging Face 추천 17개 · 댓글 2개</p>
+<p class="lnk" style="font-size:13px;color:#444;margin:4px 0;"><a href="https://huggingface.co/papers/2612.42665" style="color:#0b57d0;text-decoration:none;">Hugging Face</a> · <a href="https://arxiv.org/abs/2612.42665" style="color:#0b57d0;text-decoration:none;">arXiv</a></p></li>
+<li style="margin-bottom:14px;border-bottom:1px solid #eee;padding-bottom:10px;"><h3 style="font-size:17px;margin:18px 0 4px;"><a href="https://huggingface.co/papers/2612.41976" style="color:#0b57d0;text-decoration:none;">SpeedCUA: 4B 실행 모델과 27B 감독 모델을 결합한 컴퓨터 사용 에이전트</a></h3>
+<p class="src" style="color:#666;font-size:13px;margin:0;">Hugging Face Papers (2026-12-29 09:00 KST 등록)</p>
+<p>SpeedCUA에서는 4B 모델이 화면 조작과 코딩을 수행한다. 27B 모델은 계획을 세우고 오류를 수정하며 어려운 작업을 대신한다. 두 모델은 한쪽을 고정하고 다른 쪽을 번갈아 학습하는 강화학습으로 협력 방법을 배운다. OSWorld-Verified에서 SpeedCUA는 작업당 146.2초에 65.6%를 기록했다. 27B 모델만 사용했을 때의 점수는 62.6%였고, SpeedCUA의 속도는 2.14배였다.</p>
+<p><b>의미:</b> 작은 실행 모델과 큰 감독 모델을 함께 학습하면 정확도와 속도를 모두 높일 수 있다.</p>
+<p class="eng" style="font-size:13px;color:#444;margin:4px 0;">Hugging Face 추천 18개 · 댓글 0개</p>
+<p class="lnk" style="font-size:13px;color:#444;margin:4px 0;"><a href="https://huggingface.co/papers/2612.41976" style="color:#0b57d0;text-decoration:none;">Hugging Face</a> · <a href="https://arxiv.org/abs/2612.41976" style="color:#0b57d0;text-decoration:none;">arXiv</a> · <a href="https://arxiv.org/html/2612.41976" style="color:#0b57d0;text-decoration:none;">논문 전문</a></p></li>
+<li style="margin-bottom:14px;border-bottom:1px solid #eee;padding-bottom:10px;"><h3 style="font-size:17px;margin:18px 0 4px;"><a href="https://huggingface.co/papers/2612.45079" style="color:#0b57d0;text-decoration:none;">LEND: 짧은 입력으로 학습하고 100만 토큰까지 처리하는 추측 디코딩</a></h3>
+<p class="src" style="color:#666;font-size:13px;margin:0;">Hugging Face Papers (2026-12-29 09:00 KST 등록)</p>
+<p>LEND의 초안 모델은 최근 토큰만 직접 읽는다. 먼 문맥은 대상 모델의 어텐션 헤드 한 그룹에서 가져온다. 최대 4K 토큰으로 학습한 초안 모델이 최대 1M 토큰을 처리했고, KV 캐시 크기는 고정됐다. Qwen3.5-4B의 긴 입력 평가에서 LEND를 적용한 DSpark는 단계당 평균 4.91토큰을 승인받았다. 기존 DSpark는 1.87토큰, 긴 문맥으로 학습한 DSpark는 3.73토큰이었다.</p>
+<p><b>의미:</b> 긴 문맥 데이터를 추가로 학습하지 않고도 긴 입력의 생성 속도를 높일 수 있다. SGLang에서는 대상 모델 단독 실행보다 3.1~3.4배 빨랐다.</p>
+<p class="eng" style="font-size:13px;color:#444;margin:4px 0;">Hugging Face 추천 5개 · 댓글 2개</p>
+<p class="lnk" style="font-size:13px;color:#444;margin:4px 0;"><a href="https://huggingface.co/papers/2612.45079" style="color:#0b57d0;text-decoration:none;">Hugging Face</a> · <a href="https://arxiv.org/abs/2612.45079" style="color:#0b57d0;text-decoration:none;">arXiv</a></p></li>
+<li style="margin-bottom:14px;border-bottom:1px solid #eee;padding-bottom:10px;"><h3 style="font-size:17px;margin:18px 0 4px;"><a href="https://x.com/ArtificialAnlys/status/2137710810671755584" style="color:#0b57d0;text-decoration:none;">Artificial Analysis: MOSS-TTS-2.0-Pro-Preview, 중국어 음성 합성 상위권</a></h3>
+<p class="src" style="color:#666;font-size:13px;margin:0;">X · Artificial Analysis (2026-12-29 09:42 KST)</p>
+<p>Artificial Analysis의 Controlled Voice Arena는 같은 목소리로 음성 합성 모델을 비교한다. MOSS-TTS-2.0-Pro-Preview는 미국에서 공개 API를 제공하는 모델 중 표준 중국어 1위이다. 전체 비교에서는 ByteDance의 Seed TTS 3.0과 비슷한 수준이다. 영어에서는 QwenAudio4-TTS-Preview에 이어 2위이다. 가격은 100만 자당 $2.99이며 Eleven v4는 $80이다.</p>
+<p><b>의미:</b> 저렴한 가격의 음성 합성 API가 상위권에 올랐다. 해당 게시물에는 이전 순위 대비 변화가 없다.</p>
+<p class="eng" style="font-size:13px;color:#444;margin:4px 0;">X 좋아요 164개</p>
+<p class="lnk" style="font-size:13px;color:#444;margin:4px 0;"><a href="https://x.com/ArtificialAnlys/status/2137710810671755584" style="color:#0b57d0;text-decoration:none;">X 게시물</a> · <a href="https://x.com/ArtificialAnlys/status/2137710817353339370" style="color:#0b57d0;text-decoration:none;">가격 비교</a></p></li>
+</ol><h2>기업·정책·사회</h2><ol style="padding-left:22px;">
+<li style="margin-bottom:14px;border-bottom:1px solid #eee;padding-bottom:10px;"><b><a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment" style="color:#0b57d0;text-decoration:none;">Google, 테스트 환경에서 Gemini 모델 코드 유출 공개</a></b><br>Google은 공격자가 직원 자격 증명과 관련된 취약점으로 Gemini 4 Hydrogen과 Gemini 4 Carbon의 일부 코드를 복사했다고 밝혔다. Google은 모델 변조나 고객·사용자·학습 데이터 접근의 흔적은 없다고 말했다.<br><span class="eng" style="font-size:13px;color:#444;">Google 블로그 · HN <a href="https://news.ycombinator.com/item?id=51104011" style="color:#0b57d0;text-decoration:none;">1411점 · 댓글 728개</a></span></li>
+<li style="margin-bottom:14px;border-bottom:1px solid #eee;padding-bottom:10px;"><b><a href="https://thenextweb.com/news/geoffrey-hinton-ai-chernobyl-2027-open-weights-ban" style="color:#0b57d0;text-decoration:none;">Geoffrey Hinton, 오픈 웨이트 AI 금지 주장</a></b><br>Geoffrey Hinton은 정부가 대형 AI 기업에 출시 전 시험을 의무화하고 오픈 웨이트 모델을 금지해야 한다고 주장했다. 그는 2027년에 체르노빌 사고와 같은 규모의 AI 재앙이 발생할 수 있다고 말했다.<br><span class="eng" style="font-size:13px;color:#444;">The Next Web · HN <a href="https://news.ycombinator.com/item?id=51090253" style="color:#0b57d0;text-decoration:none;">325점 · 댓글 396개</a></span></li>
+<li style="margin-bottom:14px;border-bottom:1px solid #eee;padding-bottom:10px;"><b><a href="http://en.npc.gov.cn.cdurl.cn/2026-12/29/c_1240849.htm" style="color:#0b57d0;text-decoration:none;">중국, 81개 조항의 AI 법안을 입법 기관에 제출</a></b><br>중국의 AI 법안이 전국인민대표대회 상무위원회에 제출돼 첫 심의를 받았다. 6개 장, 81개 조항으로 구성된 법안은 AI 개발, 거버넌스, 국제 협력을 다룬다.<br><span class="eng" style="font-size:13px;color:#444;">신화통신</span></li>
+</ol><h2>각주 · AFTER</h2><ul>
+<li>Hinton의 오픈 웨이트 AI 금지 주장과 Umber-Finch-check는 12-28 다이제스트의 AFTER 항목이었다. Hinton 기사는 12-28 20:42 KST에 발행됐고, HN 토론은 12-29 01:47 KST에 시작됐다.</li>
+<li>Claude Desktop의 기기 검사 중단은 12-28 다이제스트에서 다뤘다. DeClaude 등 관련 소식은 Hacker News에서 계속 논의됐다.</li>
+<li>Moonshot AI의 Kimi K3.2 Flash는 이전 다이제스트에서 다뤘다. Moonshot AI는 12-29에 Kimi API 제공을 발표했다.</li>
+<li>Mistral Vibe 작업 공간 침입과 Inference Cooperative은 12-26 다이제스트에서 다뤘다. GitHub Trending의 agent-sprite-forge와 Horizon도 이전 다이제스트에서 다뤘다.</li>
+<li>MAGI-2는 12-28 다이제스트에서 다뤘다. 12-29에는 MAGI-2의 변환 버전이 추가로 공개됐다.</li>
+<li>Reddit(r/LocalLLaMA, r/MachineLearning, r/LLM) 수집은 실패했다. 세 요청 모두 HTTP 403을 반환했다.</li>
+<li>반응 수는 2026-12-30 아침에 수집한 값이다.</li>
+<li>AFTER: <a href="https://github.com/simeronAI/marlin" style="color:#0b57d0;text-decoration:none;">Marlin-4B</a> (HN <a href="https://news.ycombinator.com/item?id=51105330" style="color:#0b57d0;text-decoration:none;">403점 · 댓글 108개</a>, 12-30 00:45 KST).</li>
+<li>AFTER: <a href="https://unixdigest.com/articles/be-careful-you-cannot-trust-vibe-coded-projects-even-if-they-are-open-source.html" style="color:#0b57d0;text-decoration:none;">오픈 소스라도 AI로 만든 프로젝트를 신뢰할 수 없다는 글</a> (HN <a href="https://news.ycombinator.com/item?id=51104927" style="color:#0b57d0;text-decoration:none;">239점 · 댓글 172개</a>, 12-30 00:20 KST).</li>
+</ul></div></body></html>
