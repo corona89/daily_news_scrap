@@ -3,6 +3,7 @@
 웹 페이지: [https://corona89.github.io/daily_news_scrap/](https://corona89.github.io/daily_news_scrap/)
 
 ## 다이제스트 목록
+- [2027-01-01](https://corona89.github.io/daily_news_scrap/2027-01-01.html)
 - [2026-12-31](https://corona89.github.io/daily_news_scrap/2026-12-31.html)
 - [2026-12-30](https://corona89.github.io/daily_news_scrap/2026-12-30.html)
 - [2026-12-29](https://corona89.github.io/daily_news_scrap/2026-12-29.html)
